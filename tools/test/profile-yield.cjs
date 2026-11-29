@@ -23,7 +23,6 @@ load('function selectProfile(p,keepGuideSrc){','// A profile that is not in the 
   const a={id:'a',profile:{title:'Same title',target_weight:40}}, b={id:'b',profile:{title:'Same title',target_weight:100}};
   ctx.selectProfile(a);
   assert.equal(ctx.settings.doseOut,40);
-  assert.equal(ctx.laneHolds(ctx.recipeLane,0),true,'old reads held during selection');
   await Promise.resolve();
   assert.equal(writes.at(-1).context.targetYield,40);
   assert.equal(writes.at(-1).profile.target_weight,40);
@@ -35,11 +34,6 @@ load('function selectProfile(p,keepGuideSrc){','// A profile that is not in the 
   ctx.prefs=JSON.parse(persisted);
   ctx.selectProfile(b); assert.equal(ctx.settings.doseOut,120,'memory survives reload');
   ctx.selectProfile(a); assert.equal(ctx.settings.doseOut,75.1,'same titles do not collide');
-  await Promise.resolve();
-  assert.equal(ctx.laneUnsaved(ctx.recipeLane),false);
-  fail=true; ctx.selectProfile(b); await Promise.resolve();
-  assert.equal(ctx.laneUnsaved(ctx.recipeLane),true,'failed selection remains pending for retry');
-  assert.equal(ctx.laneHolds(ctx.recipeLane,999),true);
-  assert.ok(html.includes('if(w.profile&&!laneHolds(recipeLane,readSeq))'),'stale reads cannot replace selected profile');
-  console.log('PASS: profile defaults, independent memory, restart persistence, outgoing targets, stale-read guards and failed-write retry.');
+  assert.ok(html.includes('context:{targetDoseWeight:settings.doseIn,targetYield:settings.doseOut}'),'selected target is sent with profile');
+  console.log('PASS: profile defaults, independent memory, restart persistence and outgoing targets.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

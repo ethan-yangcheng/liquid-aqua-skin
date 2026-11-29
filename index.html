@@ -7726,14 +7726,14 @@ function clearBtn(b){ b.onclick=null; b.onmousedown=null; b.onmouseup=null; b.on
 // For a card in a scrolling list. A finger that moves is scrolling, so it
 // neither taps nor holds, and the page keeps its scroll; the click that follows
 // a hold is swallowed. The right button and the keyboard reach the hold too.
-function bindHold(el,tapFn,holdFn){
+function bindHold(el,tapFn,holdFn,opts){ opts=opts||{};
   var timer=null, held=false, moved=false, x=0, y=0;
   function stop(){ if(timer){ clearTimeout(timer); timer=null; } el.classList.remove('pressing'); }
   el.addEventListener('pointerdown',function(e){
     if(e.button>0) return;
     held=false; moved=false; x=e.clientX; y=e.clientY; stop();
     el.classList.add('pressing');
-    timer=setTimeout(function(){ timer=null; held=true; el.classList.remove('pressing'); holdFn(); },550); });
+    timer=setTimeout(function(){ timer=null; held=true; el.classList.remove('pressing'); holdFn(); },opts.duration||550); });
   el.addEventListener('pointermove',function(e){
     if(timer&&(Math.abs(e.clientX-x)>10||Math.abs(e.clientY-y)>10)){ moved=true; stop(); } });
   el.addEventListener('pointerup',stop);
@@ -7743,7 +7743,7 @@ function bindHold(el,tapFn,holdFn){
     if(held||moved){ held=false; moved=false; e.preventDefault(); e.stopPropagation(); return; }
     tapFn(e); });
   el.addEventListener('contextmenu',function(e){
-    e.preventDefault(); stop(); if(!held){ held=true; holdFn(); } });
+    e.preventDefault(); if(opts.contextMenuHolds===false) return; stop(); if(!held){ held=true; holdFn(); } });
   el.addEventListener('keydown',function(e){
     if(e.target!==el) return;
     if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tapFn(e); }
@@ -7765,10 +7765,9 @@ var _wasRefillStopped=false;
 function refillStopped(ms){ return !!ms&&ms.state==='needsWater'&&ms.substate==='refillStopped'; }
 function onMachineState(ms,prev){
   syncHdrState();
-  // Keep the screen-saver lock in sync with the machine's sleep state.
-  var lockShown=document.getElementById('lockScreen').classList.contains('show');
-  if(ms.state==='sleeping'&&!lockShown&&!fwHoldsAwake()){ enterSleepLocalOnly(); }
-  else if(ms.state!=='sleeping'&&lockShown){ wakeLocalOnly(); }
+  // Keep the screen-saver lock in sync only after the machine confirms state.
+  syncSleepScreen(ms.state);
+  handleSleepExitReturn();
   // The tank chip reads the machine state, so it has to be redrawn when that
   // changes and not only when a new water level arrives.
   if(MAINT[ms.state]) maintTrack(ms.state,ms.substate||'');
@@ -9605,6 +9604,7 @@ function releaseDosingScale(id){
 // turns up, and let the socket follow it.
 function syncDosing(){
   renderDosingRow(); syncConnDosing();
+  if(_brewReconnectBusy) return;
   if(!dosingSupported()) return;
   var id=dosingId(); if(!id) return;
   var d=deviceById(id);
@@ -9616,6 +9616,7 @@ function syncDosing(){
 // Present but not held: it joins once the machine and the brewing scale have
 // settled, and a scale that refuses is not hammered every time the list twitches.
 function dosingMaybeHold(){
+  if(_brewReconnectBusy) return;
   if(!dosingSupported()||state.shotRunning) return;
   var id=dosingId(), d=id?deviceById(id):null;
   if(!d||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
@@ -9765,14 +9766,30 @@ function doseFromScale(){ if(lockedSay()) return;
 function doTare(){
   if(!state.scaleConnected){ toast(t('doseNoScale'),'err'); return; }
   api('PUT','/api/v1/scale/tare').then(function(){toast(t('tared'),'ok');}).catch(function(e){toast(e.message,'err');}); }
-function doSleep(){ if(state.machine.state==='sleeping'){ wakeFromSleep(); } else { enterSleep(); } }
-function canExitApp(){ try{ return !!(window.decentApp&&typeof window.decentApp.exitApp==='function'); }catch(_){ return false; } }
-function sleepAndLeave(){
-  beginSleepUI();
-  return api('PUT','/api/v1/machine/state/sleeping').catch(function(){ toast(t('tSleepFailed'),'err'); })
-    .then(function(){ try{ window.decentApp.exitApp(); }catch(_){} }); }
-function sleepHold(){ if(canExitApp()&&state.machine.state!=='sleeping') sleepAndLeave(); else doSleep(); }
-function bindSleepBtn(){ var b=document.getElementById('btnSleep'); if(!b||b._hold) return; b._hold=true; bindHold(b,doSleep,sleepHold); }
+// Sleep commands follow Streamline: only confirmed machine state raises the saver.
+var _sleepRequestBusy=false, _wakeUntil=0, SLEEP_EXIT_KEY='aurora_sleep_exit_pending';
+function clearWakeRequest(){ _wakeUntil=0; }
+function noteWakeRequested(){ _wakeUntil=Date.now()+3000; setTimeout(function(){ _wakeUntil=0; syncSleepScreen(state.machine.state); },3000); }
+function syncSleepScreen(ms){
+  var show=ms==='sleeping'&&!fwHoldsAwake()&&Date.now()>=_wakeUntil;
+  if(show&&!_asleep) enterSleepLocalOnly(); else if(!show&&_asleep) wakeLocalOnly(); }
+function canExitApp(){ try{ return !!(window.__DECENT_HOST__&&window.decentApp&&typeof window.decentApp.exitApp==='function'); }catch(_){ return false; } }
+function requestSleepState(command,leave){
+  if(_sleepRequestBusy||_fwRunning) return Promise.resolve(); _sleepRequestBusy=true;
+  var wasAsleep=_asleep;
+  if(command==='idle'){ noteWakeRequested(); if(_asleep) endSleepUI(); }
+  return api('PUT','/api/v1/machine/state/'+command).then(function(){
+    if(leave&&command==='sleeping'&&prefs.sleepExit!==false){
+      if(canExitApp()){ lsSet(SLEEP_EXIT_KEY,Date.now()); try{ window.decentApp.exitApp(); }catch(_){} }
+      else lsSet(SLEEP_EXIT_KEY,null); }
+  }).catch(function(){ if(command==='idle'&&wasAsleep) enterSleepLocalOnly(); toast(t(command==='idle'?'tWakeFailed':'tSleepFailed'),'err'); }).then(function(){ _sleepRequestBusy=false; }); }
+function doSleep(){ return requestSleepState(state.machine.state==='sleeping'?'idle':'sleeping',false); }
+function sleepHold(){ return requestSleepState(state.machine.state==='sleeping'?'idle':'sleeping',true); }
+function bindSleepBtn(){ var b=document.getElementById('btnSleep'); if(!b||b._hold) return; b._hold=true; bindHold(b,doSleep,sleepHold,{duration:800}); }
+function handleSleepExitReturn(){
+  if(!state.machineSeen||document.hidden||_sleepRequestBusy||_fwRunning||lsGet(SLEEP_EXIT_KEY)==null) return;
+  lsSet(SLEEP_EXIT_KEY,null); if(state.machine.state==='idle'||state.machine.state==='sleeping') requestSleepState('idle',false); }
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) handleSleepExitReturn(); });
 // Show the screen-saver lock, pause background animation, and tell the machine to sleep.
 // H:MM, so it wakes on the minute rather than once a second, the same way
 // the sleep screen’s clock does.
@@ -9791,6 +9808,7 @@ function pauseSvgAnimations(on){
   var list=document.querySelectorAll('.app svg');
   for(var i=0;i<list.length;i++){ var sv=list[i];
     try{ if(on){ if(sv.pauseAnimations) sv.pauseAnimations(); } else if(sv.unpauseAnimations) sv.unpauseAnimations(); }catch(_){} } }
+// The confirmed sleep screen
 // Called on both enter paths (button + machine-reported). Flips the sleep flag,
 // shows the lock, and starts the clock. The clock reads H:MM, so it wakes once a
 // minute -- on the minute -- rather than once a second, and each tick also nudges
@@ -9836,10 +9854,8 @@ function endSleepUI(){ _asleep=false;
   // Restore pre-sleep brightness.
   restoreBrightness();
   updateMachineUI(); updateWaterUI(); updateScaleUI(); _chartBgKey=null; drawChart(); }
-function enterSleep(){ beginSleepUI();
-  api('PUT','/api/v1/machine/state/sleeping').catch(function(){ toast(t('tSleepFailed'),'err'); }); }
-function wakeFromSleep(){ endSleepUI();
-  if(state.machine.state==='sleeping'&&!_fwRunning) api('PUT','/api/v1/machine/state/idle').catch(function(){ toast(t('tWakeFailed'),'err'); }); }
+function enterSleep(){ return requestSleepState('sleeping',false); }
+function wakeFromSleep(){ return requestSleepState('idle',false); }
 // Eight offsets, none of them large enough to notice across a minute, all of them
 // far enough apart that no pixel carries the same glyph for long.
 var LT_CELL_CAP=60, LT_TICK=[650,1300];
@@ -12195,7 +12211,7 @@ function kpConfirm(){ var v=parseFloat(KP.str);
   rememberProfileYield(); syncRecipe(); pushRecipe(); closeModal(null,'keypadOverlay'); }
 
 // ── Preferences & settings ──────────────────────────────────────────
-var prefs={ hwAppStopOff:false, hwNoVolume:false, lockPics:true, lockMotion:'burst', lockOn:10, lockOff:50, autoDye:true, monClose:{}, night:false, nightAuto:false, geminiKey:'', claudeKey:'', openaiKey:'', aiProvider:'gemini', shotRead:'icon', wfKind:'', qrHost:'', lang:'auto', tempUnit:'C', weightUnit:'g', refillKitFull:'auto', monAuto:{espresso:true}, sleepDim:true, sleepBrightness:20,
+var prefs={ sleepExit:true, brewReconnect:true, hwAppStopOff:false, hwNoVolume:false, lockPics:true, lockMotion:'burst', lockOn:10, lockOff:50, autoDye:true, monClose:{}, night:false, nightAuto:false, geminiKey:'', claudeKey:'', openaiKey:'', aiProvider:'gemini', shotRead:'icon', wfKind:'', qrHost:'', lang:'auto', tempUnit:'C', weightUnit:'g', refillKitFull:'auto', monAuto:{espresso:true}, sleepDim:true, sleepBrightness:20,
   // Which scale this skin weighs a dose on. The gateway holds it open on request and attaches no meaning to it, so the choice lives here.
   dosingScaleId:'',
   // 'on' | 'off'. guideSrc is not chosen in settings: loading a profile makes
@@ -12782,7 +12798,44 @@ function releaseDosingForBrew(id){
   state.dosingConnected=false; state.dosingWeight=null;
   syncDoseTake(); syncRecipe();
   return releaseDosingScale(id); }
+// Bounded, idle-only discovery for a preferred primary scale powered on later.
+var _brewReconnectBusy=false, _brewRetryAt=0, _brewIdleSince=0;
+function setBrewReconnect(on){ prefs.brewReconnect=!!on; _brewRetryAt=0; savePrefs(); }
+function brewReconnectAllowed(id){
+  return !!id&&prefs.brewReconnect!==false&&gwSettings.preferredScaleId===id&&id!==dosingId()
+    &&!/^plugin:|^usb:/.test(id)&&id!=='usb-hds:any'
+    &&!document.hidden&&!_asleep&&!fwHoldsAwake()&&state.connected
+    &&state.machine.state==='idle'&&!state.scaleConnected&&!state.shotRunning
+    &&!state.steamRunning&&!state.waterRunning&&!state.flushRunning
+    &&!_dosingScanning&&!_connBusy&&!state.deviceBusy&&!connOpen(); }
+function reconnectBrewScale(){
+  var id=(gwSettings||{}).preferredScaleId;
+  if(_brewReconnectBusy) return Promise.resolve();
+  if(!brewReconnectAllowed(id)){ _brewIdleSince=0; return Promise.resolve(); }
+  var now=Date.now();
+  if(!_brewIdleSince){ _brewIdleSince=now; return Promise.resolve(); }
+  if(now-_brewIdleSince<10000||now<_brewRetryAt) return Promise.resolve();
+  _brewReconnectBusy=true; _brewRetryAt=now+30000;
+  return api('GET','/api/v1/settings').then(function(x){
+    if(x) gwSettings=x;
+    if(!brewReconnectAllowed(id)) return null;
+    return api('GET','/api/v1/devices');
+  }).then(function(list){
+    if(!Array.isArray(list)||!brewReconnectAllowed(id)) return null;
+    state.devices=list;
+    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&d.state==='connected'; })) return null;
+    return api('GET','/api/v1/devices/scan?connect=false',null,60000);
+  }).then(function(list){
+    if(!Array.isArray(list)||!brewReconnectAllowed(id)) return;
+    state.devices=list;
+    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&d.state==='connected'; })) return;
+    var target=list.filter(function(d){ return d.id===id&&d.type==='scale'; })[0];
+    if(!target||target.connectionRole==='auxiliary'||target.state==='connecting') return;
+    return api('PUT','/api/v1/devices/connect',{deviceId:id,connectionRole:'primary'},20000);
+  }).catch(function(){}).then(function(){
+    _brewReconnectBusy=false; _brewRetryAt=Date.now()+30000; loadDevices(); }); }
 function setBrewScale(id){
+  if(_brewReconnectBusy||_connBusy) return;
   var prev=brewScaleId();
   if(id===prev) return;
   if(id&&id===dosingId()){
@@ -12830,7 +12883,7 @@ function dosingWatchdog(){
   if(Date.now()-_dosingGreyAt<10000) return;
   _dosingGreyAt=Date.now();
   reopenDosingWs(); }
-setInterval(function(){ dosingWatchdog(); dosingMaybeHold(); },5000);
+setInterval(function(){ reconnectBrewScale(); dosingWatchdog(); dosingMaybeHold(); },5000);
 function dosingPickable(){
   var brew=brewScaleId(), pref=(gwSettings&&gwSettings.preferredScaleId)||'';
   return scaleDevices().filter(function(d){
