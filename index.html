@@ -9384,7 +9384,7 @@ function doseChipTap(){
   if(!o.live){ toast(doseWhyText(o.why)); return; }
   if(o.done) return;
   var was={doseIn:settings.doseIn, doseOut:settings.doseOut};
-  setDoseIn(o.w); syncRecipe(); pushRecipe();
+  setDoseIn(o.w); rememberProfileYield(); syncRecipe(); pushRecipe();
   _doseTaken={w:o.w, dose:settings.doseIn};
   syncDoseChip();
   toastActs(t('doseTaken').replace('{v}',convWeight(settings.doseIn).toFixed(1)+' '+weightUnitLabel()),
@@ -11378,19 +11378,33 @@ var YIELD_MAX=200, RATIO_MAX=5;
 function clampYield(v){
   var lo=Math.max(1,+settings.doseIn||1);
   return Math.max(lo,Math.min(YIELD_MAX,parseFloat((+v).toFixed(1)))); }
+// Keep the last recipe-card yield per profile. This preference starts with the
+// profile's own target and never rewrites the saved profile.
+function profileYieldKey(p){
+  if(!p) return null; var id=p.id;
+  if(id&&id!=='current'&&id!=='guide') return id;
+  var title=p.profile&&p.profile.title; return title?('t:'+title):null; }
+function profileYieldValue(v){ v=Number(v); return isFinite(v)&&v>0?Math.max(1,Math.min(YIELD_MAX,+v.toFixed(1))):null; }
+function selectedProfileYield(p){
+  var k=profileYieldKey(p), v=profileYieldValue(k&&prefs.profileYields&&prefs.profileYields[k]);
+  return v!=null?v:profileYieldValue(p&&p.profile&&p.profile.target_weight); }
+function rememberProfileYield(){
+  var k=profileYieldKey(curProfileObj), v=profileYieldValue(settings.doseOut);
+  if(!k||v==null) return; if(!prefs.profileYields) prefs.profileYields={};
+  if(prefs.profileYields[k]!==v){ prefs.profileYields[k]=v; savePrefs(); } }
 function setDoseIn(v){
   var r=recipeRatio()||null;
   settings.doseIn=Math.max(DOSE_MIN,Math.min(DOSE_MAX,parseFloat((+v).toFixed(1))));
   if(r){ settings.doseOut=clampYield(settings.doseIn*r); } }
 function adjust(key,delta){
   if(key!=='doseOut'&&lockedSay()) return;
-  if(key==='doseIn'){ setDoseIn(settings.doseIn+delta); syncRecipe(); pushRecipe(); return; }
-  settings[key]=parseFloat((settings[key]+delta).toFixed(1)); if(key==='doseOut') settings.doseOut=clampYield(settings.doseOut); syncRecipe(); pushRecipe(); }
+  if(key==='doseIn'){ setDoseIn(settings.doseIn+delta); rememberProfileYield(); syncRecipe(); pushRecipe(); return; }
+  settings[key]=parseFloat((settings[key]+delta).toFixed(1)); if(key==='doseOut') settings.doseOut=clampYield(settings.doseOut); rememberProfileYield(); syncRecipe(); pushRecipe(); }
 // Adjust the ratio directly -> recompute yield from current dose.
 // Stepping the ratio lands on a ratio worth stepping to: a yield set by hand
 // leaves 2.01, and one press of + should give 2.1, not 2.11.
 function adjustRatio(delta){ if(lockedSay()) return; var r=recipeRatio()||2; r=Math.max(1,Math.min(RATIO_MAX,parseFloat((r+delta).toFixed(1))));
-  settings.doseOut=clampYield(settings.doseIn*r); syncRecipe(); pushRecipe(); }
+  settings.doseOut=clampYield(settings.doseIn*r); rememberProfileYield(); syncRecipe(); pushRecipe(); }
 // A DE1 profile has no single brew temperature: every step carries its own.
 // The card shows the first step's, and a change shifts them all by the same
 // amount, so a profile that ramps its temperature keeps its ramp. What is
@@ -11768,6 +11782,9 @@ function applyPrefsObject(p){
   if(p.slHide&&typeof p.slHide==='object') prefs.slHide=p.slHide;
   if(p.brewTemp&&typeof p.brewTemp==='object') prefs.brewTemp=p.brewTemp;
   if(p.brewTempBase&&typeof p.brewTempBase==='object') prefs.brewTempBase=p.brewTempBase;
+  if(p.profileYields&&typeof p.profileYields==='object'&&!Array.isArray(p.profileYields)){
+    var py={}; Object.keys(p.profileYields).forEach(function(k){ var v=profileYieldValue(p.profileYields[k]); if(v!=null) py[k]=v; });
+    prefs.profileYields=py; }
   if(p.stopMult&&typeof p.stopMult==='object') prefs.stopMult=p.stopMult;
   if(p.stopBase&&typeof p.stopBase==='object') prefs.stopBase=p.stopBase;
   if(p.stopLast&&typeof p.stopLast==='object') prefs.stopLast=p.stopLast;
@@ -12175,7 +12192,7 @@ function kpConfirm(){ var v=parseFloat(KP.str);
   else if(KP.field==='doseOut'){ settings.doseOut=clampYield(v); }
   else if(KP.field==='doseIn'){ setDoseIn(v); }
   else { settings[KP.field]=parseFloat(v.toFixed(1)); }
-  syncRecipe(); pushRecipe(); closeModal(null,'keypadOverlay'); }
+  rememberProfileYield(); syncRecipe(); pushRecipe(); closeModal(null,'keypadOverlay'); }
 
 // ── Preferences & settings ──────────────────────────────────────────
 var prefs={ hwAppStopOff:false, hwNoVolume:false, lockPics:true, lockMotion:'burst', lockOn:10, lockOff:50, autoDye:true, monClose:{}, night:false, nightAuto:false, geminiKey:'', claudeKey:'', openaiKey:'', aiProvider:'gemini', shotRead:'icon', wfKind:'', qrHost:'', lang:'auto', tempUnit:'C', weightUnit:'g', refillKitFull:'auto', monAuto:{espresso:true}, sleepDim:true, sleepBrightness:20,
@@ -12191,7 +12208,7 @@ var prefs={ hwAppStopOff:false, hwNoVolume:false, lockPics:true, lockMotion:'bur
   // the touch ripple and the light on the loaded cover
   fx:true,
   // the temperature chosen for each profile, by profile id
-  brewTemp:{}, brewTempBase:{},
+  brewTemp:{}, brewTempBase:{}, profileYields:{},
   // Series hidden from the extraction graph, by legend key. Weight flow
   // starts hidden: the cumulative weight is what the recipe is about, and
   // two scale lines at once is a choice rather than a default.
@@ -14702,9 +14719,10 @@ function selectProfile(p,keepGuideSrc){
   // press just asked for, so it steps aside
   if(!keepGuideSrc&&chartReviewing&&guideFollowsProfile()) exitReview();
   var title=(p.profile&&p.profile.title)||p.id; curProfileObj=p;
+  var selectedYield=selectedProfileYield(p); if(selectedYield!=null) settings.doseOut=selectedYield;
   syncRecipe();
   if(chartBackToEspresso()) drawChart();
-  api('PUT','/api/v1/workflow',{profile:brewProfileForMachine(p.profile)}).then(function(){ toast('▶ '+title,'ok'); refreshCarouselMark(); stopSync(); }).catch(function(){ toast(t('tProfileError'),'err'); }); }
+  api('PUT','/api/v1/workflow',{profile:brewProfileForMachine(p.profile),context:{targetDoseWeight:settings.doseIn,targetYield:settings.doseOut}}).then(function(){ toast('▶ '+title,'ok'); refreshCarouselMark(); stopSync(); }).catch(function(){ toast(t('tProfileError'),'err'); }); }
 // A profile that is not in the strip has to be pinned into it first; one that is
 // only needs the marker moved, which keeps the carousel from jumping.
 function refreshCarouselMark(){
@@ -16993,7 +17011,7 @@ function applyUseSettings(){
     // Without this the batch stays with the coffee being replaced, and the
     // next shot is recorded against a bag it was not pulled from.
     ctxPatch.beanBatchId=c.beanBatchId||null; }
-  if(recipeTouched){ syncRecipe(); pushRecipe(); }
+  if(recipeTouched){ rememberProfileYield(); syncRecipe(); pushRecipe(); }
   if(Object.keys(ctxPatch).length){
     for(var k in ctxPatch) context[k]=ctxPatch[k];
     updateBeanInfo(); syncGrinder();
@@ -24548,7 +24566,7 @@ function aiApplyOne(a){
   else if(a.field==='ratio'){
     settings.doseOut=clampYield(settings.doseIn*(+a.to)); }
   else return false;
-  syncRecipe(); pushRecipe(); return true; }
+  rememberProfileYield(); syncRecipe(); pushRecipe(); return true; }
 function applyAiSug(i){
   var pin=agObj(); if(!pin) return;
   var x=pin.suggestions[i]; if(!x||!x.apply||x.done) return;
@@ -25432,7 +25450,7 @@ function wfHistApply(i){
   if(p) selectProfile(p,false,false);
   if(h.dose>0){ settings.doseIn=h.dose; }
   if(h['yield']>0){ settings.doseOut=h['yield']; }
-  syncRecipe(); pushRecipe();
+  rememberProfileYield(); syncRecipe(); pushRecipe();
   if(h.water&&h.water.vol>0) auxSet('waterVol',h.water.vol);
   if(h.steam){
     if(h.steam.temp>0) auxSet('steamTemp',h.steam.temp);
@@ -25517,7 +25535,7 @@ function wfKp(field){
       if(field==='ratio'){ settings.doseOut=clampYield(settings.doseIn*v); }
       else if(field==='doseIn') setDoseIn(v);
       else settings.doseOut=clampYield(v);
-      syncRecipe(); pushRecipe(); renderWf(); } }); }
+      rememberProfileYield(); syncRecipe(); pushRecipe(); renderWf(); } }); }
 function wfWaterHtml(){
   return '<div class="wf-rows">'
     +wfStepper(t('volume'),'ml',String(Math.round(settings.waterVol)),
