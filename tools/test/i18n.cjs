@@ -15,6 +15,12 @@ const ctx = { navigator: { language: 'en-US' }, prefs: {}, document: {
 vm.createContext(ctx);
 vm.runInContext(html.slice(html.indexOf('var I18N='), html.indexOf('// ── Fit 1280x800')), ctx);
 const { en, zh } = ctx.I18N;
+// English copies used to pass the structural checks. Only brands, units,
+// acronyms and placeholder-only labels may intentionally equal English.
+const unchanged=new Set(['mlShort','flowShort','rpmLbl','catAI','fromViz','fcSec','phSrcViz','vfTds','tdsPct','dzXTab','fromPourstep','connScanItem','verCount','chgProf']);
+for(const k of Object.keys(zh)){
+  assert.ok(unchanged.has(k)||JSON.stringify(zh[k])!==JSON.stringify(en[k]),k+' is untranslated English');
+}
 assert.deepEqual(Object.keys(zh).sort(), Object.keys(en).sort());
 const holders = s => (s.match(/\{\w+\}/g) || []).sort();
 for (const k of Object.keys(en)) {

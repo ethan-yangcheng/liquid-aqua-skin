@@ -19,6 +19,9 @@ user's requirements and records known limitations; keep it current.
   of the user's optional preferred brewing-scale reconnect feature.
 - Keep localization complete as upstream adds/removes keys. Retain regression
   coverage; adapt extraction points when code moves rather than weakening tests.
+- Preserve C06–C07 in the customization register: previous Chinese text metrics
+  in zh-typography.css and Streamline extraction axes (main 0–10, monitor 0–14,
+  one-unit ticks, live data using 93% of the width, weight flow by default).
 - For runtime changes, run `node tools/test/i18n.cjs`,
   `node tools/test/yield-step.cjs`, `node tools/test/sleep-scale.cjs`, and
   `git diff --check`, plus checks appropriate to the changed upstream features.

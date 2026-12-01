@@ -1,0 +1,241 @@
+/* Chinese typography restored from 1.248.0-zh.3 (94d99c4).
+   Text metrics only: keep the current functional layout and other languages. */
+/* The redesigned recipe uses ID-specific rules. These text-only overrides
+   also reach its new markup; no old grid dimensions are restored. */
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .dose-stack>.dose-num,
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .dose-stack>.rv,
+html:lang(zh-Hans) .app #grinderCard .th-wrap>.grind-val,
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .th-wrap>.th-val{font-size:24px;font-weight:800;line-height:1;letter-spacing:-.03em}
+html:lang(zh-Hans) .app .recipe .rc-mode .dose-stack>.dose-num,
+html:lang(zh-Hans) .app .recipe .rc-mode .dose-stack>.rv{font-size:19px}
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .dose-stack>.dose-lbl,
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .rc-info>.dose-lbl{font-size:10px;font-weight:700;line-height:14px}
+html:lang(zh-Hans) .app :is(#recipeNormal,#grinderCard,.rc-mode) .lu{font-size:11px;font-weight:700}
+html:lang(zh-Hans) .lock-clock{font-size:132px;font-weight:200}
+html:lang(zh-Hans) .lock-date{font-size:22px}
+html:lang(zh-Hans) .lock-hint{font-size:13px;font-weight:600}
+html:lang(zh-Hans) .brand .hdr-clock{font-size:12px;font-weight:800;letter-spacing:.2px;line-height:1}
+html:lang(zh-Hans) .brand h1{font-weight:800}
+html:lang(zh-Hans) .batt .batt-pct{font-weight:800}
+html:lang(zh-Hans) .water-nums .pct{font-weight:800}
+html:lang(zh-Hans) .water-nums .lbl{text-transform:uppercase;letter-spacing:.08em}
+html:lang(zh-Hans) .htemp .ht-v{font-weight:800}
+html:lang(zh-Hans) .htemp .ht-l{text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .weight-num{font-weight:800}
+html:lang(zh-Hans) .timer-big{font-weight:800}
+html:lang(zh-Hans) .gauge-val{font-weight:800}
+html:lang(zh-Hans) .temp-info .lbl{text-transform:uppercase}
+html:lang(zh-Hans) .temp-info .val{font-weight:800}
+html:lang(zh-Hans) .temp-card .chart-title{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .cur-tag{letter-spacing:.1em;text-transform:uppercase}
+html:lang(zh-Hans) .cam-qr-title{font-weight:800}
+html:lang(zh-Hans) .album .al-group{font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .album .al-nametext{font-weight:800}
+html:lang(zh-Hans) .album.center .al-nametext{font-size:13px}
+html:lang(zh-Hans) body.brewing .album.center .al-group{font-size:13px}
+html:lang(zh-Hans) body.brewing .cc-hint.brewing{font-weight:800}
+html:lang(zh-Hans) .recipe-title{text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .th-unit{font-weight:800;text-transform:uppercase}
+html:lang(zh-Hans) .th-orig{font-weight:800}
+html:lang(zh-Hans) .th-val{font-weight:800}
+html:lang(zh-Hans) .dose-adj.two .ms-btn{font-weight:800}
+html:lang(zh-Hans) .dose-num{font-weight:800}
+html:lang(zh-Hans) .dose-lbl{text-transform:uppercase}
+html:lang(zh-Hans) .dose-lbl .lu{font-weight:800}
+html:lang(zh-Hans) .dose-fn-b{font-weight:800}
+html:lang(zh-Hans) .dose-fn-n{font-weight:800}
+html:lang(zh-Hans) .dose-live{font-weight:800}
+html:lang(zh-Hans) .rv{font-weight:800}
+html:lang(zh-Hans) .rl{text-transform:uppercase}
+html:lang(zh-Hans) .rc-live{font-weight:800}
+html:lang(zh-Hans) .rc-alert{font-weight:900}
+html:lang(zh-Hans) .dz-tabs .dz-all{font-size:12px}
+html:lang(zh-Hans) .dz-num{font-weight:800}
+html:lang(zh-Hans) .ls-flag{font-size:10px;font-weight:800}
+html:lang(zh-Hans) .mcal-new label{font-weight:800}
+html:lang(zh-Hans) .mcal-new .mcal-val{font-weight:800}
+html:lang(zh-Hans) .mcal-new input{font-weight:800}
+html:lang(zh-Hans) .fm-reset{font-size:12px}
+html:lang(zh-Hans) .ag-more summary{font-weight:800}
+html:lang(zh-Hans) .ag-c{font-weight:800}
+html:lang(zh-Hans) .ag-w{font-size:12px;font-weight:600}
+html:lang(zh-Hans) .ag-done{font-size:12px;font-weight:800}
+html:lang(zh-Hans) .ag-apply{font-size:13px}
+html:lang(zh-Hans) .live-grid .live-adj.two .ms-btn{font-weight:800}
+html:lang(zh-Hans) .live-num{font-weight:800}
+html:lang(zh-Hans) .live-kind{font-weight:800}
+html:lang(zh-Hans) .bg-link{font-weight:800}
+html:lang(zh-Hans) .bg-using{font-weight:800}
+html:lang(zh-Hans) .bg-cover-init{font-weight:900}
+html:lang(zh-Hans) .bg-dial{font-weight:900}
+html:lang(zh-Hans) .bg-rest{font-size:11px;font-weight:800}
+html:lang(zh-Hans) .bg-left{font-size:11px;font-weight:700}
+html:lang(zh-Hans) .bg-chip{font-size:10px;font-weight:700}
+html:lang(zh-Hans) .bg-sort{font-size:12px;font-weight:700}
+html:lang(zh-Hans) #bgList .bg-card.sel::after{font-weight:800}
+html:lang(zh-Hans) .toast-act{font-weight:800}
+html:lang(zh-Hans) .thmb.bg-init{font-weight:800}
+html:lang(zh-Hans) .grind-val{font-weight:800}
+html:lang(zh-Hans) .bl-head .bl-pct{font-weight:800}
+html:lang(zh-Hans) .bl-total{font-weight:800}
+html:lang(zh-Hans) .bl-item .i{font-weight:800}
+html:lang(zh-Hans) .bean-chip .n{font-weight:800}
+html:lang(zh-Hans) .ls-head{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .ls-stat .v{font-weight:800}
+html:lang(zh-Hans) .ls-stat .l{text-transform:uppercase}
+html:lang(zh-Hans) .ep-act{font-size:13px;font-weight:700}
+html:lang(zh-Hans) body.ep-wide .ep-item.sel::after{font-weight:800}
+html:lang(zh-Hans) .ep-selbar .n{font-weight:800}
+html:lang(zh-Hans) .ep-title{font-weight:800;letter-spacing:-.02em}
+html:lang(zh-Hans) .ep-close{font-size:13px;font-weight:700}
+html:lang(zh-Hans) .tge-sec{font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+html:lang(zh-Hans) .tge-check.on::after{font-weight:800}
+html:lang(zh-Hans) .ep-taghead .tf-name{text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .viz-rn{font-weight:800}
+html:lang(zh-Hans) .viz-st .v{font-weight:800}
+html:lang(zh-Hans) .viz-st .l{text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .ep-pf>span{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .ep-calbtn b{font-weight:800}
+html:lang(zh-Hans) .mp-n{font-weight:800}
+html:lang(zh-Hans) .mp-c .v{font-weight:800}
+html:lang(zh-Hans) .mp-c .l{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+html:lang(zh-Hans) .mp-d{font-size:10px;font-weight:800}
+html:lang(zh-Hans) .rm-grp{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .ep-batch.on{font-weight:800}
+html:lang(zh-Hans) .ep-batch.on:not(.add)::before{font-weight:900}
+html:lang(zh-Hans) .ep-sw.custom span{font-weight:800}
+html:lang(zh-Hans) .rec-btn{font-weight:800}
+html:lang(zh-Hans) .rec-head{font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .ep-roastlab{font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .ep-roast{font-size:11px;font-weight:700}
+html:lang(zh-Hans) .ep-group-head{font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+html:lang(zh-Hans) .ep-card .mt{text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .cc-lab{font-weight:800}
+html:lang(zh-Hans) .ep-card .nm{font-weight:800}
+html:lang(zh-Hans) .ep-loaded{font-weight:800}
+html:lang(zh-Hans) .bg-tab{font-size:12px;font-weight:800}
+html:lang(zh-Hans) .aip-src label span{font-weight:800}
+html:lang(zh-Hans) .aip-q{font-weight:800}
+html:lang(zh-Hans) .aip-pair .l{font-weight:800}
+html:lang(zh-Hans) .aip-chk{font-size:12px;font-weight:700}
+html:lang(zh-Hans) .aip-num input{font-weight:800}
+html:lang(zh-Hans) .ep-aibtn.aip-open{font-weight:800}
+html:lang(zh-Hans) .aip-out .t{font-weight:800}
+html:lang(zh-Hans) .ep-guide-t{font-weight:800}
+html:lang(zh-Hans) .ep-visual-title{text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .ep-pump-toggle button{font-size:11px;font-weight:700}
+html:lang(zh-Hans) .ep-slider-row .val{font-weight:800}
+html:lang(zh-Hans) .ep-section-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .prow-name{font-weight:800}
+html:lang(zh-Hans) .prow-badge{font-weight:800}
+html:lang(zh-Hans) .bh-filter{font-weight:800}
+html:lang(zh-Hans) .bg-title{font-weight:800}
+html:lang(zh-Hans) .bg-guide-h{font-weight:800}
+html:lang(zh-Hans) .bg-guide-row b{font-weight:800}
+html:lang(zh-Hans) .bg-tab2{font-weight:800}
+html:lang(zh-Hans) .bh-head>span:first-child{font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .bh-v{font-weight:800}
+html:lang(zh-Hans) .bh-gh{font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .ai-scan-head>span:first-child{font-weight:800}
+html:lang(zh-Hans) .bp-lab{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .ai-thumb-k{font-weight:900}
+html:lang(zh-Hans) .ai-thumb-x{font-weight:800}
+html:lang(zh-Hans) .mb-title{font-weight:800}
+html:lang(zh-Hans) .cs-way-h{font-weight:800}
+html:lang(zh-Hans) .cs-way-n{font-weight:800}
+html:lang(zh-Hans) .ph-tab{font-size:11px;font-weight:800}
+html:lang(zh-Hans) .ph-tab .ic{font-size:19px;line-height:1}
+html:lang(zh-Hans) .pl-prof{font-weight:800}
+html:lang(zh-Hans) .pl-rate{font-weight:800}
+html:lang(zh-Hans) .tc-head .tc-t{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .tc-head .tc-car{font-size:10px}
+html:lang(zh-Hans) .tc-grp{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .tc-pip{font-size:11px;font-weight:800}
+html:lang(zh-Hans) .pl-rate-k{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .mb-shoot .lead{font-weight:800}
+html:lang(zh-Hans) .mb-sec-h{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .sl-dt-title{font-weight:800}
+html:lang(zh-Hans) .sl-dt-sub{font-size:12px}
+html:lang(zh-Hans) .sl-metric .v{font-size:20px;font-weight:800}
+html:lang(zh-Hans) .sl-metric .l{font-size:11px;font-weight:700;text-transform:uppercase}
+html:lang(zh-Hans) .wf-title{font-weight:800}
+html:lang(zh-Hans) .wf-dot{font-weight:800}
+html:lang(zh-Hans) .wf-card .n{font-weight:800}
+html:lang(zh-Hans) .wf-hist-h{font-weight:800}
+html:lang(zh-Hans) .wf-hist-go .k{font-weight:800}
+html:lang(zh-Hans) .wf-hist-x{font-weight:800}
+html:lang(zh-Hans) .wf-row .l{font-weight:800}
+html:lang(zh-Hans) .wf-stage{font-weight:800}
+html:lang(zh-Hans) .wf-stage .arr{font-weight:800}
+html:lang(zh-Hans) .mon-title{font-weight:800}
+html:lang(zh-Hans) .mon-state{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .mon-stop{font-weight:800}
+html:lang(zh-Hans) .live-left{font-weight:800}
+html:lang(zh-Hans) .mon-temp-title{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .mon-lbl{font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+html:lang(zh-Hans) .mon-big{font-weight:800}
+html:lang(zh-Hans) .mon-recipe-row b{font-weight:800}
+html:lang(zh-Hans) .mon-aux-row{font-weight:800}
+html:lang(zh-Hans) .mon-ratio{font-weight:800}
+html:lang(zh-Hans) .sl-cmp{font-weight:800}
+html:lang(zh-Hans) .cmp-table th{font-weight:800;text-transform:uppercase}
+html:lang(zh-Hans) .cmp-table td{font-weight:800}
+html:lang(zh-Hans) .sl-ai-head span{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .tune-step{font-weight:800}
+html:lang(zh-Hans) .tune-field{text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .tune-move{font-weight:800}
+html:lang(zh-Hans) .tp-mark{font-weight:900}
+html:lang(zh-Hans) .ai-verdict{font-size:15px;font-weight:700}
+html:lang(zh-Hans) .ai-sug-c{font-weight:800}
+html:lang(zh-Hans) .fb-mark{font-weight:800}
+html:lang(zh-Hans) .ep-grid th{font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+html:lang(zh-Hans) .ep-grid .ix{font-weight:800}
+html:lang(zh-Hans) .ep-grid .gname{font-weight:800}
+html:lang(zh-Hans) .ep-grid .gv{font-weight:800}
+html:lang(zh-Hans) .kp-seg .ep-pump-toggle button{font-size:12px}
+html:lang(zh-Hans) .ep-grid td.xc{font-weight:800}
+html:lang(zh-Hans) .ep-kindkey{font-weight:800}
+html:lang(zh-Hans) .ep-kindkey b{font-weight:800}
+html:lang(zh-Hans) .ep-grid td.ops button{font-weight:800}
+html:lang(zh-Hans) .ep-step-head .who{font-weight:800}
+html:lang(zh-Hans) .ep-step-head .who .n{font-weight:800}
+html:lang(zh-Hans) .ep-exit-t{font-weight:800}
+html:lang(zh-Hans) .ep-step-add{font-size:12px;font-weight:700}
+html:lang(zh-Hans) .ep-afc .afc-v{font-weight:800}
+html:lang(zh-Hans) .modal-title{font-weight:800;letter-spacing:-.02em}
+html:lang(zh-Hans) .modal-close{font-size:17px}
+html:lang(zh-Hans) .preset-lbl{text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .ep-imp-t .n{font-weight:800}
+html:lang(zh-Hans) .live-milk{font-weight:800}
+html:lang(zh-Hans) .cn-sec-h{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+html:lang(zh-Hans) .cn-name{font-size:13px;font-weight:800;line-height:1.25}
+html:lang(zh-Hans) .cn-sub{font-size:10px;font-weight:600}
+html:lang(zh-Hans) .opt-val{font-weight:800}
+html:lang(zh-Hans) .us-val{font-weight:800}
+html:lang(zh-Hans) .m-btn{font-size:14px;font-weight:700}
+html:lang(zh-Hans) .kp-display #kpValue{font-size:38px;font-weight:800}
+html:lang(zh-Hans) .kp-display .kp-unit{font-size:16px;font-weight:700}
+html:lang(zh-Hans) .kp-key{font-size:22px;font-weight:700}
+html:lang(zh-Hans) .kp-key.kp-del{font-size:19px}
+html:lang(zh-Hans) .plugin-name{font-weight:800}
+html:lang(zh-Hans) .sp-nav-item{font-size:14px;font-weight:700}
+html:lang(zh-Hans) .sp-nav-item .ic{font-size:17px;text-align:center}
+html:lang(zh-Hans) .set-val{font-weight:800}
+html:lang(zh-Hans) .sp-cat-title{font-weight:800}
+html:lang(zh-Hans) .tr-t{font-weight:800}
+html:lang(zh-Hans) .sp-tab{font-size:13px;font-weight:700}
+html:lang(zh-Hans) .sc-col-h{font-weight:800}
+html:lang(zh-Hans) .sp-info-cell .k{text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .sp-info-cell .v{font-weight:800}
+html:lang(zh-Hans) .set-name{font-size:14px;font-weight:800}
+html:lang(zh-Hans) .set-desc{font-size:11px;line-height:1.3}
+html:lang(zh-Hans) .sk-ver{font-weight:800}
+html:lang(zh-Hans) .sk-badge{font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .field label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+html:lang(zh-Hans) .field input{font-size:14px}
+html:lang(zh-Hans) .field textarea{font-size:14px}
+html:lang(zh-Hans) .field select{font-size:14px}
+html:lang(zh-Hans) .field label.bean-check input[type=checkbox]:checked::after{font-weight:900}
+html:lang(zh-Hans) .edit-sim-title{text-transform:uppercase}
+html:lang(zh-Hans) .step-badge{text-transform:uppercase}
+html:lang(zh-Hans) .toast{font-size:14px;font-weight:700}

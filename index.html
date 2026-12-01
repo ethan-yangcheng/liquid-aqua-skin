@@ -3511,6 +3511,7 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
 body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-stat .vr::after{color:#fbbf24}
 .app .ls-empty{text-align:left;font-size:15px;line-height:1.4;padding:2px 0}
 </style>
+<link rel="stylesheet" href="zh-typography.css">
 </head>
 <body>
 <div class="stage-wrap">
@@ -7076,207 +7077,207 @@ var I18N={
     brewReconnect:"自动重连首选萃取秤", brewReconnectDesc:"机器唤醒且空闲时，约每 30 秒寻找一次断开的首选萃取秤。",
     tankLevelTitle:"水箱水位", groupTempTitle:"冲煮头温度", mixTempTitle:"混合水温", steamTempTitle:"蒸汽锅炉温度",
     grinderSettingsTitle:"磨豆机设置", grindPresetPh:"中", grindPresetsPh:"细, 中, 粗", burrGeomPh:"flat（平刀）/ conical（锥刀）", tempChangedSteps:"已移动所有温度步骤",
-    milkTapCue:"Tap to take",
-    grReadLbl:"Reads",
-    doseChipAria:"Put {s}’s {v} in the dose",
-    takeBar:"{s} {v} into the dose",
-    takeMeasuring:"{s} {v} settling",
-    takeDone:"{v} in the dose",
-    tempProfLbl:"Profile",
-    kpProfTemp:"Profile’s {v}",
-    grDevVal:"reads {v}",
-    grManualDial:"Grind dialled by hand",
-    grManualHint:"The card records the grind you dial and sends nothing to the grinder for it. Speeds still go to the grinder.",
-    chipStale:"The scale has gone quiet · check it",
-    chipDosingOff:"The dosing scale is not connected",
-    chipEmpty:"Put the beans on the scale",
-    chipUnstable:"It can go in once the weight settles",
-    doseTaken:"Dose {v} set",
-    noWeightStop:"Will not stop on weight",
-    stopEndLbl:"Profile ends",
-    stopHaltLbl:"Profile stops",
-    stopAbout:"about",
-    stReady:"Ready",
-    stHeating:"Heating",
-    stBrewing:"Brewing",
-    stSteam:"Steam",
-    stWater:"Hot water",
-    stFlush:"Flush",
-    stRefill:"Low water",
-    stSleep:"Asleep",
-    stNoMachine:"No machine",
-    stBusy:"Busy",
-    stError:"Error",
-    refillSub:"Fill the tank",
-    lockShot:"While a shot runs only the yield can change",
-    lockBanner:"Brewing · only the yield can change",
-    rdNoScale:"No scale",
-    rdConnect:"Connect",
-    rdTakeScale:"Use scale {v}",
-    kpTakeScale:"Use scale reading {v}",
-    rdScanning:"Looking for the dosing scale…",
-    beanPick:"Pick a bean",
-    beanChange:"Change bean",
-    noBeanDesc:"Pick a bean and its roast date and rest show here, and are saved with each shot.",
-    stopAtG:"Stops at {v}",
-    stopByProfile:"Set by the profile",
-    stopNoScale:"Ends with the profile",
-    stopThisShot:"Applies to this shot",
-    lastShotT:"Last shot",
-    devicesLbl:"Devices",
-    devicesIng:"Connecting",
-    grStLinked:"linked",
-    grStRead:"read only",
-    grStHand:"by hand",
-    grObs:"grinder {v}",
-    nowVal:"now {v}",
-    roastShort:"Roasted",
-    feedShort:"Feed",
-    ratioShort:"Ratio",
+    milkTapCue:"轻点取用",
+    grReadLbl:"读数",
+    doseChipAria:"将 {s} 的 {v} 用作粉量",
+    takeBar:"将 {s} 的 {v} 用作粉量",
+    takeMeasuring:"{s} 的 {v} 正在稳定",
+    takeDone:"粉量已设为 {v}",
+    tempProfLbl:"曲线",
+    kpProfTemp:"曲线设定 {v}",
+    grDevVal:"读数 {v}",
+    grManualDial:"手动调整研磨度",
+    grManualHint:"此卡片记录手动设置的研磨度，不向磨豆机发送研磨度指令。转速设置仍会发送给磨豆机。",
+    chipStale:"秤读数已停止更新 · 请检查",
+    chipDosingOff:"称豆秤未连接",
+    chipEmpty:"请将咖啡豆放到秤上",
+    chipUnstable:"重量稳定后即可取用",
+    doseTaken:"粉量已设为 {v}",
+    noWeightStop:"不会按重量停止",
+    stopEndLbl:"曲线结束",
+    stopHaltLbl:"曲线停止",
+    stopAbout:"约",
+    stReady:"就绪",
+    stHeating:"加热中",
+    stBrewing:"萃取中",
+    stSteam:"蒸汽",
+    stWater:"热水",
+    stFlush:"冲洗",
+    stRefill:"缺水",
+    stSleep:"休眠中",
+    stNoMachine:"未连接咖啡机",
+    stBusy:"忙碌中",
+    stError:"错误",
+    refillSub:"请给水箱加水",
+    lockShot:"萃取过程中只能调整出液量",
+    lockBanner:"萃取中 · 仅可调整出液量",
+    rdNoScale:"未连接电子秤",
+    rdConnect:"连接",
+    rdTakeScale:"取用秤读数 {v}",
+    kpTakeScale:"使用秤读数 {v}",
+    rdScanning:"正在寻找称豆秤…",
+    beanPick:"选择咖啡豆",
+    beanChange:"更换咖啡豆",
+    noBeanDesc:"选择咖啡豆后，这里会显示烘焙日期和养豆天数，并随每杯萃取保存。",
+    stopAtG:"达到 {v} 时停止",
+    stopByProfile:"由曲线设定",
+    stopNoScale:"随曲线结束",
+    stopThisShot:"应用于本次萃取",
+    lastShotT:"上一杯",
+    devicesLbl:"设备",
+    devicesIng:"连接中",
+    grStLinked:"已联动",
+    grStRead:"只读",
+    grStHand:"手动",
+    grObs:"磨豆机 {v}",
+    nowVal:"当前 {v}",
+    roastShort:"烘焙",
+    feedShort:"进豆",
+    ratioShort:"粉液比",
     fromPourstep:"Pourstep",
-    fromPourstepDesc:"An espresso recipe, by the 4-digit code the Pourstep app shows",
-    psTitle:"Get from Pourstep",
-    psHint:"On Pourstep, open an espresso recipe and tap “Decaid code”. Type the 4 digits here.",
-    psUse:"Use it now",
-    psGo:"Get recipe",
-    psWorking:"Getting…",
-    psAdded:"Added: {n}",
-    psNotFound:"That code is wrong or has expired. Codes last 24 hours — get a new one on Pourstep.",
-    psBadCode:"Type the 4-digit code.",
-    psRateLimited:"Too many tries. Wait a moment and try again.",
-    psUnreachable:"Could not reach Pourstep. Check the internet connection and try again.",
-    psSaveFailed:"Decaid could not save the profile",
-    psNoPlugin:"The Pourstep plugin is not installed or is turned off. Add it on the Plugins page.",
-    psFailed:"Could not get the recipe",
-    originRefused:"Decaid does not take changes from this page’s address.",
-    originName:"This page is open by the name {h}, and Decaid takes changes only from a page opened by its number, so saves here will fail.",
-    originOpenAt:"Open {u} instead.",
-    originOpenIp:"Open it by the tablet’s IP address instead, as the Decaid app shows it.",
-    appLocalApproval:"Approve the install on the tablet itself.",
-    phAgo:"{m} · {n} s ago",
-    phStaleSub:"reading from {n} s ago",
-    phWaiting:"Waiting for the machine to answer",
-    phStop:"Stop",
-    phStopping:"Stopping…",
-    phStopFailed:"Could not stop the machine",
-    phRecipeNow:"Recipe now",
-    phElapsed:"elapsed",
-    phLeft:"{v} to go",
-    phNoScale:"No scale · the profile ends it",
-    phMilkStop:"Milk · stops at {v}°",
-    phJustShot:"Shot just pulled",
-    phRecording:"Saving the record…",
-    phRateShot:"Rate this shot",
-    phSecs:"{n} s",
-    phRdBasket:"Basket",
-    phRdMix:"Mix",
-    phPlumbedV:"Plumbed",
-    phPlumbedL:"water line",
-    csNoCamLine:"This address cannot use the browser camera",
-    phoneQrHow:"Scan the code with the phone’s camera, or open the address below.",
-    phoneQrIpHint:"If the tablet’s IP address changes, the code has to be scanned again.",
-    phoneHostLink:"Type the address",
-    phoneNoQr:"No QR code",
-    phoneNoIp:"The gateway did not say what the tablet’s IP address is. Look it up in the tablet’s Wi-Fi settings and type it here to make the code.",
-    phoneTabletIp:"Tablet IP",
-    phoneMakeQr:"Make the QR code",
-    phoneIpBad:"Type the IP address as numbers, such as 192.168.0.20",
-    phAddrTitle:"The address this phone opens",
-    phAddrHint:"If the tablet’s IP address changes, scan the code in the tablet’s Settings › Phone again.",
-    connStConnecting:"Connecting",
-    connRetrying:"Searching again…",
-    cellTemp:"Temp",
-    milkStopCell:"Stop at",
-    connScanFound:"Found {list}",
+    fromPourstepDesc:"输入 Pourstep 显示的四位代码，导入意式配方",
+    psTitle:"从 Pourstep 导入",
+    psHint:"在 Pourstep 中打开意式配方，点击“Decaid code”，然后在此输入四位数字。",
+    psUse:"立即使用",
+    psGo:"获取配方",
+    psWorking:"获取中…",
+    psAdded:"已添加：{n}",
+    psNotFound:"代码错误或已过期。代码有效期为 24 小时，请在 Pourstep 中重新获取。",
+    psBadCode:"请输入四位代码。",
+    psRateLimited:"尝试次数过多，请稍后重试。",
+    psUnreachable:"无法连接 Pourstep，请检查网络后重试。",
+    psSaveFailed:"Decaid 无法保存曲线",
+    psNoPlugin:"Pourstep 插件未安装或未启用，请前往插件页面添加。",
+    psFailed:"无法获取配方",
+    originRefused:"Decaid 不接受来自当前页面地址的修改。",
+    originName:"当前页面通过主机名 {h} 打开，而 Decaid 只接受通过 IP 地址打开的页面提交修改，因此此处无法保存。",
+    originOpenAt:"请改用 {u} 打开。",
+    originOpenIp:"请使用 Decaid 应用中显示的平板 IP 地址打开。",
+    appLocalApproval:"请在平板上确认安装。",
+    phAgo:"{m} · {n} 秒前",
+    phStaleSub:"{n} 秒前的读数",
+    phWaiting:"等待咖啡机响应",
+    phStop:"停止",
+    phStopping:"正在停止…",
+    phStopFailed:"无法停止咖啡机",
+    phRecipeNow:"当前配方",
+    phElapsed:"已用时",
+    phLeft:"剩余 {v}",
+    phNoScale:"未连接秤 · 随曲线结束",
+    phMilkStop:"牛奶 · 达到 {v}° 时停止",
+    phJustShot:"刚完成的萃取",
+    phRecording:"正在保存记录…",
+    phRateShot:"评价这杯咖啡",
+    phSecs:"{n} 秒",
+    phRdBasket:"粉碗",
+    phRdMix:"混合水温",
+    phPlumbedV:"直连供水",
+    phPlumbedL:"供水管路",
+    csNoCamLine:"当前地址无法使用浏览器相机",
+    phoneQrHow:"使用手机相机扫码，或打开下方地址。",
+    phoneQrIpHint:"平板 IP 地址改变后，需要重新扫码。",
+    phoneHostLink:"输入地址",
+    phoneNoQr:"暂无二维码",
+    phoneNoIp:"网关未提供平板 IP 地址。请在平板 Wi-Fi 设置中查找并填入此处，以生成二维码。",
+    phoneTabletIp:"平板 IP 地址",
+    phoneMakeQr:"生成二维码",
+    phoneIpBad:"请输入数字格式的 IP 地址，例如 192.168.0.20",
+    phAddrTitle:"手机访问地址",
+    phAddrHint:"平板 IP 地址改变后，请在平板的“设置 › 手机”中重新扫码。",
+    connStConnecting:"连接中",
+    connRetrying:"重新搜索中…",
+    cellTemp:"温度",
+    milkStopCell:"停止温度",
+    connScanFound:"已找到 {list}",
     connScanItem:"{k} ×{n}",
-    connScanNone:"No new devices found",
-    connDevice:"Device",
-    epDirtyMark:"Changed",
-    epDirtyTitle:"Discard your changes?",
-    epDirtyBody:"This profile has changes that are not saved.",
-    epDiscard:"Discard",
-    epKeepEditing:"Keep editing",
-    epNoChange:"Nothing has changed.",
-    epSavedVersion:"Saved as a new version. The earlier one is kept, hidden.",
-    epSavedCopy:"Saved as your own copy: {n}",
-    epMatched:"This is the same as a profile you already have, so that one is used.",
-    epMatchedOld:"This is the same as an earlier version, which is back in the list.",
-    epDefaultName:"A default profile cannot be renamed on its own. Change a step and it is saved as your own copy.",
-    epWfAfterShot:"Saved. The machine gets it when this shot ends.",
-    epStepsMax:"A profile holds {n} steps at most.",
-    epStepsCap:"{n} steps max",
-    agNext:"To change for the next shot",
-    lcOk:"OK",
-    kpRange:"{a} – {b} {u} · now {v}",
-    slRecentN:"Recent · {n}",
-    slAll:"All",
-    slGroupTemp:"Group temp",
-    grpTarget:"Target",
-    grpNext:"To the next step · whichever comes first",
-    grpLimits:"Limits",
-    epDetails:"Details",
-    profName:"Profile name",
-    metaStop:"Stop",
-    addExit:"Condition",
-    stepKind:"kind",
-    stepActions:"Step actions: up, down, duplicate, delete",
-    delAgain:"Press again to delete",
-    limClear:"Remove {n}",
-    xcTime:"time",
-    xcWeight:"weight {v} g",
-    xcVolume:"volume {v} ml",
-    verHistory:"Version history",
+    connScanNone:"未发现新设备",
+    connDevice:"设备",
+    epDirtyMark:"已修改",
+    epDirtyTitle:"放弃修改？",
+    epDirtyBody:"此曲线有尚未保存的修改。",
+    epDiscard:"放弃修改",
+    epKeepEditing:"继续编辑",
+    epNoChange:"没有任何修改。",
+    epSavedVersion:"已保存为新版本，旧版本已保留并隐藏。",
+    epSavedCopy:"已保存为自己的副本：{n}",
+    epMatched:"与已有曲线相同，已使用已有曲线。",
+    epMatchedOld:"与某个历史版本相同，该版本已恢复到列表中。",
+    epDefaultName:"默认曲线不能单独重命名。修改步骤后，可保存为自己的副本。",
+    epWfAfterShot:"已保存，本次萃取结束后发送给咖啡机。",
+    epStepsMax:"一条曲线最多包含 {n} 个步骤。",
+    epStepsCap:"最多 {n} 个步骤",
+    agNext:"调整下一杯",
+    lcOk:"确定",
+    kpRange:"{a} – {b} {u} · 当前 {v}",
+    slRecentN:"最近 · {n}",
+    slAll:"全部",
+    slGroupTemp:"冲煮头温度",
+    grpTarget:"目标",
+    grpNext:"进入下一步 · 任一条件先满足即切换",
+    grpLimits:"限制",
+    epDetails:"详情",
+    profName:"曲线名称",
+    metaStop:"停止",
+    addExit:"条件",
+    stepKind:"类型",
+    stepActions:"步骤操作：上移、下移、复制、删除",
+    delAgain:"再次点击删除",
+    limClear:"移除 {n}",
+    xcTime:"时间",
+    xcWeight:"重量 {v} g",
+    xcVolume:"体积 {v} ml",
+    verHistory:"版本历史",
     verCount:"{n}",
-    verHint:"A version is kept each time changed steps are saved. Tap one to lay it over the curve.",
-    verCurrent:"Current",
-    verNow:"Now",
-    verOldNote:"Small figures are the {w} values",
-    verOld:"was {v}",
-    verRestore:"Restore this version",
-    verRestoreAsk:"Restore the {w} version?",
-    verRestoreBody:"It is loaded into the editor, not saved. Saving it makes a new version.",
-    verRestoreOk:"Load it",
-    verRestored:"Loaded the {w} version. Saving makes it a new version.",
-    verEmpty:"No other versions yet. Save changed steps and they are kept here.",
-    verLoading:"Loading versions…",
-    verFail:"Could not read the versions",
-    verClose:"Close version history",
-    verToday:"Today {t}",
-    verYesterday:"Yesterday {t}",
-    verFirst:"First saved",
-    verNone:"none",
-    chgFirst:"First saved with {n} steps",
-    chgStep:"Step {i} {f} {a} → {b}",
-    chgAdd:"Step added: {n}",
-    chgDel:"Step removed: {n}",
-    chgOrder:"Steps reordered",
-    chgExitAdd:"Step {i} exit added: {x}",
-    chgExitDel:"Step {i} exit removed",
+    verHint:"每次修改步骤并保存时都会保留一个版本，点击版本可叠加对比曲线。",
+    verCurrent:"当前版本",
+    verNow:"当前",
+    verOldNote:"小号数字为 {w} 的数值",
+    verOld:"原为 {v}",
+    verRestore:"恢复此版本",
+    verRestoreAsk:"恢复 {w} 的版本？",
+    verRestoreBody:"此版本将载入编辑器，暂不保存。点击保存后会生成新版本。",
+    verRestoreOk:"载入",
+    verRestored:"已载入 {w} 的版本，保存后生成新版本。",
+    verEmpty:"暂无其他版本。修改步骤并保存后，历史版本会保留在这里。",
+    verLoading:"正在加载版本…",
+    verFail:"无法读取版本",
+    verClose:"关闭版本历史",
+    verToday:"今天 {t}",
+    verYesterday:"昨天 {t}",
+    verFirst:"首次保存",
+    verNone:"无",
+    chgFirst:"首次保存，共 {n} 个步骤",
+    chgStep:"步骤 {i} {f} {a} → {b}",
+    chgAdd:"新增步骤：{n}",
+    chgDel:"移除步骤：{n}",
+    chgOrder:"步骤顺序已调整",
+    chgExitAdd:"步骤 {i} 新增退出条件：{x}",
+    chgExitDel:"步骤 {i} 移除退出条件",
     chgProf:"{f} {a} → {b}",
-    chgNone:"No step changes",
-    chgMore:"and {n} more",
-    slLikedN:"{n} stars and up",
-    slPick:"Compare",
-    slPickDone:"Done",
-    slPickHint:"Tap shots to compare, up to {n}",
-    slSelectShot:"← Select a shot",
-    loadingShot:"Loading shot…",
-    dyeOptional:"optional",
-    dyeAuto:"auto",
-    dyeNotesPh:"Tasting notes…",
-    cfDosingTitle:"Use it as the dosing scale?",
-    cfDosingOk:"Use for dosing",
-    cfBrewTitle:"Weigh shots on it?",
-    cfBrewOk:"Use for brewing",
-    cfMilkOk:"Log it",
-    cfDzAgainOk:"Dispense again",
-    cfDzAllOk:"Dispense all",
-    cfFwTitle:"Install the firmware?",
-    cfFwUpTitle:"Upload this firmware?",
-    cfAppTitle:"Update Decaid?",
-    cfInstallOk:"Install",
-    delProfTitle:"Delete this profile?",
-    cfResetOk:"Restore",
+    chgNone:"步骤未改变",
+    chgMore:"另有 {n} 项",
+    slLikedN:"{n} 星及以上",
+    slPick:"对比",
+    slPickDone:"完成",
+    slPickHint:"点击选择萃取记录进行对比，最多 {n} 杯",
+    slSelectShot:"← 选择一杯萃取",
+    loadingShot:"正在加载萃取记录…",
+    dyeOptional:"可选",
+    dyeAuto:"自动",
+    dyeNotesPh:"风味笔记…",
+    cfDosingTitle:"用作称豆秤？",
+    cfDosingOk:"用于称豆",
+    cfBrewTitle:"用作萃取秤？",
+    cfBrewOk:"用于萃取",
+    cfMilkOk:"记录",
+    cfDzAgainOk:"再次出豆",
+    cfDzAllOk:"全部出豆",
+    cfFwTitle:"安装固件？",
+    cfFwUpTitle:"上传此固件？",
+    cfAppTitle:"更新 Decaid？",
+    cfInstallOk:"安装",
+    delProfTitle:"删除此曲线？",
+    cfResetOk:"恢复",
   }
 
 };
@@ -8983,6 +8984,13 @@ function toggleSerie(k){
 // a stream of samples, wrong for a press.
 function drawChartNow(){
   if(!_asleep&&(!_pageOpen||_monOpen)){ _drawChartNow(); drawTempChart(); } else drawChart(); }
+// Streamline chart.js: main 0..10, zoomed 0..14, 1-unit ticks;
+// live samples end at 93% of the width. Keep actual values in their own units.
+function extractionAxes(elapsed,expanded,running){
+  return {max:expanded?14:10,tick:1,span:running?Math.max(0.1,elapsed)/0.93:null}; }
+function extractionSpan(elapsed,guide,timed,n){
+  var axes=extractionAxes(elapsed,_monOpen,state.shotRunning&&!chartReviewing);
+  return axes.span!=null?axes.span:axisSpan(guide?Math.max(guide.total,timed?elapsed:n/10):(timed?elapsed:0),!chartReviewing); }
 function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'chart'); if(!cv) return; var dpr=window.devicePixelRatio||1; var r=keptRect(cv.parentElement); if(r.width===0||r.height===0) return;
   // Only resize the backing store when dimensions actually change (resize is expensive).
   if(_chartDims.w!==r.width||_chartDims.h!==r.height){ cv.width=r.width*dpr; cv.height=r.height*dpr; _chartDims.w=r.width; _chartDims.h=r.height; }
@@ -9027,8 +9035,8 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
       var e=document.getElementById(id); if(e) e.innerHTML=tHtml; }); }
   var padL=34, padR=hasTempAxis?34:8, padT=18, padB=22; // steam/water add a right gutter for the temp axis
   var PW=W-padL-padR, PH=H-padT-padB, X0=padL, Y0=padT;
-  var PMAX=12;
-  var FMAX=isSteam?2.5:12; // flow shares the pressure axis, so the printed 0..12 reads for both
+  var PMAX=isEsp?extractionAxes(0,_monOpen,false).max:12;
+  var FMAX=isSteam?2.5:PMAX;
   var TMAX=isSteam?165:100; // temperature axis max (°C): steam ~165, espresso/water ~100
   var N=chart.pressure.length;
   var steps=(curProfileObj&&curProfileObj.profile&&curProfileObj.profile.steps)||[];
@@ -9046,13 +9054,13 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
   var DISP=chartDispTime(), LIVE=DISP<Infinity;
   var ELAPSED=(chart.t.length===N&&N>1)?(Math.min(chart.t[N-1],DISP)-T0)/1000:0;
   var timed=ELAPSED>0.05||(chart.t.length===N&&N>1&&chart.t[N-1]-T0>50);
-  var SPAN=axisSpan(guide?Math.max(guide.total,timed?ELAPSED:N/10):(timed?ELAPSED:0),!chartReviewing);
+  var SPAN=isEsp?extractionSpan(ELAPSED,guide,timed,N):axisSpan(timed?ELAPSED:0,!chartReviewing);
   function pxAt(ms){ return X0+Math.max(0,Math.min(((ms-T0)/1000)/SPAN,1))*PW; }
   function px(i){ if(timed) return pxAt(chart.t[i]);
     if(guide) return X0+Math.min((i/10)/SPAN,1)*PW;
     return X0+(N<2?0:(i/(N-1))*PW); }
   function pxT(t){ return X0+Math.max(0,Math.min(t/SPAN,1))*PW; }
-  function py(v,mx){ return Y0+PH-Math.min(v/mx,1)*(PH-6)-3; }
+  function py(v,mx){ return Y0+PH-Math.max(0,Math.min(v/mx,1))*PH; }
   // Weight comes off the scale's socket, which does not tick with the
   // machine's. Both cover the same window, so a series of a different
   // length is placed by its fraction of it rather than by its index.
@@ -9062,7 +9070,7 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
     ? px(i) : px((i/(d.length-1))*(N-1)); }
   function drawGuide(){
     if(!guide) return;
-    ctx.save(); ctx.lineWidth=2; ctx.lineJoin='round';
+    ctx.save(); ctx.beginPath(); ctx.rect(X0,Y0,PW,PH); ctx.clip(); ctx.lineWidth=2; ctx.lineJoin='round';
     // a guideline is the same series in the same colour, so a line switched
     // off takes its guide with it -- otherwise the trace looks half-hidden
     var series=[];
@@ -9073,7 +9081,7 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
     if(hasTempAxis&&guide.hasTemp&&vis('basket')) series.unshift(['temp',TMAX,SERIES.basket]);
     series.forEach(function(d){
       ctx.beginPath();
-      guide.pts.forEach(function(pt,i){ var x=pxT(pt.t), y=py(pt[d[0]],d[1]);
+      guide.pts.forEach(function(pt,i){ var x=X0+Math.max(0,pt.t/SPAN)*PW, y=py(pt[d[0]],d[1]);
         if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
       ctx.globalAlpha=.22; ctx.strokeStyle=d[2]; ctx.stroke(); });
     ctx.globalAlpha=1; ctx.restore(); }
@@ -9081,14 +9089,15 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
   // ── Static background layer (grid + axis labels): cached offscreen and only
   //    repainted when size/mode/theme change. This is the biggest per-frame saving. ──
   var night=document.body.classList.contains('night');
-  var bgKey=W+'x'+H+'|'+chart.mode+'|'+(night?'n':'d');
+  var bgKey=W+'x'+H+'|'+chart.mode+'|'+PMAX+'|'+(night?'n':'d');
   if(_chartBgKey!==bgKey){ _chartBgKey=bgKey;
     if(!_chartBg){ _chartBg=document.createElement('canvas'); }
     _chartBg.width=cv.width; _chartBg.height=cv.height;
     var bx=_chartBg.getContext('2d'); bx.setTransform(dpr,0,0,dpr,0,0); bx.clearRect(0,0,W,H);
     var gridC=night?'rgba(255,255,255,.06)':'rgba(139,92,246,.08)', axisC=night?'#8b88a8':'#6b6890';
     bx.strokeStyle=gridC; bx.lineWidth=1; bx.font='700 12px Inter,sans-serif'; bx.fillStyle=axisC; bx.textAlign='right'; bx.textBaseline='middle';
-    for(var gi=0;gi<=4;gi++){ var gy=Y0+(gi/4)*PH; bx.beginPath(); bx.moveTo(X0,gy); bx.lineTo(X0+PW,gy); bx.stroke(); bx.fillText(String(Math.round(PMAX-(gi/4)*PMAX)), X0-4, gy); }
+    var gridStep=isEsp?1:3;
+    for(var gv=0;gv<=PMAX;gv+=gridStep){ var gy=py(gv,PMAX); bx.beginPath(); bx.moveTo(X0,gy); bx.lineTo(X0+PW,gy); bx.stroke(); bx.fillText(String(gv), X0-4, gy); }
     if(hasTempAxis){ bx.fillStyle=isWater?'#0284c7':(isSteam?'#d1477f':'#c2620b'); bx.font='700 11px Inter,sans-serif'; bx.textAlign='left';
       for(var gti=0;gti<=4;gti++){ var gty=Y0+(gti/4)*PH; bx.fillText(String(Math.round(TMAX-(gti/4)*TMAX)),X0+PW+4,gty); } }
   }
@@ -9120,9 +9129,10 @@ function _drawChartNow(){ var cv=document.getElementById(_monOpen?'monChart':'ch
   }
 
   // X labels (time seconds)
-  var totalSec=Math.max(1,SPAN);
+  var totalSec=Math.max(0.001,SPAN);
   ctx.fillStyle='#6b6890'; ctx.font='600 11px Inter,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top';
-  for(var j=0;j<=4;j++){ var xx=X0+(j/4)*PW; ctx.fillText(((j/4)*totalSec).toFixed(0)+'s', xx, Y0+PH+5); }
+  var xStep=totalSec<15?1:totalSec<60?5:totalSec<100?20:30;
+  for(var sec=0;sec<=totalSec;sec+=xStep){ var xx=X0+(sec/totalSec)*PW; ctx.fillText(sec+'s',xx,Y0+PH+5); }
 
   // Solid: what the machine did. Dashed and darker: what it was asked for.
   // Zero is the machine saying this quantity is not the one being controlled
@@ -11794,7 +11804,12 @@ function hydrateFromStore(onlyIfChanged){
     return true;
   }); }
 function applyPrefsObject(p){
-  if(p.chartHide&&typeof p.chartHide==='object') prefs.chartHide=p.chartHide;
+  if(p.chartHide&&typeof p.chartHide==='object'){
+    prefs.chartHide=Object.assign({},p.chartHide);
+    // Migrate only the previous stock display; keep deliberately chosen series.
+    if(!prefs.chartHide._streamlineV){
+      if(Object.keys(prefs.chartHide).length===1&&prefs.chartHide.wflow===true) prefs.chartHide={weight:true};
+      prefs.chartHide._streamlineV=1; } }
   if(p.slHide&&typeof p.slHide==='object') prefs.slHide=p.slHide;
   if(p.brewTemp&&typeof p.brewTemp==='object') prefs.brewTemp=p.brewTemp;
   if(p.brewTempBase&&typeof p.brewTempBase==='object') prefs.brewTempBase=p.brewTempBase;
@@ -12225,10 +12240,8 @@ var prefs={ sleepExit:true, brewReconnect:true, hwAppStopOff:false, hwNoVolume:f
   fx:true,
   // the temperature chosen for each profile, by profile id
   brewTemp:{}, brewTempBase:{}, profileYields:{},
-  // Series hidden from the extraction graph, by legend key. Weight flow
-  // starts hidden: the cumulative weight is what the recipe is about, and
-  // two scale lines at once is a choice rather than a default.
-  chartHide:{wflow:true},
+  // Streamline plots weight flow (g/s); cumulative weight remains opt-in.
+  chartHide:{weight:true,_streamlineV:1},
   // the same, for the graph under a recorded shot; nothing hidden to begin with
   slHide:{} };
 var NIGHT_START=19, NIGHT_END=7; // night window: 19:00–07:00 (local hours)
@@ -23770,7 +23783,7 @@ function drawTempChart(){
   var DISP=chartDispTime();
   var ELAPSED=(chart.t.length===N&&N>1)?(Math.min(chart.t[N-1],DISP)-T0)/1000:0;
   var timed=ELAPSED>0.05||(chart.t.length===N&&N>1&&chart.t[N-1]-T0>50);
-  var SPAN=axisSpan(guide?Math.max(guide.total,timed?ELAPSED:N/10):(timed?ELAPSED:0),!chartReviewing);
+  var SPAN=(!isSteam&&!isWater)?extractionSpan(ELAPSED,guide,timed,N):axisSpan(timed?ELAPSED:0,!chartReviewing);
   function pxAt(ms){ return X0+Math.max(0,Math.min(((ms-T0)/1000)/SPAN,1))*PW; }
   function px(i){ if(timed) return X0+Math.max(0,Math.min(((chart.t[i]-T0)/1000)/SPAN,1))*PW;
     if(guide) return X0+Math.min((i/10)/SPAN,1)*PW;
@@ -23797,8 +23810,8 @@ function drawTempChart(){
     if(dash){ ctx.beginPath(); for(var i=0;i<p.xs.length;i++){ if(i===0)ctx.moveTo(p.xs[i],p.ys[i]); else ctx.lineTo(p.xs[i],p.ys[i]); } }
     else { ctx.beginPath(); smoothPath(ctx,p.xs,p.ys); }
     ctx.strokeStyle=c; ctx.lineWidth=dash?1.5:2.5; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke(); ctx.restore(); }
-  if(guide&&guide.hasTemp&&vis('basket')){ ctx.save(); ctx.globalAlpha=.22; ctx.lineWidth=2; ctx.lineJoin='round';
-    ctx.beginPath(); guide.pts.forEach(function(pt,i){ var x=X0+Math.min(pt.t/SPAN,1)*PW, y=py(pt.temp);
+  if(guide&&guide.hasTemp&&vis('basket')){ ctx.save(); ctx.beginPath(); ctx.rect(X0,Y0,PW,PH); ctx.clip(); ctx.globalAlpha=.22; ctx.lineWidth=2; ctx.lineJoin='round';
+    ctx.beginPath(); guide.pts.forEach(function(pt,i){ var x=X0+Math.max(0,pt.t/SPAN)*PW, y=py(pt.temp);
       if(i===0)ctx.moveTo(x,y); else ctx.lineTo(x,y); });
     ctx.strokeStyle=SERIES.basket; ctx.stroke(); ctx.globalAlpha=1; ctx.restore(); }
   if(isSteam){ if(vis('steam')) tline(chart.steamTemp,SERIES.steam);

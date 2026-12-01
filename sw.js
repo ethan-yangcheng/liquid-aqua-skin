@@ -4,9 +4,9 @@
  * stale shot or a stale water level would be worse than an honest failure, and
  * the page already knows how to say it cannot reach the machine.
  */
-var VER = '1.254.0-zh.1';
+var VER = '1.254.0-zh.2';
 var CACHE = 'liquid-aqua-' + VER;
-var CORE = ['index.html', 'skin-manifest.json', 'inter-latin.woff2', 'inter-latin-ext.woff2'];
+var CORE = ['index.html', 'zh-typography.css', 'skin-manifest.json', 'inter-latin.woff2', 'inter-latin-ext.woff2'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
