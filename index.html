@@ -4605,6 +4605,7 @@ var I18N={
     epImportDesc:'Where is it coming from?',
     fromVizDesc:'A shot someone shared, by its code or by browsing',
     fromFileDesc:'A .tcl or .json file, one or a folder of them',
+    profilePreview:'Recipe preview', profileLastShot:'Selected profile · last extraction',
     fromPourstep:'Pourstep', fromPourstepDesc:'An espresso recipe, by the 4-digit code the Pourstep app shows',
     psTitle:'Get from Pourstep', psHint:'On Pourstep, open an espresso recipe and tap “Decaid code”. Type the 4 digits here.',
     psUse:'Use it now', psGo:'Get recipe', psWorking:'Getting…', psAdded:'Added: {n}',
@@ -5114,6 +5115,7 @@ var I18N={
     epImportDesc:'어디에서 가져올까요?',
     fromVizDesc:'공유된 샷을 코드로 받거나 목록에서 찾기',
     fromFileDesc:'.tcl 또는 .json 파일, 한 개 또는 폴더 통째로',
+    profilePreview:'레시피 미리보기', profileLastShot:'선택한 프로파일 · 마지막 추출',
     fromPourstep:'Pourstep', fromPourstepDesc:'Pourstep 앱에 나온 숫자 4자리로 에스프레소 레시피 받기',
     psTitle:'Pourstep에서 받기', psHint:'Pourstep에서 에스프레소 레시피를 열고 ‘Decaid 코드’를 누르세요. 나온 숫자 4자리를 입력합니다.',
     psUse:'받은 뒤 바로 사용', psGo:'레시피 받기', psWorking:'받는 중…', psAdded:'추가했어요: {n}',
@@ -7134,6 +7136,7 @@ var I18N={
     roastShort:"烘焙",
     feedShort:"进豆",
     ratioShort:"粉液比",
+    profilePreview:"配方预览", profileLastShot:"本曲线上次实际萃取",
     fromPourstep:"Pourstep",
     fromPourstepDesc:"输入 Pourstep 显示的四位代码，导入意式配方",
     psTitle:"从 Pourstep 导入",
@@ -7807,7 +7810,7 @@ function onMachineState(ms,prev){
   // Espresso session: the graph starts when actual extraction begins (first
   // preinfusion/pouring sample), not during prep. DYE fires when the whole
   // espresso state ends (after pouringDone returns to idle).
-  if(extracting&&!state.shotRunning){ startTimer(); resetChart('espresso'); }
+  if(extracting&&!state.shotRunning){ cancelSelectedProfileGraph(); startTimer(); resetChart('espresso'); }
   // The pour ending is what the log measures to, so it is what the timer stops
   // at. Only pouringDone says so: the machine dips through preparingForShot
   // between profile steps, and freezing there would stop the clock mid shot.
@@ -7910,6 +7913,7 @@ function shotLanded(s){
   if(prefs.autoDye) whenCalm(function(){ openDyeModal(); setTimeout(function(){ afterLanding(s); },DYE_SETTLE); });
   else afterLanding(s); }
 function afterLanding(s){ stampGrinderLine(s); rememberGrind(s);
+  refreshSelectedProfileGraph(true);
   Promise.resolve(runShotRead(s.id)).catch(function(){}).then(dropUnusedPrime);
   loadLastShot(); }
 function noteShotBefore(){
@@ -8984,10 +8988,21 @@ function toggleSerie(k){
 // a stream of samples, wrong for a press.
 function drawChartNow(){
   if(!_asleep&&(!_pageOpen||_monOpen)){ _drawChartNow(); drawTempChart(); } else drawChart(); }
-// Streamline chart.js: main 0..10, zoomed 0..14, 1-unit ticks;
-// live samples end at 93% of the width. Keep actual values in their own units.
+// Both extraction views use 0..10, expanding to 0..12 on actual peaks.
+// Streamline's 1-unit ticks and 93% live width remain; values keep real units.
+var _extractionAxis={refs:[],lengths:[],max:10};
+function extractionYMax(){
+  var series=[chart.pressure,chart.flow,chart.wflow], a=_extractionAxis;
+  if(series.some(function(d,i){ return a.refs[i]!==d||d.length<(a.lengths[i]||0); })){
+    a.refs=series.slice(); a.lengths=[0,0,0]; a.max=10; }
+  series.forEach(function(d,k){
+    // A full live buffer shifts in place, so its length alone cannot tell us
+    // which samples are new. Until expansion, inspect the retained window.
+    if(a.max===10) for(var i=0;i<d.length;i++) if(Number.isFinite(d[i])&&d[i]>10){a.max=12;break;}
+    a.lengths[k]=d.length; });
+  return a.max; }
 function extractionAxes(elapsed,expanded,running){
-  return {max:expanded?14:10,tick:1,span:running?Math.max(0.1,elapsed)/0.93:null}; }
+  return {max:extractionYMax(),tick:1,span:running?Math.max(0.1,elapsed)/0.93:null}; }
 function extractionSpan(elapsed,guide,timed,n){
   var axes=extractionAxes(elapsed,_monOpen,state.shotRunning&&!chartReviewing);
   return axes.span!=null?axes.span:axisSpan(guide?Math.max(guide.total,timed?elapsed:n/10):(timed?elapsed:0),!chartReviewing); }
@@ -14785,6 +14800,7 @@ function selectProfile(p,keepGuideSrc){
   // press just asked for, so it steps aside
   if(!keepGuideSrc&&chartReviewing&&guideFollowsProfile()) exitReview();
   var title=(p.profile&&p.profile.title)||p.id; curProfileObj=p;
+  refreshSelectedProfileGraph();
   var selectedYield=selectedProfileYield(p); if(selectedYield!=null) settings.doseOut=selectedYield;
   syncRecipe();
   if(chartBackToEspresso()) drawChart();
@@ -14830,7 +14846,7 @@ function chartFollowMode(m){
 // Loading a profile is a statement about the shot, and it is made from the
 // shot card, so the graph it asks for is the one the card is already showing.
 function chartBackToEspresso(){ return chartFollowMode(recipeMode); }
-function guideProfileChanged(){ if(!guideFollowsProfile()) return;
+function guideProfileChanged(){ refreshSelectedProfileGraph(); if(!guideFollowsProfile()) return;
   chartBackToEspresso();
   // a different profile is a different axis, and the held one only grows
   _axisSpan=0; drawChart(); }
@@ -22657,11 +22673,74 @@ function axisSpan(want,live){
   if(!live) return Math.max(want,0.001);
   _axisSpan=Math.max(_axisSpan,AXIS_MIN,want);
   return _axisSpan; }
+// Idle graph follows the selected recipe, independently of optional guidelines.
+// Requests carry a generation so rapid selection or starting a shot cannot
+// paint an earlier request over the selected profile or the live measurements.
+var _profileGraphSeq=0, _profileGraphKey=null, _profileGraphMode=null;
+function selectedProfileGraphKey(){
+  var p=curProfileObj; return p&&p.profile?JSON.stringify([p.id||'',p.profile.title||'']):null; }
+function profileGraphBusy(){
+  return !!(state.shotRunning||state.steamRunning||state.waterRunning||state.flushRunning||state.machine.state==='espresso'); }
+function cancelSelectedProfileGraph(){ _profileGraphSeq++; _profileGraphKey=null; _profileGraphMode=null; }
+function setProfileGraphData(pr,label,mode){
+  chart.mode='espresso'; chartReviewing=true; chartReviewLabel=label; reviewProfile=pr;
+  CHART_SERIES.forEach(function(k){ chart[k]=[]; });
+  _profileGraphMode=mode; _axisSpan=0; _chartOff=null; _guideKey=null; _chartLegendMode=null; _espHeld=null; }
+function showSelectedProfilePreview(p){
+  var sim=simulateProfile(p.profile);
+  setProfileGraphData(p.profile,t('profilePreview'),'preview');
+  (sim.pts||[]).forEach(function(pt){
+    chart.t.push(pt.t*1000);chart.pressure.push(pt.p||0);chart.flow.push(pt.f||0);
+    chart.frame.push(pt.step||0);chart.groupTemp.push(pt.temp||0);chart.mixTemp.push(pt.temp||0); });
+  drawChart(); }
+function showSelectedProfileShot(s){
+  var m=shotSlice(s); if(m.length<2) return false;
+  setProfileGraphData((s.workflow||{}).profile||curProfileObj.profile,t('profileLastShot'),'recorded');
+  m.forEach(function(pt){ var mac=pt.machine||{}, sc=pt.scale||{};
+    chart.t.push(Date.parse(mac.timestamp)||0);chart.pressure.push(mac.pressure||0);chart.flow.push(mac.flow||0);
+    chart.frame.push(mac.profileFrame||0);chart.groupTemp.push(mac.groupTemperature||0);chart.mixTemp.push(mac.mixTemperature||0);
+    chart.targetGroup.push(mac.targetGroupTemperature||0);chart.targetMix.push(mac.targetMixTemperature||0);
+    chart.targetPressure.push(mac.targetPressure||0);chart.targetFlow.push(mac.targetFlow||0);
+    if(sc.weight!=null){chart.wt.push(Date.parse(mac.timestamp)||0);chart.weight.push(sc.weight);chart.wflow.push(sc.weightFlow||0);} });
+  drawChart(); return true; }
+function refreshSelectedProfileGraph(force){
+  var p=curProfileObj,key=selectedProfileGraphKey();
+  if(!key||profileGraphBusy()||(!force&&_profileGraphKey===key)) return Promise.resolve();
+  var seq=++_profileGraphSeq; _profileGraphKey=key;
+  showSelectedProfilePreview(p);
+  function active(){return seq===_profileGraphSeq&&key===selectedProfileGraphKey()&&!profileGraphBusy();}
+  var title=p.profile.title;
+  if(!title) return Promise.resolve();
+  function page(offset){
+    if(!active()) return Promise.resolve();
+    return api('GET','/api/v1/shots?profileTitle='+encodeURIComponent(title)+'&order=desc&limit=50&offset='+offset).then(function(r){
+      if(!active()) return;
+      var items=Array.isArray(r)?r:((r&&(r.items||r.shots))||[]);
+      // Some older gateways filter loosely: always check the exact title too.
+      var candidates=items.filter(function(s){return ((s.workflow||{}).profile||{}).title===title;});
+      function next(i){
+        if(!active()) return Promise.resolve();
+        if(i>=candidates.length){
+          // If a gateway ignores pagination, stop instead of repeating a page.
+          var signature=items.map(function(s){return s.id;}).join('|');
+          if(items.length===50&&signature&&signature!==previousPage){previousPage=signature;return page(offset+items.length);}
+          return Promise.resolve(); }
+        var s=candidates[i];
+        return (s.measurements?Promise.resolve(s):api('GET','/api/v1/shots/'+encodeURIComponent(s.id))).then(function(full){
+          if(!active()) return;
+          if(full&&((full.workflow||{}).profile||{}).title===title&&showSelectedProfileShot(full)) return;
+          return next(i+1);
+        },function(){return next(i+1);}); }
+      return next(0);
+    }); }
+  var previousPage=null;
+  return page(0).catch(function(){if(active()) _profileGraphKey=null;}); }
 function viewLastShotGraph(){
   // the same press that opened a review closes it
   if(chartReviewing){ exitReview(); return; }
   if(!lastShotSummary){ toast(t('noShotsYet'),'err'); return; }
   if(state.shotRunning||state.steamRunning||state.waterRunning){ toast(t('tBusyFirst'),'err'); return; }
+  cancelSelectedProfileGraph();
   api('GET','/api/v1/shots/'+lastShotSummary.id).then(function(s){ if(!s){ toast(t('tShotNotFound'),'err'); return; }
     var m=shotSlice(s); if(m.length<2){ toast(t('tNoMeasurements'),'err'); return; }
     chart.mode='espresso'; chartReviewing=true; chartReviewLabel=null;
@@ -22681,7 +22760,7 @@ function viewLastShotGraph(){
     toast(t('tShowingLastShot')+': '+st.name,'ok');
   }).catch(function(){ toast(t('tShotLoadFailed'),'err'); }); }
 // Leave last-shot review and return the graph to live extraction data.
-function exitReview(){ if(!chartReviewing) return; chartReviewing=false; chartReviewLabel=null; reviewProfile=null; _guideKey=null; chart.mode='espresso';
+function exitReview(){ if(!chartReviewing) return; cancelSelectedProfileGraph(); chartReviewing=false; chartReviewLabel=null; reviewProfile=null; _guideKey=null; chart.mode='espresso';
   chart.pressure=[];chart.flow=[];chart.weight=[];chart.wflow=[];chart.frame=[];chart.groupTemp=[];chart.mixTemp=[];
   chart.targetGroup=[];chart.targetMix=[];chart.targetFlow=[];chart.targetPressure=[];chart.t=[];chart.wt=[];_axisSpan=0;
   _chartLegendMode=null; syncReviewControls(); drawChart(); }
@@ -25694,7 +25773,7 @@ function closeMonitor(keepTrace){
   afterPageChange();
   // Closing after the action has finished puts the live graph back to live. Mid
   // action it keeps filling, because the main screen carries on showing it.
-  if(!keepTrace&&!MON_STATES[state.machine.state]) clearChartSeries();
+  if(!keepTrace&&!MON_STATES[state.machine.state]){ clearChartSeries(); refreshSelectedProfileGraph(true); }
   _chartDims.w=0; _chartDims.h=0; _chartLegendMode=null; _chartBgKey=null;
   _tempDims.w=0; _tempDims.h=0; _tempBgKey=null;
   drawChart(); }

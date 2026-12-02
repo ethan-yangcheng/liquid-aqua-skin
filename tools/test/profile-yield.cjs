@@ -9,7 +9,7 @@ const ctx = {
   YIELD_MIN:10, YIELD_MAX:150, curProfileObj:null, chartReviewing:false,
   state:{shotRunning:false}, pouring:()=>false, brewLocked:()=>false,
   savePrefs(){ persisted=JSON.stringify(ctx.prefs); },
-  syncRecipe(){}, chartBackToEspresso:()=>false, toast(){}, t:x=>x,
+  syncRecipe(){}, refreshSelectedProfileGraph(){}, chartBackToEspresso:()=>false, toast(){}, t:x=>x,
   refreshCarouselMark(){}, stopSync(){}, setTimeout:()=>1, clearTimeout(){},
   adjust(){}, api(m,p,b){ writes.push(b); return fail?Promise.reject():Promise.resolve({}); },
   brewProfileForMachine(){ return {...ctx.curProfileObj.profile,target_weight:ctx.settings.doseOut}; }

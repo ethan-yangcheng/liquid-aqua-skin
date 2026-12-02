@@ -6,6 +6,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
  try{
   const page=await browser.newPage({viewport:{width:1280,height:800},serviceWorkers:'block'}),errors=[];
+  const records=['A','B'].map((title,k)=>({id:'shot-'+title,workflow:{profile:{title}},measurements:[0,10,30].map((t,i)=>({machine:{timestamp:new Date(t*1000).toISOString(),state:{state:'espresso',substate:'pouring'},pressure:k?11:6,flow:2,profileFrame:0,groupTemperature:92},scale:{weight:i*10,weightFlow:2}}))}));
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
    const u=new URL(route.request().url());
@@ -17,6 +18,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    const profile={title:'离线测试曲线',target_weight:40,steps:[{name:'萃取',pump:'pressure',pressure:6,flow:2,temperature:92,seconds:30,sensor:'coffee',transition:'fast'}]};
    if(p==='/api/v1/profiles')body=[{id:'offline-test',isDefault:false,profile}];
    if(p==='/api/v1/workflow')body={profile,context:{targetDoseWeight:18,targetYield:40}};
+   if(p==='/api/v1/shots'&&u.searchParams.has('profileTitle'))body={items:records.filter(s=>s.workflow.profile.title===u.searchParams.get('profileTitle')).map(s=>({id:s.id,workflow:s.workflow}))};
+   if(p.startsWith('/api/v1/shots/'))body=records.find(s=>s.id===decodeURIComponent(p.split('/').pop()))||{};
    return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
   });
   await page.addInitScript(()=>{
@@ -37,11 +40,25 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.equal(metrics['.dose-num'].weight,'800');
   fs.mkdirSync('output/playwright',{recursive:true});
   await page.screenshot({path:'output/playwright/zh-restored-main.png'});
+  const profiles=await page.evaluate(async()=>{
+   function profile(id,title){return {id,profile:{title,steps:[{name:'萃取',pump:'pressure',pressure:6,flow:2,temperature:92,seconds:30,transition:'fast'}]}};}
+   const out=[];
+   for(const p of [profile('a','A'),profile('b','B'),profile('new','New')]){
+    curProfileObj=p;await refreshSelectedProfileGraph();_drawChartNow();drawTempChart();
+    out.push({title:p.profile.title,mode:_profileGraphMode,p:chart.pressure.slice(),max:extractionYMax(),label:document.getElementById('chartTitle').textContent});
+   }
+   return out;
+  });
+  assert.equal(profiles[0].mode,'recorded');assert.equal(profiles[0].p[1],6);
+  assert.equal(profiles[1].mode,'recorded');assert.equal(profiles[1].p[1],11);assert.equal(profiles[1].max,12);
+  assert.equal(profiles[2].mode,'preview');assert.equal(profiles[2].max,10);
+  assert.ok(profiles[2].label.includes('配方预览'));
+  await page.screenshot({path:'output/playwright/zh-new-profile-preview.png'});
   const graph=await page.evaluate(()=>{
    const labels=[],real=CanvasRenderingContext2D.prototype.fillText;
    CanvasRenderingContext2D.prototype.fillText=function(s,x,y){labels.push(String(s));return real.apply(this,arguments);};
    state.shotRunning=true;state.machine.state='espresso';state.machineSeen=true;
-   prefs.fx=false;chart.mode='espresso';chartReviewing=false;_asleep=false;_pageOpen=false;
+   prefs.fx=false;chart.mode='espresso';chartReviewing=false;chartReviewLabel=null;reviewProfile=null;_asleep=false;_pageOpen=false;_chartLegendMode=null;
    chart.t=[];chart.wt=[];
    for(const k of ['pressure','flow','weight','wflow','frame','targetPressure','targetFlow','groupTemp','mixTemp','targetGroup','targetMix'])chart[k]=[];
    for(let i=0;i<=100;i++){
@@ -61,11 +78,22 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.ok(graph.main.includes('9'),'one-unit ticks');
   assert.ok(graph.flow&&!graph.weight,'weight flow shown by default');
   assert.equal(graph.axes.max,10);
-  assert.ok(graph.expanded.includes('14'),'expanded graph reaches 14');
+  assert.ok(graph.expanded.includes('10')&&!graph.expanded.includes('14'),'expanded graph also uses 10');
+  const expanded=await page.evaluate(()=>{
+   const labels=[],real=CanvasRenderingContext2D.prototype.fillText;
+   CanvasRenderingContext2D.prototype.fillText=function(s){labels.push(String(s));return real.apply(this,arguments);};
+   chart.flow.push(10.1);chart.pressure.push(5);chart.t.push(30300);
+   _monOpen=false;openMonitor(false);_chartBgKey=null;_drawChartNow();
+   const max=extractionYMax();CanvasRenderingContext2D.prototype.fillText=real;
+   return {labels,max};
+  });
+  assert.equal(expanded.max,12);assert.ok(expanded.labels.includes('12')&&!expanded.labels.includes('14'));
+  await page.waitForFunction(()=>getComputedStyle(document.getElementById('monPage')).opacity==='1');
+  await page.screenshot({path:'output/playwright/zh-expanded-12.png'});
   await page.screenshot({path:'output/playwright/zh-streamline-live.png'});
   assert.deepEqual(errors,[],'no browser script errors');
   console.log('PASS: restored Chinese computed styles, simulated live chart 0–10/tick 1, weight flow visibility and no browser errors.');
-  console.log(JSON.stringify({metrics,graph}));
+  console.log(JSON.stringify({metrics,profiles,graph,expanded}));
   // Run the repository's existing curve/interpolation/steam regression suite.
   const path=require('node:path'),root=path.join(__dirname,'../..');
   const inline=fs.readFileSync(path.join(__dirname,'harness.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'suites/chartfx.js'),'utf8');

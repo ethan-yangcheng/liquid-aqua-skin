@@ -20,8 +20,12 @@ user's requirements and records known limitations; keep it current.
 - Keep localization complete as upstream adds/removes keys. Retain regression
   coverage; adapt extraction points when code moves rather than weakening tests.
 - Preserve C06–C07 in the customization register: previous Chinese text metrics
-  in zh-typography.css and Streamline extraction axes (main 0–10, monitor 0–14,
-  one-unit ticks, live data using 93% of the width, weight flow by default).
+  in zh-typography.css and extraction axes (both views start at 0–10 and grow
+  to 0–12 on actual peaks above 10, one-unit ticks, live data using 93% of the
+  width, weight flow by default). Preserve C08: idle graphs follow the selected
+  profile's latest actual shot, falling back to its recipe preview. Guard stale
+  requests on selection changes and shot start. Run profile-graph.cjs and
+  chart-axes.cjs alongside the existing checks for changes in these areas.
 - For runtime changes, run `node tools/test/i18n.cjs`,
   `node tools/test/yield-step.cjs`, `node tools/test/sleep-scale.cjs`, and
   `git diff --check`, plus checks appropriate to the changed upstream features.
