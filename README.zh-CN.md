@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.254.0（eab3a38）**，中文版本为 **1.254.0-zh.3**。
+本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.254.0（eab3a38）**，中文版本为 **1.254.0-zh.4**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -21,6 +21,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 本次更新
 
+- 2026-12-04 修订：主要数字读数改为圆点阵字体。字号达到 24px 时应用，小字、中文、单位及图表刻度保持现状；动态缩小到阈值以下后恢复普通字体。字体随皮肤本地安装并支持离线使用，无需下载网络字体。
 - 2026-12-02 修订：选择曲线时，主图自动显示该曲线最后一次有测量数据的实际萃取；无记录时显示配方预览，标题明确区分。历史按 Decaid 的完整曲线名查询，可翻页寻找较早的记录；快速切换及开始萃取会阻止旧请求覆盖当前图。
 - 主图和全屏萃取图均默认 0–10；压力、流量或称重流速实际超过 10 后扩展到 0–12，本杯内不缩回，下一杯重新判断。累计重量、温度和目标值不触发扩展。
 - 2026-12-01 修订：恢复 `1.248.0-zh.3` 中文界面的字重、字号、行高和字距，保留新版功能与控件结构；样式仅作用于简体中文。

@@ -32,12 +32,34 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const metrics=await page.evaluate(()=>{
    const result={};
    for(const sel of ['.brand .hdr-clock','.dose-num','.set-name','.set-desc']){
-    const el=document.querySelector(sel);if(el){const s=getComputedStyle(el);result[sel]={weight:s.fontWeight,size:s.fontSize,line:s.lineHeight};}
+    const el=document.querySelector(sel);if(el){const s=getComputedStyle(el);result[sel]={weight:s.fontWeight,size:s.fontSize,line:s.lineHeight,font:s.fontFamily};}
    }
    return result;
   });
   assert.equal(metrics['.brand .hdr-clock'].weight,'800');
   assert.equal(metrics['.dose-num'].weight,'800');
+  await page.waitForFunction(()=>document.getElementById('doseIn').classList.contains('dot-number'));
+  await page.evaluate(()=>document.fonts.load('24px "Liquid Dot Numbers"','0123456789.:'));
+  const dotCheck=await page.evaluate(async()=>{
+   const result={loaded:document.fonts.check('24px "Liquid Dot Numbers"','100.0'),small:getComputedStyle(document.querySelector('.brand .hdr-clock')).fontFamily,
+    large:getComputedStyle(document.getElementById('doseIn')).fontFamily,unit:getComputedStyle(document.getElementById('doseInUnit')).fontFamily};
+   const el=document.createElement('span');el.className='dose-num';el.style.fontSize='18px';el.textContent='12.0';document.body.appendChild(el);
+   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   result.smallDynamic=el.classList.contains('dot-number');
+   el.style.fontSize='32px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   result.largeDynamic=el.classList.contains('dot-number');
+   el.style.fontSize='17px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   result.shrunk=el.classList.contains('dot-number');el.remove();
+   const cv=document.createElement('canvas'),c=cv.getContext('2d');c.font='72px "Liquid Dot Numbers"';
+   result.equalDigits=Math.abs(c.measureText('1111').width-c.measureText('8888').width)<0.01;
+   result.dotsHaveInk=c.measureText('0123456789.:').actualBoundingBoxAscent>30;
+   return result;
+  });
+  assert.ok(dotCheck.loaded&&dotCheck.large.includes('Liquid Dot Numbers'));
+  assert.ok(!dotCheck.small.includes('Liquid Dot Numbers')&&!dotCheck.unit.includes('Liquid Dot Numbers'));
+  assert.ok(!dotCheck.smallDynamic&&dotCheck.largeDynamic&&!dotCheck.shrunk);
+  assert.ok(dotCheck.equalDigits&&dotCheck.dotsHaveInk,'valid visible font with stable digit widths');
+  console.log('PASS: local dot font loaded; large/small/unit split, dynamic size changes and equal-width digits.',JSON.stringify(dotCheck));
   fs.mkdirSync('output/playwright',{recursive:true});
   await page.screenshot({path:'output/playwright/zh-restored-main.png'});
   const profiles=await page.evaluate(async()=>{

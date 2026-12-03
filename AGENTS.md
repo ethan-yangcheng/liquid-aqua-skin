@@ -26,6 +26,9 @@ user's requirements and records known limitations; keep it current.
   profile's latest actual shot, falling back to its recipe preview. Guard stale
   requests on selection changes and shot start. Run profile-graph.cjs and
   chart-axes.cjs alongside the existing checks for changes in these areas.
+- Preserve C09: numeric-only round-dot font for display values >=24px; keep
+  smaller values, labels, units and canvas chart text unchanged. Bundle the font
+  and its CSS/JS locally and in the service-worker core cache.
 - For runtime changes, run `node tools/test/i18n.cjs`,
   `node tools/test/yield-step.cjs`, `node tools/test/sleep-scale.cjs`, and
   `git diff --check`, plus checks appropriate to the changed upstream features.
