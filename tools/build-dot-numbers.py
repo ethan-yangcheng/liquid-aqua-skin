@@ -35,7 +35,7 @@ def dot(pen, x, y, radius=39):
                      (x+radius*cos(b), y+radius*sin(b)))
     pen.closePath()
 
-def build():
+def build(heavy=False):
     names={c: 'uni%04X' % ord(c) for c in GRIDS}
     order=['.notdef']+list(names.values())
     glyphs={'.notdef': TTGlyphPen(None).glyph()}
@@ -44,18 +44,19 @@ def build():
         pen=TTGlyphPen(None)
         for row, values in enumerate(rows):
             for col, on in enumerate(values):
-                if on=='1': dot(pen,60+col*100,100+(6-row)*105)
+                if on=='1': dot(pen,60+col*100,100+(6-row)*105,46 if heavy else 39)
         glyphs[names[c]]=pen.glyph()
-        metrics[names[c]]=(200 if c=='.' else 240 if c==':' else 560,21)
+        metrics[names[c]]=(200 if c=='.' else 240 if c==':' else 560,14 if heavy else 21)
     fb=FontBuilder(1000,isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap({**{ord(c):n for c,n in names.items()},0x2212:names['-']})
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=850,descent=-150)
-    fb.setupNameTable({'familyName':'Liquid Dot Numbers','styleName':'Regular',
-        'uniqueFontIdentifier':'LiquidDotNumbers-1.0','fullName':'Liquid Dot Numbers Regular',
-        'psName':'LiquidDotNumbers-Regular','version':'Version 1.0',
+    family='Liquid Dot Numbers Heavy' if heavy else 'Liquid Dot Numbers'
+    fb.setupNameTable({'familyName':family,'styleName':'Regular',
+        'uniqueFontIdentifier':family.replace(' ','')+'-1.0','fullName':family+' Regular',
+        'psName':family.replace(' ','')+'-Regular','version':'Version 1.0',
         'copyright':'Original numeric grid font for the Liquid Aqua maintained fork.',
         'licenseDescription':'Distributed under the same license as this repository.'})
     fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,sTypoLineGap=0,
@@ -66,8 +67,10 @@ def build():
     fb.font['head'].created=fb.font['head'].modified=3868732800
     fb.font.recalcTimestamp=False
     fb.font.flavor='woff'
-    out=Path(__file__).resolve().parents[1]/'dot-numbers.woff'
+    out=Path(__file__).resolve().parents[1]/('dot-numbers-heavy.woff' if heavy else 'dot-numbers.woff')
     fb.save(out)
     print(f'Built {out.name}: {out.stat().st_size} bytes')
 
-if __name__=='__main__': build()
+if __name__=='__main__':
+    build()
+    build(heavy=True)

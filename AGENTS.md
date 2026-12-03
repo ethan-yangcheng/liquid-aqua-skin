@@ -26,11 +26,12 @@ user's requirements and records known limitations; keep it current.
   profile's latest actual shot, falling back to its recipe preview. Guard stale
   requests on selection changes and shot start. Run profile-graph.cjs and
   chart-axes.cjs alongside the existing checks for changes in these areas.
-- Preserve C09: numeric-only round-dot font for display values >=24px; keep
-  smaller values, labels, units and canvas chart text unchanged. Bundle the font
-  and its CSS/JS locally and in the service-worker core cache.
-  Explicit C09 exceptions: recipe dose/ratio/yield/temperature values (including
-  the ratio's 1:) and header shotSum use the dot font even below 24px.
+- Preserve C09: numeric-only round-dot font for all skin pages at >=15px, including
+  dynamic dialogs/fields/SVG/canvas; smaller numeric children keep their base font.
+  Chinese, letters and unit symbols retain the original fallback. Timer, pressure
+  and flow readings in main/monitor use the real heavier dot face. Bundle both
+  fonts and CSS/JS in the service-worker cache. Display ratio fields without 1:;
+  ratio calculations, stored data and machine targets retain their numeric meaning.
 - For runtime changes, run `node tools/test/i18n.cjs`,
   `node tools/test/yield-step.cjs`, `node tools/test/sleep-scale.cjs`, and
   `git diff --check`, plus checks appropriate to the changed upstream features.

@@ -38,17 +38,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   });
   assert.equal(metrics['.brand .hdr-clock'].weight,'800');
   assert.equal(metrics['.dose-num'].weight,'800');
-  await page.waitForFunction(()=>document.getElementById('doseIn').classList.contains('dot-number'));
+  await page.waitForFunction(()=>document.getElementById('doseInVal').classList.contains('dot-number'));
   await page.evaluate(()=>document.fonts.load('24px "Liquid Dot Numbers"','0123456789.:'));
+  await page.evaluate(()=>document.fonts.load('40px "Liquid Dot Numbers Heavy"','0123456789.:'));
+  const boldInk=await page.evaluate(()=>{
+    function ink(f){const cv=document.createElement('canvas');cv.width=120;cv.height=120;const c=cv.getContext('2d');c.font='64px "'+f+'"';c.fillText('8',20,90);const p=c.getImageData(0,0,120,120).data;let n=0;for(let i=3;i<p.length;i+=4)n+=p[i];return n;}
+    return ink('Liquid Dot Numbers Heavy')/ink('Liquid Dot Numbers');
+  });
+  assert.ok(boldInk>1.15,'the heavy font has visibly thicker dots, not just a CSS weight declaration');
   const dotCheck=await page.evaluate(async()=>{
    const result={loaded:document.fonts.check('24px "Liquid Dot Numbers"','100.0'),small:getComputedStyle(document.querySelector('.brand .hdr-clock')).fontFamily,
-    large:getComputedStyle(document.getElementById('doseIn')).fontFamily,unit:getComputedStyle(document.getElementById('doseInUnit')).fontFamily};
-   const el=document.createElement('span');el.className='dose-num';el.style.fontSize='18px';el.textContent='12.0';document.body.appendChild(el);
+    large:getComputedStyle(document.getElementById('doseInVal')).fontFamily,unit:getComputedStyle(document.getElementById('doseInUnit')).fontFamily};
+   const el=document.createElement('span');el.className='arbitrary-new-dialog-value';el.style.fontSize='14px';el.textContent='12.0';document.body.appendChild(el);
    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
    result.smallDynamic=el.classList.contains('dot-number');
-   el.style.fontSize='32px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   el.style.fontSize='15px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
    result.largeDynamic=el.classList.contains('dot-number');
-   el.style.fontSize='17px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   el.style.fontSize='14px';await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
    result.shrunk=el.classList.contains('dot-number');el.remove();
    const cv=document.createElement('canvas'),c=cv.getContext('2d');c.font='72px "Liquid Dot Numbers"';
    result.equalDigits=Math.abs(c.measureText('1111').width-c.measureText('8888').width)<0.01;
@@ -60,12 +66,39 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.ok(!dotCheck.smallDynamic&&dotCheck.largeDynamic&&!dotCheck.shrunk);
   assert.ok(dotCheck.equalDigits&&dotCheck.dotsHaveInk,'valid visible font with stable digit widths');
   const exceptions=await page.evaluate(()=>{
-   const out={};for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#recipeNormal .rv .lu','#shotSum','#doseInUnit','.dose-lbl']){
+   const out={};for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#shotSum','#doseInUnit','.dose-lbl']){
     out[sel]=getComputedStyle(document.querySelector(sel)).fontFamily;
    }return out;
   });
-  for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#recipeNormal .rv .lu','#shotSum'])assert.ok(exceptions[sel].includes('Liquid Dot Numbers'),sel);
+  for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#shotSum'])assert.ok(exceptions[sel].includes('Liquid Dot Numbers'),sel);
   assert.ok(!exceptions['#doseInUnit'].includes('Liquid Dot Numbers')&&!exceptions['.dose-lbl'].includes('Liquid Dot Numbers'));
+  const audit=await page.evaluate(async()=>{
+   const wait=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+   const tests=document.createElement('section');tests.innerHTML='<div style="font-size:20px">123 <span id="smallNested" style="font-size:12px">456</span></div><input id="fontInput" style="font-size:15px" value="150.0"><svg><text id="fontSvg" style="font-size:15px">12</text></svg>';
+   document.body.appendChild(tests);await wait();
+   const nested=getComputedStyle(document.getElementById('smallNested')).fontFamily;
+   const input=getComputedStyle(document.getElementById('fontInput')).fontFamily;
+   const svg=getComputedStyle(document.getElementById('fontSvg')).fontFamily;
+   const ctx=document.createElement('canvas').getContext('2d');ctx.font='14px Inter';const canvasSmall=ctx.font;ctx.font='15px Inter';const canvasLarge=ctx.font;
+   const pages=[];
+   for(const run of [()=>openSettingsPage(),()=>openEditPage(),()=>openShotLog(),()=>openBeanModal()]){
+    run();await wait();pages.push(document.querySelectorAll('.dot-number').length);
+   }
+   const missing=Array.from(document.querySelectorAll('body *')).filter(el=>!['SCRIPT','STYLE','NOSCRIPT'].includes(el.tagName)&&!el.closest('[contenteditable="true"]')&&Array.from(el.childNodes).some(n=>n.nodeType===3&&/\d/.test(n.nodeValue))&&parseFloat(getComputedStyle(el).fontSize)>=15&&!getComputedStyle(el).fontFamily.includes('Liquid Dot Numbers')).map(el=>el.tagName+'#'+el.id+'.'+el.className);
+   const heavy=['timerBig','pressureVal','flowVal','monTimer','monPressureVal','monFlowVal'].map(id=>getComputedStyle(document.getElementById(id)).fontFamily);
+   const ratios={main:document.getElementById('ratioTag').textContent,fullscreen:document.getElementById('monRatio').textContent};
+   tests.remove();
+   document.querySelectorAll('.editpage.show').forEach(el=>el.classList.remove('show'));afterPageChange();
+   return {nested,input,svg,canvasSmall,canvasLarge,pages,missing,heavy,ratios};
+  });
+  assert.ok(!audit.nested.includes('Liquid Dot Numbers'));
+  assert.ok(audit.input.includes('Liquid Dot Numbers')&&audit.svg.includes('Liquid Dot Numbers'));
+  assert.ok(!audit.canvasSmall.includes('Liquid Dot Numbers')&&audit.canvasLarge.includes('Liquid Dot Numbers'));
+  assert.deepEqual(audit.missing,[],'all rendered/hidden pages follow the numeric threshold');
+  assert.ok(audit.heavy.every(f=>f.includes('Liquid Dot Numbers Heavy')),'timer and gauges use the heavier real font');
+  assert.ok(!audit.ratios.main.includes(':')&&!audit.ratios.fullscreen.includes(':'));
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.editpage')).every(el=>getComputedStyle(el).opacity==='0'));
+  console.log('PASS: 15px threshold, nested small numbers, inputs, SVG/canvas, dynamic settings/profiles/history/beans, heavier primary readings and ratio-only displays.',JSON.stringify(audit));
   console.log('PASS: local dot font loaded; large/small/unit split, dynamic size changes and equal-width digits.',JSON.stringify(dotCheck));
   fs.mkdirSync('output/playwright',{recursive:true});
   await page.screenshot({path:'output/playwright/zh-restored-main.png'});

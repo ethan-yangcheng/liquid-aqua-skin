@@ -1,14 +1,18 @@
-/* Original local numeric-only font. Small text, canvas axes and units retain
-   their existing fonts. The class is applied only to large display values. */
+/* Local numeric-only faces: all pages use the 15px threshold. Smaller numbers
+   retain their base family; letters and unit symbols always use fallback. */
 @font-face{
   font-family:'Liquid Dot Numbers';font-style:normal;font-weight:100 900;
   font-display:swap;src:url('dot-numbers.woff') format('woff');
   unicode-range:U+002D-002E,U+0030-003A,U+2212;
 }
-.dot-number{font-family:'Liquid Dot Numbers',var(--font)!important;font-synthesis:none}
-.dot-number :is(.u,.lu,.mon-u,.weight-unit){font-family:var(--font)}
-/* Explicit user-requested exceptions to the small-type rule: recipe values
-   and the header dose/yield summary. Labels, g/° and arrow use the fallback. */
-#doseInVal,#doseOutVal,#ratioTag,#brewTempVal,#recipeNormal .rv .lu,#shotSum{
-  font-family:'Liquid Dot Numbers',var(--font)!important;font-synthesis:none;
+.dot-number{font-family:'Liquid Dot Numbers',var(--dot-base-font,var(--font))!important;font-synthesis:none}
+.dot-number-small{font-family:var(--dot-base-font,var(--font))!important}
+@font-face{
+  font-family:'Liquid Dot Numbers Heavy';font-style:normal;font-weight:100 900;
+  font-display:swap;src:url('dot-numbers-heavy.woff') format('woff');
+  unicode-range:U+002D-002E,U+0030-003A,U+2212;
+}
+#timerBig.dot-number,#pressureVal.dot-number,#flowVal.dot-number,
+#monTimer.dot-number,#monPressureVal.dot-number,#monFlowVal.dot-number{
+  font-family:'Liquid Dot Numbers Heavy',var(--dot-base-font,var(--font))!important;
 }

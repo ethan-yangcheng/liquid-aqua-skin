@@ -3700,7 +3700,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
             <div class="dose-adj"><button class="ms-btn" onclick="adjustRatio(-0.1)">−</button>
               <div class="dose-stack">
                 <div class="dose-lbl dose-cap" data-i18n="ratioShort">Ratio</div>
-                <div class="rv tap" onclick="openKeypad('ratio')"><span class="lu">1:</span><span id="ratioTag">2.0</span></div>
+                <div class="rv tap" onclick="openKeypad('ratio')"><span id="ratioTag">2.0</span></div>
               </div>
               <button class="ms-btn" onclick="adjustRatio(0.1)">+</button></div>
           </div>
@@ -11714,7 +11714,7 @@ function syncRecipe(){
   var md=document.getElementById('monDose');
   if(md){ md.textContent=settings.doseIn.toFixed(1);
     document.getElementById('monYield').textContent=settings.doseOut.toFixed(1);
-    document.getElementById('monRatio').textContent=ratio?('1:'+recipeRatioText()):'—'; } }
+    document.getElementById('monRatio').textContent=ratio?recipeRatioText():'—'; } }
 
 // ── Settings that survive an update ─────────────────────────────────
 // Since Decaid 0.8.6 a skin keeps one origin across updates and restarts, but
@@ -18510,7 +18510,7 @@ function renderBeanStatsNow(){
   var cell=function(v,l){ return '<div class="bh-cell"><div class="bh-v">'+escapeHtml(v)+'</div><div class="bh-l">'+escapeHtml(l)+'</div></div>'; };
   var nums=cell(st.dose?st.dose.toFixed(1):'\u2014', t('avgDose'))
          +cell(st.yield?st.yield.toFixed(1):'\u2014', t('avgYield'))
-         +cell(st.ratio?('1:'+st.ratio.toFixed(1)):'\u2014', t('avgRatio'))
+         +cell(st.ratio?st.ratio.toFixed(1):'\u2014', t('avgRatio'))
          +cell(st.grind!=null?st.grind:'\u2014', t('avgGrind'))
          +(st.starN?cell(st.stars.toFixed(1)+'\u2605', t('avgRating')):'');
   var shots=picked.slice(0,20);
@@ -22218,7 +22218,7 @@ function loadLastShot(){
   var ctx=(s.workflow&&s.workflow.context)||{};
   var dose=(an.actualDoseWeight!=null?an.actualDoseWeight:(ctx.targetDoseWeight!=null?ctx.targetDoseWeight:settings.doseIn));
   var yld=(an.actualYield!=null?an.actualYield:(ctx.targetYield!=null?ctx.targetYield:null));
-  var ratio=(dose&&yld)?('1:'+(yld/dose).toFixed(1)):'—';
+  var ratio=(dose&&yld)?(yld/dose).toFixed(1):'—';
   function stat(v,l,u,id,k){ return '<div class="ls-stat" data-k="'+k+'"><div class="vr"><span class="v"'+(id?' id="'+id+'"':'')+'>'+v+'</span>'
     +(u?'<span class="u">'+escapeHtml(u)+'</span>':'')+'</div><div class="l">'+escapeHtml(l)+'</div></div>'; }
   box.innerHTML=stat(dose!=null?convWeight(dose).toFixed(1):'—',t('lastDose'),weightUnitLabel(),'','dose')
@@ -22524,7 +22524,7 @@ function vizFoldHtml(r){
     '<div class="viz-st"><div class="v">'+escapeHtml(String(val))+'</div>'
     +'<div class="l">'+escapeHtml(lab)+'</div></div>'); }
   add(t('actualDose'),d); add(t('actualYield'),y);
-  add(t('lastRatio'),(d&&y)?('1:'+(y/d).toFixed(1)):null);
+  add(t('lastRatio'),(d&&y)?(y/d).toFixed(1):null);
   add(t('secondsLabel'),vizNum(v.duration,0));
   add(t('tdsPct'),vizNum(v.drink_tds,2)); add(t('eyPct'),vizNum(v.drink_ey));
   add(t('grindSetting'),v.grinder_setting||null);
@@ -23479,7 +23479,7 @@ function renderShotDetail(s){ var wrap=document.getElementById('slDetail'); if(s
     +'<div class="sl-strip">'
       +stripCell(dose!=null?(+dose).toFixed(1):null,'g',t('dose'))
       +stripCell(yld!=null?(+yld).toFixed(1):null,'g',t('yield'))
-      +stripCell((dose&&yld)?('1:'+(yld/dose).toFixed(1)):null,'',t('ratio'))
+      +stripCell((dose&&yld)?(yld/dose).toFixed(1):null,'',t('ratio'))
       +stripCell(stats.seconds?stats.seconds.toFixed(1):null,'s',t('time'))
       +stripCell(stats.groupTemp?stats.groupTemp.toFixed(1):null,'°C',t('slGroupTemp'))
     +'</div></div>'
@@ -24323,7 +24323,7 @@ function cmpShotCols(shots){
 function cmpMetricRows(){ return [
   [t('dose')+' g',   function(c){ return c.d; }],
   [t('yield')+' g',  function(c){ return c.y; }],
-  [t('ratio'),       function(c){ return (c.d&&c.y)?('1:'+(c.y/c.d).toFixed(1)):null; }],
+  [t('ratio'),       function(c){ return (c.d&&c.y)?(c.y/c.d).toFixed(1):null; }],
   [t('time')+' s',   function(c){ return c.st.seconds?c.st.seconds.toFixed(1):null; }],
   [t('peak')+' bar', function(c){ return c.st.peakPressure?c.st.peakPressure.toFixed(1):null; }],
   [t('group')+' °C', function(c){ return c.st.groupTemp?c.st.groupTemp.toFixed(1):null; }],
@@ -24655,7 +24655,7 @@ function aiFieldLabel(f){
   return t({grind:'grind',dose:'doseG',yield:'yieldG',ratio:'ratio',temp:'brewTemp'}[f]||f); }
 function aiTargetText(a){
   if(!a) return '';
-  if(a.field==='ratio') return '1:'+(+a.to).toFixed(1);
+  if(a.field==='ratio') return (+a.to).toFixed(1);
   if(a.field==='temp') return (+a.to).toFixed(1)+'\u00b0';
   if(a.field==='grind') return String(a.to);
   return (+a.to).toFixed(1)+'g'; }
@@ -25666,7 +25666,7 @@ function wfRecipeHtml(){
     +wfStepper(t('doseG'),'g',settings.doseIn.toFixed(1),
        'adjust(\'doseIn\',-0.1);renderWf()','adjust(\'doseIn\',0.1);renderWf()','wfKp(\'doseIn\')',
        wfScaleRow('Dose','doseFromScale();renderWf()'))
-    +wfStepper(t('ratio'),'','1:'+recipeRatioText(),
+    +wfStepper(t('ratio'),'',recipeRatioText(),
        'adjustRatio(-0.1);renderWf()','adjustRatio(0.1);renderWf()','wfKp(\'ratio\')')
     +wfStepper(t('yieldG'),'g',settings.doseOut.toFixed(1),
        'adjust(\'doseOut\',-0.5);renderWf()','adjust(\'doseOut\',0.5);renderWf()','wfKp(\'doseOut\')')
@@ -26696,7 +26696,7 @@ function phRecipeHtml(i){
   var dim=(i.st==='espresso');
   var cells=[
     {k:'dose',l:t('doseG'),v:isFinite(dose)?convWeight(dose).toFixed(1):null,u:u,dim:dim},
-    {k:'ratio',l:t('ratioShort'),v:(dose>0&&yld>0)?String(parseFloat((yld/dose).toFixed(2))):null,pre:'1:',dim:dim},
+    {k:'ratio',l:t('ratioShort'),v:(dose>0&&yld>0)?String(parseFloat((yld/dose).toFixed(2))):null,dim:dim},
     {k:'yield',l:t('yieldG'),v:isFinite(yld)?convWeight(yld).toFixed(1):null,u:u},
     {k:'grind',l:t('grind'),v:(c.grinderSetting!=null&&c.grinderSetting!=='')?String(c.grinderSetting):null,dim:dim},
     {k:'temp',l:t('cellTemp'),v:calc.temp!=null?convTemp(calc.temp).toFixed(1):null,u:'°',dim:dim}];
@@ -26714,7 +26714,7 @@ function phShotCells(s){
   return [
     {k:'dose',l:t('lastDose'),v:isFinite(dose)?convWeight(dose).toFixed(1):null,u:u,cls:'sm'},
     {k:'yield',l:t('lastYield'),v:isFinite(yld)?convWeight(yld).toFixed(1):null,u:u,cls:'sm'},
-    {k:'ratio',l:t('ratioShort'),v:(dose>0&&yld>0)?('1:'+(yld/dose).toFixed(1)):null,cls:'sm'},
+    {k:'ratio',l:t('ratioShort'),v:(dose>0&&yld>0)?(yld/dose).toFixed(1):null,cls:'sm'},
     {k:'time',l:t('time'),v:secs>0?String(Math.round(secs)):null,u:'s',cls:'sm'}]; }
 function phClock(s){
   var d=new Date(phShotTime(s)); if(isNaN(d)||!phShotTime(s)) return '';
