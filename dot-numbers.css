@@ -7,3 +7,8 @@
 }
 .dot-number{font-family:'Liquid Dot Numbers',var(--font)!important;font-synthesis:none}
 .dot-number :is(.u,.lu,.mon-u,.weight-unit){font-family:var(--font)}
+/* Explicit user-requested exceptions to the small-type rule: recipe values
+   and the header dose/yield summary. Labels, g/° and arrow use the fallback. */
+#doseInVal,#doseOutVal,#ratioTag,#brewTempVal,#recipeNormal .rv .lu,#shotSum{
+  font-family:'Liquid Dot Numbers',var(--font)!important;font-synthesis:none;
+}

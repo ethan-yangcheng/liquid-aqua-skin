@@ -59,9 +59,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.ok(!dotCheck.small.includes('Liquid Dot Numbers')&&!dotCheck.unit.includes('Liquid Dot Numbers'));
   assert.ok(!dotCheck.smallDynamic&&dotCheck.largeDynamic&&!dotCheck.shrunk);
   assert.ok(dotCheck.equalDigits&&dotCheck.dotsHaveInk,'valid visible font with stable digit widths');
+  const exceptions=await page.evaluate(()=>{
+   const out={};for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#recipeNormal .rv .lu','#shotSum','#doseInUnit','.dose-lbl']){
+    out[sel]=getComputedStyle(document.querySelector(sel)).fontFamily;
+   }return out;
+  });
+  for(const sel of ['#doseInVal','#doseOutVal','#ratioTag','#brewTempVal','#recipeNormal .rv .lu','#shotSum'])assert.ok(exceptions[sel].includes('Liquid Dot Numbers'),sel);
+  assert.ok(!exceptions['#doseInUnit'].includes('Liquid Dot Numbers')&&!exceptions['.dose-lbl'].includes('Liquid Dot Numbers'));
   console.log('PASS: local dot font loaded; large/small/unit split, dynamic size changes and equal-width digits.',JSON.stringify(dotCheck));
   fs.mkdirSync('output/playwright',{recursive:true});
   await page.screenshot({path:'output/playwright/zh-restored-main.png'});
+  await page.locator('#recipeNormal').screenshot({path:'output/playwright/dot-recipe-preview.png'});
+  await page.locator('#btnShot').screenshot({path:'output/playwright/dot-header-preview.png'});
   const profiles=await page.evaluate(async()=>{
    function profile(id,title){return {id,profile:{title,steps:[{name:'萃取',pump:'pressure',pressure:6,flow:2,temperature:92,seconds:30,transition:'fast'}]}};}
    const out=[];

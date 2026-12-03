@@ -29,6 +29,8 @@ user's requirements and records known limitations; keep it current.
 - Preserve C09: numeric-only round-dot font for display values >=24px; keep
   smaller values, labels, units and canvas chart text unchanged. Bundle the font
   and its CSS/JS locally and in the service-worker core cache.
+  Explicit C09 exceptions: recipe dose/ratio/yield/temperature values (including
+  the ratio's 1:) and header shotSum use the dot font even below 24px.
 - For runtime changes, run `node tools/test/i18n.cjs`,
   `node tools/test/yield-step.cjs`, `node tools/test/sleep-scale.cjs`, and
   `git diff --check`, plus checks appropriate to the changed upstream features.
