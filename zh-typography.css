@@ -239,3 +239,7 @@ html:lang(zh-Hans) .field label.bean-check input[type=checkbox]:checked::after{f
 html:lang(zh-Hans) .edit-sim-title{text-transform:uppercase}
 html:lang(zh-Hans) .step-badge{text-transform:uppercase}
 html:lang(zh-Hans) .toast{font-size:14px;font-weight:700}
+
+/* Keep long yields (100.0–200.0 g) whole at the preserved 24px size.
+   Tighten only the gaps between cells; retain equal columns and buttons. */
+html:lang(zh-Hans) #recipeNormal .rc-row{column-gap:2px}

@@ -11,7 +11,7 @@ user's requirements and records known limitations; keep it current.
 - Preserve C01–C05: built-in Simplified Chinese and localized AI prompts;
   directional 0.5 g yield stepping; confirmed-state sleep and guarded wake/hold/
   return behavior; optional preferred brewing-scale reconnection for late-on
-  Bookoo Mini; fork update identity and existing user data.
+  Bookoo Mini and the selected TIMEMORE ESP plugin scale; fork update identity and existing user data.
 - Merge upstream by behavior, not by blindly retaining old code. Equivalent
   upstream fixes are welcome. Do not replace the whole index.html or resolve
   conflicts wholesale with ours/theirs. Check every customization explicitly.
@@ -40,6 +40,6 @@ user's requirements and records known limitations; keep it current.
 - Update the customization register's upstream baseline and validation history
   after sync. Keep runtime release versions in skin-manifest.json, sw.js and the
   Chinese README consistent. Documentation-only commits need no version bump.
-- Distinguish offline tests from Android/Bookoo hardware validation. Do not claim
+- Distinguish offline tests from Android/Bookoo/ESP hardware validation. Do not claim
   the skin prevents Android process eviction or fixes whole-app Decaid restarts.
 - Preserve user edits and credentials; do not print API keys or device secrets.

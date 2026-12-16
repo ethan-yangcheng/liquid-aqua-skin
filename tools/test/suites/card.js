@@ -36,9 +36,9 @@ test('each value is one line: minus, caption over number, plus; 36 by 44', funct
       T.eq(Math.round(T.box(b[i]).width), 36, s + ' button width');
     });
   });
-  T.ok(T.el('.rv .lu') && T.el('.rv .lu').textContent === '1:', 'the ratio’s 1: is a unit');
+  T.eq(T.el('.rv .lu'), null, 'maintained fork omits the ratio prefix');
   T.eq(T.el('#brewTempUnit').textContent, '°', 'a bare degree');
-  T.eq(T.css(T.el('#doseInVal').parentElement, 'fontWeight'), '600', 'numbers at 600');
+  T.eq(T.css(T.el('#doseInVal').parentElement, 'fontWeight'), prefs.lang==='zh'?'800':'600', 'numbers retain locale weight');
 });
 
 // What is only said has no border and no pill: a caption over a value.
@@ -51,7 +51,7 @@ test('information is a caption over a value, with no border; nothing on the card
       T.ok(shown(e), e.id + ' shows');
       T.eq(T.css(e, 'borderTopWidth'), '0px', e.id + ' has no border');
       T.eq(T.css(e, 'backgroundColor'), 'rgba(0, 0, 0, 0)', e.id + ' has no fill');
-      T.eq(T.css(e.querySelector('.dose-lbl'), 'fontSize'), '15px', e.id + ' caption at 15px');
+      T.eq(T.css(e.querySelector('.dose-lbl'), 'fontSize'), prefs.lang==='zh'?'10px':'15px', e.id + ' caption retains locale size');
     });
     T.eq(T.css(T.el('#yieldStop .sv'), 'fontWeight'), '600', 'value at 600');
   });
@@ -163,7 +163,7 @@ test('a grinder by hand: its name, then the grind, on one row', function (T) {
   var name = T.el('#grindHand');
   T.ok(shown(name), 'named');
   T.eq(name.textContent, 'Hand Mill', 'as it is spelled');
-  T.eq(name.getAttribute('onclick'), 'openGrinderPage()', 'a tap opens the grinders');
+  T.ok(!name.getAttribute('onclick') && name.tagName !== 'BUTTON', 'just a name: the list icon opens the grinders');
   T.ok(!shown(T.el('#grindModelBtn')), 'no linked head');
   T.ok(shown(cell('#grindVal')), 'the grind');
   T.near(Math.round(T.box(name).top + T.box(name).height / 2), Math.round(T.box(cell('#grindVal')).top + T.box(cell('#grindVal')).height / 2), 4,
@@ -458,7 +458,8 @@ test('the last shot reads as figures, not buttons', function (T) {
       T.ok(T.h(c) <= 56, 'cell ' + i + ' is two lines of text tall (' + T.h(c) + ')');
     });
     T.ok(parseFloat(T.css(cells[1], 'borderLeftWidth')) > 0, 'a rule between readings');
-    T.ok(T.el('#lsProfile').textContent.indexOf(t('lastShotT')) === 0, 'titled as the last shot');
+    var pn = T.el('#lsProfile').textContent;
+    T.ok(!!pn && pn.indexOf(t('lastShotT')) < 0, 'the profile alone, without the card title: ' + pn);
   });
 });
 
@@ -466,7 +467,7 @@ test('the readings carry their units beside them, and the time is the shot’s',
   var shot = Object.assign({}, NOW_SHOT, { id: 'ls-2' });
   return lastShotWith([shot], Object.assign({}, shot, { measurements: measured(27) })).then(function (asked) {
     var v = T.all('#lsStats .ls-stat .v').map(function (e) { return e.textContent; });
-    T.eq(v.join('|'), '18.0|36.4|1:2.0|27', 'dose, yield, ratio, seconds -- numbers only');
+    T.eq(v.join('|'), '18.0|36.4|2.0|27', 'dose, yield, ratio, seconds -- numbers only');
     var u = T.all('#lsStats .ls-stat').map(function (c) { var e = c.querySelector('.u'); return e ? e.textContent : ''; });
     T.ok(u[0] === weightUnitLabel() && u[1] === weightUnitLabel() && u[3] === 's', 'units beside the numbers: ' + u.join(','));
     var unit = T.box(T.el('#lsStats .ls-stat .u')), num = T.box(T.el('#lsStats .ls-stat .v'));

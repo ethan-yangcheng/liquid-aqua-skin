@@ -829,6 +829,7 @@ body.no-fx .rc-alert{animation:none}
 .dz-pick.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .dz-m .dz-st{display:inline}
 .dz-tabs{align-items:center}
+.dz-tabs .dz-beans{width:36px;height:36px;min-width:36px;min-height:36px}
 .dz-tabs .dz-all{margin-left:auto;flex:none;min-height:36px;height:36px;padding:0 14px;font-size:15px}
 .dz-m{font-size:11px;font-weight:600;color:var(--ink-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:1px}
 .dz-bean{max-width:100%;min-height:28px;margin:3px 0 2px;padding:2px 8px;border-radius:8px;border:1px solid var(--ctl-edge);
@@ -856,6 +857,15 @@ body.night .ls-flag{color:#fbbf24;background:rgba(245,158,11,.18)}
 .ag-modal{max-width:520px}
 .ag-more{margin-top:8px}
 .mcal-now{font-size:13px;color:var(--ink);margin:4px 0 10px}
+.origin-banner{position:fixed;top:0;left:0;right:0;z-index:900;padding:10px 16px;background:#fef3c7;color:#78350f;font-size:15px;line-height:1.45;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.origin-banner[hidden]{display:none}
+body.night .origin-banner{background:#451a03;color:#fde68a}
+.app-why{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--la-accent-soft)}
+.app-why .set-desc{margin:0 0 6px}
+.app-why code{display:block;font-size:12px;line-height:1.4;white-space:pre-wrap;word-break:break-all;color:var(--ink-soft);margin:4px 0}
+.app-why .m-btn{margin-top:6px}
+.mcal-afc{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--la-accent-soft);color:var(--ink);font-size:13px;line-height:1.4}
+.mcal-afc>span{flex:1;min-width:0}
 .mcal-next{color:var(--accent)}
 .mcal-new{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 6px}
 .mcal-new label{font-size:12px;font-weight:700;color:var(--ink-mute)}
@@ -2434,6 +2444,7 @@ body.night .ep-grid .gname{color:var(--ink)}
 .pl-box{position:relative;width:min(1100px,94vw);height:min(760px,90vh);border-radius:16px;overflow:hidden;background:var(--bg,#fff);box-shadow:0 18px 48px rgba(0,0,0,.35)}
 .pl-box.full{width:100vw;height:100vh;border-radius:0}
 .pl-box.fit{background:transparent;box-shadow:none;overflow:visible}
+.pl-box.pending{visibility:hidden}
 .pl-box.fit .pl-x{top:-14px;right:-14px;width:36px;height:36px;font-size:22px}
 .pl-box iframe{display:block;width:100%;height:100%;border:0}
 .pl-box.fit iframe{color-scheme:normal;background:transparent}
@@ -3349,6 +3360,11 @@ body.night .gr-obs{color:#fbbf24}
 #recipeNormal .rc-info{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;height:44px;
   border:0;background:none}
 #recipeNormal .rc-info.off{visibility:hidden}
+#recipeNormal .rc-info.ps-yield{display:none}
+#recipeNormal .rc-plug{grid-row:1;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#recipeNormal .rc-plug:disabled{cursor:default}
+#recipeNormal .rc-plug>.iv{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#recipeNormal .rc-plug.on>.iv{color:var(--accent)}
 #recipeNormal .rc-info>.iv,.app .recipe #recipeNormal .rc-info .dose-stop{position:static;display:block;max-width:100%;font-size:20px;
   font-weight:600;line-height:22px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
 #recipeNormal .rc-stop .dose-stop .lu{font-size:15px;font-weight:500;color:var(--ink-mute)}
@@ -3395,16 +3411,24 @@ body.night #recipeNormal .rc-stop .dose-stop.short .sv{color:#fbbf24}
 .recipe.locked #recipeNormal .rc-info{opacity:.6}
 /* The grinder card: in use by hand, its name beside the grind; linked, a
    head line naming it and what it reads over each control it declared. */
-.grinder-card{padding:10px 12px;flex:none}
+.grinder-card{padding:10px 12px;flex:none;position:relative}
 .grinder-card[hidden]{display:none}
 .gc-head{display:flex;align-items:center;min-width:0;height:20px;margin-bottom:6px}
 .gc-head[hidden]{display:none}
 .gc-head .gr-name{height:20px;max-width:100%;margin-left:-6px;padding:0 6px;border-radius:8px;gap:6px;font-size:15px;font-weight:600}
 .gc-head .gr-name.unlinked{opacity:1}
 .gc-head .gr-name:hover{background:none}
+.gc-head .gr-name{cursor:default}
 .gc-head .gr-name .rd-v{font-weight:500;color:var(--ink-mute)}
 .gc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;align-items:center}
 .gc-row>[hidden]{display:none}
+.app .gc-row .gc-list{justify-self:end}
+.app #grinderCard.linked .gc-list{position:absolute;top:4px;right:12px;width:32px;height:32px;min-width:32px;min-height:32px}
+.app #grinderCard.linked .gc-cfg{position:absolute;top:4px;right:50px;width:32px;height:32px;min-width:32px;min-height:32px}
+#grinderCard.linked .gc-head{padding-right:40px}
+#grinderCard.linked.has-cfg .gc-head{padding-right:78px}
+.list-btn .ico-gear{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gc-row .gr-hand{display:block;line-height:44px}
 #grinderCard .dose-block.vonly .dose-adj{grid-template-columns:minmax(0,1fr);grid-template-areas:"s"}
 #grinderCard .dose-block.vonly .ms-btn{display:none}
 .gc-row .gr-hand{justify-self:start;min-width:0;max-width:100%;height:44px;padding:0;border:0;background:none;font-family:var(--font);
@@ -3476,6 +3500,15 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
    change button sits on the tab row, where dispense all is on the other tab. */
 .bean-info.dz-on .bean-facts{display:none}
 .bean-info.dz-on .bean-edit{position:absolute;top:calc(var(--bi-pt) + 2px);right:14px;height:36px;min-height:36px}
+.app .list-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;min-height:40px;padding:0;border-radius:var(--r-ctl);border:1px solid var(--la-line-2);background:var(--la-surface);color:var(--la-accent-ink);cursor:pointer;-webkit-appearance:none}
+.app .bean-info.dz-on .list-btn,.app .dz-tabs .list-btn{width:36px;height:36px;min-width:36px;min-height:36px}
+.list-btn .ico-list{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.list-btn:active{transform:scale(.92)}
+.ls-id{flex:1 1 0;min-width:7em;display:flex;flex-direction:column;justify-content:center;min-height:40px}
+.app .ls-head .ls-id .ls-profile{flex:none;min-width:0;line-height:20px}
+.ls-bean{font-size:13px;font-weight:600;line-height:18px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none;letter-spacing:0}
+.ls-bean[hidden]{display:none}
+.ls-bean .ro{font-weight:500;color:var(--ink-mute)}
 
 /* Last shot */
 .app .lastshot-card{padding:10px 14px 12px}
@@ -3483,8 +3516,10 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
    one line. The title gives way first, down to a few words, so the card does
    not grow a line under a long profile name; past that the links take a
    second line rather than leave the card. */
-.app .ls-head{margin-bottom:6px;font-size:15px;flex-wrap:wrap;row-gap:0}
+.app .ls-head{margin-bottom:6px;font-size:15px;flex-wrap:nowrap;row-gap:0}
 .app .ls-head .ls-profile{flex:1 1 0;min-width:7em}
+.app .ls-acts{gap:6px}
+.ls-graph.on{background:var(--la-accent-soft)}
 /* One line holds the name, a note and the links. The note is one short word
    from the shot reading ("온도 이탈", "채널링"), and a word cut in half says
    nothing, so it stays whole; the name gives way with an ellipsis -- it
@@ -3498,7 +3533,7 @@ body.night .bean-rest.resting,body.night .bean-rest.fading{color:#fcd34d}
 .ls-profile .ls-t{color:var(--ink)}
 .app .ls-today{font-size:15px;font-weight:500}
 .ls-acts .cur-browse{min-height:40px;padding:0 6px}
-#lsGraphIco{display:none}
+#lsGraphIco{font-size:20px;line-height:1}
 .ls-stat .vr{display:flex;align-items:baseline;justify-content:center;gap:2px}
 .app .ls-stat .v{font-size:24px;font-weight:600;color:var(--ink);line-height:1.15}
 .ls-stat .u{font-size:15px;font-weight:500;color:var(--ink-mute)}
@@ -3516,6 +3551,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 <script src="dot-numbers.js" defer></script>
 </head>
 <body>
+<div class="origin-banner" id="originBanner" role="alert" hidden></div>
 <div class="stage-wrap">
 <div class="app">
 
@@ -3674,7 +3710,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="cc-head">
         <div class="cc-tags" id="ccTags"></div>
         <div class="cc-actions"><button class="cur-fav" id="ccFav" onclick="toggleCurrentFav()">☆</button>
-        <button class="cur-browse" onclick="openEditPage()"><span data-i18n="profileList">Profiles</span> ▤</button></div></div>
+        <button class="cur-browse list-btn" onclick="openEditPage()" title="Profiles" aria-label="Profiles" data-i18n-title="profileList" data-i18n-aria="profileList"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button></div></div>
 
       <div class="carousel">
         <button class="car-nav prev" onclick="carouselMove(-1)">‹</button>
@@ -3725,6 +3761,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
           </div>
           <div class="rc-info off" id="tempProf"><div class="dose-lbl" data-i18n="tempProfLbl">Profile</div><div class="iv" id="tempProfV"></div></div>
           <div class="rc-info rc-stop" id="stopCell" hidden><div class="dose-lbl" id="stopLbl"></div><div class="dose-stop" id="yieldStop" hidden></div></div>
+          <button type="button" class="rc-info rc-plug" id="plgTempCell" hidden onclick="psTapTile('temperature')"><span class="dose-lbl" id="plgTempLbl"></span><span class="iv" id="plgTempV"></span></button>
         </div>
         <div id="recipeLive" style="display:none"></div>
         </div>
@@ -3800,9 +3837,9 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       </div>
 
     <div class="grinder-card glass" id="grinderCard" hidden>
-      <div class="gc-head" id="grindHead"><button class="rd-chip gr-name" id="grindModelBtn"><i class="rd-dot" id="grindDot"></i><span class="rd-n" id="grindModel">Grinder</span><span class="rd-v" id="grindSt"></span></button></div>
+      <div class="gc-head" id="grindHead"><span class="rd-chip gr-name" id="grindModelBtn"><i class="rd-dot" id="grindDot"></i><span class="rd-n" id="grindModel">Grinder</span><span class="rd-v" id="grindSt"></span></span></div>
       <div class="gc-row" id="grindCells">
-          <button class="gr-hand" id="grindHand" onclick="openGrinderPage()" hidden></button>
+          <span class="gr-hand" id="grindHand" hidden></span>
           <div class="dose-block lk" data-gb="grind" id="grindRow">
             <div class="dose-adj"><button class="ms-btn" onclick="adjustGrind(-1)">−</button>
               <div class="dose-stack">
@@ -3839,6 +3876,8 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
               <span class="grind-val gb-n" id="gbRpmReadVal">—</span>
             </div>
           </div>
+        <button type="button" class="list-btn gc-cfg" id="grindCfgBtn" onclick="openMt80Panel()" hidden title="Grinder settings" aria-label="Grinder settings" data-i18n-title="grSettings" data-i18n-aria="grSettings"><svg class="ico-gear" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="2.4"/><path d="M9 1.8v2M9 14.2v2M1.8 9h2M14.2 9h2M3.9 3.9l1.4 1.4M12.7 12.7l1.4 1.4M3.9 14.1l1.4-1.4M12.7 5.3l1.4-1.4"/></svg></button>
+          <button type="button" class="list-btn gc-list" id="grindListBtn" onclick="openGrinderPage()" title="Grinder list" aria-label="Grinder list" data-i18n-title="grinderList" data-i18n-aria="grinderList"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button>
       </div>
     </div>
 
@@ -3846,7 +3885,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       <div class="dz-tabs" id="dzTabs" hidden></div>
       <div class="bean-row">
         <div class="bean-txt"><div class="bean-name" id="beanName">No bean selected</div><div class="bean-sub" id="beanSub"></div></div>
-        <button class="bean-edit" onclick="openBeanModal()" data-i18n="beanChange">Change bean</button>
+        <button class="bean-edit list-btn" onclick="openBeanModal()" title="Change bean" aria-label="Change bean" data-i18n-title="beanChange" data-i18n-aria="beanChange"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button>
         <button class="m-btn primary bean-pick" id="beanPick" onclick="openBeanModal()" data-i18n="beanPick" hidden>Pick a bean</button>
       </div>
       <div class="bean-none" id="beanNone" hidden><div class="bean-desc" data-i18n="noBeanDesc"></div></div>
@@ -3857,12 +3896,12 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
     <div class="lastshot-card glass">
       <div class="last-shot" id="lastShot">
         <div class="ls-head">
-          <div class="ls-profile" id="lsProfile"></div>
+          <div class="ls-id"><div class="ls-profile" id="lsProfile"></div><div class="ls-bean" id="lsBean" hidden></div></div>
           <button class="ls-flag" id="lsFlag" onclick="openShotLog()" hidden></button>
           <span class="ls-today" id="lsToday"></span>
           <span class="ls-acts">
-            <button class="cur-browse" onclick="viewLastShotGraph()"><span id="lsGraphLbl">View Graph</span> <span id="lsGraphIco">↗</span></button>
-            <button class="cur-browse" onclick="openShotLog()"><span data-i18n="shotLog">Shot Log</span></button>
+            <button class="cur-browse list-btn ls-graph" id="lsGraphBtn" onclick="viewLastShotGraph()" title="View Graph" aria-label="View Graph"><span id="lsGraphIco" aria-hidden="true">↗</span></button>
+            <button class="cur-browse list-btn" onclick="openShotLog()" title="Shot Log" aria-label="Shot Log" data-i18n-title="shotLog" data-i18n-aria="shotLog"><svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg></button>
           </span></div>
         <div class="ls-stats" id="lsStats"><div class="ls-empty" data-i18n="noShots">No shots recorded yet</div></div>
       </div>
@@ -4569,15 +4608,14 @@ var I18N={
     milkNoteKey:'Milk', milkNote:'Milk {v}g',
     milkLogged:'Recorded on the {w} shot', milkFailed:'Could not record it:',
     doseTakeHint:'Tap to take the reading, hold to type', rpmLbl:'RPM', grindRpmLbl:'Grind RPM',
-    grSrcLiveHint:'Sets the connected grinder — hold for the grinder list',
-    grPanelHint:'Tap for the grinder’s settings — hold for the grinder list',
-    grSrcWatchHint:'This grinder only reports — the number is kept here; hold for the grinder list',
+    grSrcLiveHint:'Sets the connected grinder', grSettings:'Grinder settings',
+    grSrcWatchHint:'This grinder only reports — the number is kept here',
     grReads:'The grinder reads {v}', grReadLbl:'Reads', doseChipAria:'Put {s}’s {v} in the dose', takeBar:'{s} {v} into the dose', takeMeasuring:'{s} {v} settling', takeDone:'{v} in the dose', tempProfLbl:'Profile', kpProfTemp:'Profile’s {v}', grDevVal:'reads {v}', grManualDial:'Grind dialled by hand', grManualHint:'The card records the grind you dial and sends nothing to the grinder for it. Speeds still go to the grinder.', chipStale:'The scale has gone quiet · check it', chipDosingOff:'The dosing scale is not connected', chipEmpty:'Put the beans on the scale', chipUnstable:'It can go in once the weight settles', doseTaken:'Dose {v} set', noWeightStop:'Will not stop on weight', stopEndLbl:'Profile ends', stopHaltLbl:'Profile stops', stopAbout:'about',
     grAutoReg:'Added the “{n}” grinder from its plugin',
     grLinked:'Linked', grInUse:'In use', undo:'Undo', usOffer:'Last shot\u2019s settings', grindOffer:'Last grind {s}', bagFreeze:'Freeze', bagThaw:'Thaw', bagFrozen:'Marked frozen', bagThawed:'Marked thawed', rest_frozen:'Frozen', stReady:'Ready', stHeating:'Heating', stBrewing:'Brewing', stSteam:'Steam', stWater:'Hot water', stFlush:'Flush', stRefill:'Low water', stSleep:'Asleep', stNoMachine:'No machine', stBusy:'Busy', stError:'Error', refillSub:'Fill the tank', lockShot:'While a shot runs only the yield can change', lockBanner:'Brewing \u00b7 only the yield can change', rdNoScale:'No scale', rdConnect:'Connect', rdTakeScale:'Use scale {v}', kpTakeScale:'Use scale reading {v}', rdScanning:'Looking for the dosing scale\u2026', beanPick:'Pick a bean', beanChange:'Change bean', noBeanDesc:'Pick a bean and its roast date and rest show here, and are saved with each shot.', stopAtG:'Stops at {v}', stopByProfile:'Set by the profile', stopNoScale:'Ends with the profile', stopThisShot:'Applies to this shot', lastShotT:'Last shot', devicesLbl:'Devices', devicesIng:'Connecting', grStLinked:'linked', grStRead:'read only', grStHand:'by hand', grObs:'grinder {v}', nowVal:'now {v}', roastShort:'Roasted', feedShort:'Feed', ratioShort:'Ratio', favLabel:'Favourite', bgfAll:'All', bgfReady:'Ready', bgfFrozen:'Frozen', bgfOut:'Used up \u00b7 put away', bgSortLbl:'Order', bgsSmart:'Suggested', bgsRoast:'Roast date', bgsName:'Name', bgSelect:'Select', bgSelDone:'Done', bgSelN:'{n} selected', bgArchive:'Put away', bgUnarchive:'Bring back', bgDelete:'Delete', bgArchived:'{n} put away', bgRestored:'{n} brought back', confirmDeleteBeans:'Delete {n} beans?', bgMultiHint:'Tap beans to pick them, then choose what to do', beanPicked:'Using {n}', grinderPicked:'Using {n}', bgCardHint:'Tap to use \u00b7 hold or the pencil to edit', rest_resting:'Resting', rest_ready:'Ready', rest_fading:'Fading', rest_past:'Past peak', bagLeftShort:'about {l}g left', bagsN:'{n} bags', bagUsedUp:'Used up', bagRestore:'Back in use', bagMarkedOut:'Marked used up', bagBackIn:'Back in use', saveBeanFirst:'Save the bean first', saveGrinderFirst:'Save the grinder first', confirmDeleteGrinder:'Delete this grinder?', noBeans:'No beans yet', noGrinders:'No grinders yet', grLinkTitle:'Plugin grinder',
     grLinkWhat:'Name and dial follow the plugin; the recipe card sets it while in use. Burrs and notes are yours.',
     grLinkAway:'Not connected now', grLinkGone:'The {p} plugin that kept this grinder is not installed now, so the record can be edited by hand.',
-    grSrcManualHint:'Recorded here only — hold for the grinder list',
+    grSrcManualHint:'Recorded here only',
     doseHoldHint:'Tap to type it, hold to take it off the scale', doseTypeHint:'Tap to type it',
     doseTareHint:'Zero the dosing scale',
     tare:'Tap to tare', tared:'Tared', pressure:'Pressure', flow:'Flow',
@@ -4663,7 +4701,7 @@ var I18N={
     vizGraph:'Visualizer shot',
     catSkin:'Skin', skinHistory:'Update history', 
     pluginViaApp:'Plugins are installed, switched and set up in the Decaid app, under Plugins on its dashboard.', skinViaApp:'Skin updates are installed from the Decaid app: Web Interface on its dashboard, then the menu at the top right, then Check for updates.', skinOpenApp:'Open the Decaid app', autoUpdViaApp:'Automatic updates are turned on in the Decaid app’s settings.', skinUpToDate:'This skin is up to date.',
-    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}, and Decaid takes changes only from a page opened by its number, so saves here will fail.', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Approve the install on the tablet itself.', skinCheckFailed:'Update check failed',
+    skinCheck:'Check for updates', skinChecking:'Checking\u2026', skinUpdated:'Updated \u2014 reload to use it', skinThrottled:'Decaid is busy checking. Try again shortly.', originRefused:'Decaid does not take changes from this page\u2019s address.', originName:'This page is open by the name {h}. Decaid refuses requests from a page opened by a name it has not been told to allow (from 0.9.5 every request, before that saves).', originOpenAt:'Open {u} instead.', originOpenIp:'Open it by the tablet\u2019s IP address instead, as the Decaid app shows it.', appLocalApproval:'Decaid is not allowed to install apps yet. On the tablet open Settings > Apps > Special app access > Install unknown apps > Decaid, allow it and press Update again, or update from the Decaid app\u2019s own settings, which asks for it.', skinCheckFailed:'Update check failed',
     skinNewer:'v{v} is available.', skinNewsFail:'Could not load the update history.',
     skinInstalledTag:'running', skinAll:'All releases',
     skinStale:'v{v} is installed but this page is still running v{r}. Reload to use it.', skinReload:'Reload', reloadBusy:'Wait until the machine has finished, then reload.',
@@ -4681,13 +4719,13 @@ var I18N={
     refillStoppedLbl:'Refill stopped', refillStoppedToast:'The refill kit could not fill the tank \u2014 check the water supply',
     needsWater:'Out of water', needsWaterToast:'Out of water \u2014 the machine has stopped until the tank is refilled',
     sawAuto:'Adjust the shot stop after each shot', sawLearned:'Shot stop moved {a}s \u2192 {b}s ({y}g for {w}g)',
-    flowCal:'Stop timing', flowCalDesc:'How many seconds before the target the shot or hot water is stopped. The scale reports a little late and drops keep falling after the pump stops, so stopping a moment early lands on the target. Raise it if you keep going over, lower it if you keep falling short. It does not change how the machine measures flow.', fcWeight:'Espresso (scale)', fcVolume:'Espresso without a scale (volume)', fcHotWater:'Hot water (scale)', stopHwW:'Stop hot water on the scale', stopHwWDesc:'Hot water stops when the cup on the scale reaches the set amount. The machine is asked for 250 ml and this skin stops the pour, as de1app does, so a machine that counts its water short cannot stop it early. Off, the machine is given the amount and stops on its own estimate. A pour started at the group head while this screen is not running can give up to 250 ml.', hwNoVol:'Leave the machine\u2019s water count out', hwNoVolDesc:'Off by default. On, the machine is given no volume, only a time limit, so a machine that counts more water than it gives cannot stop the pour before the cup reaches the amount. This skin stops the pour on the scale; if the skin or the scale drops out, water keeps coming until the time limit. The limit is the time the amount would take at half the set flow, plus 5 s (now {s} s). It applies only with the scale stop on and a scale connected.', hwLog:'Hot water log', hwLogDesc:'The last pours: what reached the cup, what the machine counted, and what stopped it. Copy sends the full record, with its trace, to the clipboard.', hwLogCopy:'Copy', hwLogClear:'Clear', hwLogCopied:'Hot water log copied', hwLogCup:'cup {c} g (at the stop {s} g)', hwLogMachine:'machine counted {m} ml, limit {v} ml \u00b7 {t} s', hwLogHead:'{d} \u00b7 target {g} ml', hwLogJumps:' \u00b7 {n} sudden weight changes set aside', hwLogNoScale:'no scale', hwrSkin:'Stopped by this skin on the scale', hwrButton:'Stopped with the button in this skin', hwrVolume:'The machine stopped on its own count of the water', hwrTime:'The machine stopped on its time limit ({s} s)', hwrGateway:'The gateway stopped it on the scale', hwrTank:'The water tank ran low', hwrOther:'Stopped elsewhere: the group head, another app or the machine', stopHwWNoScale:'Needs a connected scale. Without one the machine stops on its own estimate.', hwTab:'Hot water', hwFlow:'Flow', hwFlowDesc:'How fast the machine pours hot water. Slower takes longer; faster splashes more and overshoots a little more after the stop.', fcDefault:'Default {v}s', fcReset:'Default', fcSec:'s', mcalTitle:'Machine flow calibration', mcalDesc:'The DE1 has no flow meter: it estimates flow from what its pump is doing. This value multiplies that estimate. Set it when hot water, or a shot without a scale, gives less (or more) than was set. It is written to the machine and the gateway keeps it for this machine.', mcalNow:'Current value', mcalSave:'Save to the machine', mcalConfirm:'Change the machine flow calibration from {a} to {b}?', mcalSaved:'Machine flow calibration saved', mcalNew:'New value', flowStopTab:'Flow & stop', careTab:'Care & info', mcalRange:'The machine takes 0.13 to 2.0',
+    flowCal:'Stop timing', flowCalDesc:'How many seconds before the target the shot or hot water is stopped. The scale reports a little late and drops keep falling after the pump stops, so stopping a moment early lands on the target. Raise it if you keep going over, lower it if you keep falling short. It does not change how the machine measures flow.', fcWeight:'Espresso (scale)', fcVolume:'Espresso without a scale (volume)', fcHotWater:'Hot water (scale)', stopHwW:'Stop hot water on the scale', stopHwWDesc:'Hot water stops when the cup on the scale reaches the set amount. The machine is asked for 250 ml and this skin stops the pour, as de1app does, so a machine that counts its water short cannot stop it early. Off, the machine is given the amount and stops on its own estimate. A pour started at the group head while this screen is not running can give up to 250 ml.', hwNoVol:'Leave the machine\u2019s water count out', hwNoVolDesc:'Off by default. On, the machine is given no volume, only a time limit, so a machine that counts more water than it gives cannot stop the pour before the cup reaches the amount. This skin stops the pour on the scale; if the skin or the scale drops out, water keeps coming until the time limit. The limit is the time the amount would take at half the set flow, plus 5 s (now {s} s). It applies only with the scale stop on and a scale connected.', hwLog:'Hot water log', hwLogDesc:'The last pours: what reached the cup, what the machine counted, and what stopped it. Copy sends the full record, with its trace, to the clipboard.', hwLogCopy:'Copy', hwLogClear:'Clear', hwLogCopied:'Hot water log copied', hwLogCup:'cup {c} g (at the stop {s} g)', hwLogMachine:'machine counted {m} ml, limit {v} ml \u00b7 {t} s', hwLogHead:'{d} \u00b7 target {g} ml', hwLogJumps:' \u00b7 {n} sudden weight changes set aside', hwLogNoScale:'no scale', hwrSkin:'Stopped by this skin on the scale', hwrButton:'Stopped with the button in this skin', hwrVolume:'The machine stopped on its own count of the water', hwrTime:'The machine stopped on its time limit ({s} s)', hwrGateway:'The gateway stopped it on the scale', hwrTank:'The water tank ran low', hwrOther:'Stopped elsewhere: the group head, another app or the machine', stopHwWNoScale:'Needs a connected scale. Without one the machine stops on its own estimate.', hwTab:'Hot water', hwFlow:'Flow', hwFlowDesc:'How fast the machine pours hot water. Slower takes longer; faster splashes more and overshoots a little more after the stop.', fcDefault:'Default {v}s', fcReset:'Default', fcSec:'s', mcalTitle:'Machine flow calibration', mcalDesc:'The DE1 has no flow meter: it estimates flow from what its pump is doing. This value multiplies that estimate. Set it when hot water, or a shot without a scale, gives less (or more) than was set. It is written to the machine; the gateway does not keep a copy or put it back after a reconnect, so if it has changed after the machine was powered off, set it again.', mcalNow:'Current value', mcalSave:'Save to the machine', mcalConfirm:'Change the machine flow calibration from {a} to {b}?', mcalSaved:'Machine flow calibration saved', mcalNew:'New value', flowStopTab:'Flow & stop', careTab:'Care & info', mcalRange:'The machine takes 0.13 to 2.0',
     refillKit:'Refill kit', refillKitDesc:'A plumbed machine refills itself, so its tank shows full and the low-water warning stays off. The machine reports whether the kit is fitted; set it here only to overrule a wrong reading.', rkOn:'Force on', rkOff:'Force off', rkYes:'Yes', rkNo:'No', rkDetected:'Refill kit detected',
     machineInfo:'Machine Info', serial:'Serial', firmware:'Firmware', geminiDesc:'Used to auto-fill bean details from a photo of the bag. Stored on this device only.',
     installed:'Installed', available:'Available', updateFirmware:'Update firmware', fwUpToDate:'Firmware is up to date.', fwUnavailable:'Firmware info unavailable', fwConfirm:'Install firmware {v}? This takes several minutes, and the machine has to be switched off and on afterwards.', updating:'Updating…',
     fwAhead:'Your firmware is newer than the bundled version.', fwIncompatible:'The firmware the gateway carries is not made for this machine ({m}), so it cannot be installed from here. To update, upload a firmware file for this machine below.', fwUnknown:'Could not check for firmware updates', fwErasing:'Erasing…', fwUploading:'Uploading', fwVerifying:'Verifying…', fwDone:'Firmware upgraded', fwFailed:'Firmware update failed', fwFailedSuffix:'failed', fwTruncated:'Firmware stream ended before the update was confirmed', fwErrBody:'The gateway rejected the request body', fwErrUnknown:'Unknown firmware artifact', fwErrBusy:'A firmware update is already in progress', fwErrInvalid:'Firmware artifact failed validation', fwErrNoMachine:'No machine connected', fwNoArtifact:'No firmware artifact', fwInstallVerb:'Firmware install', fwUploadVerb:'Upload', fwCancelBtn:'Cancel firmware update', fwCancelSent:'Cancellation sent', fwCancelFailed:'Cancel failed', fwManual:'Or upload a firmware file manually (.dat/.bin). Switch the machine off and on when it completes.', fwChoose:'Choose file…', fwNoFile:'No file chosen', fwUploadBtn:'Upload firmware', fwUploadConfirm:'Upload {name}? Switch the machine off and on when it completes.', fwPowerCycle:'Switch the machine off and on to run the new firmware. Until then it keeps running the build it had.', fwStayHint:'Keep this app open until the update finishes. Reloading or leaving it cancels the update. The machine sleeps while it is flashed.',
     close:'Close', save:'Save', saveOptions:'Save Options', delete:'Delete', useForShot:'Use for shot', set:'Set',
-    beans:'Beans', grinders:'Grinders', addBean:'+ Add Bean', addGrinder:'+ Add Grinder', newBean:'New Bean', editBean:'Edit Bean',     name:'Name', origin:'Origin', process:'Process', notes:'Notes',
+    beans:'Beans', grinders:'Grinders', grinderList:'Grinder list', addBean:'+ Add Bean', addGrinder:'+ Add Grinder', newBean:'New Bean', editBean:'Edit Bean',     name:'Name', origin:'Origin', process:'Process', notes:'Notes',
     shotBeanGrinder:'Bean & grinder', roaster:'Roaster', coffee:'Coffee', shotFixed:'Shot updated',
     basketLabel:'Basket', basketPh:'VST 18g, IMS Competition 20g…',
     basketListTitle:'Baskets', basketManage:'Manage the basket list', basketAdd:'Add',
@@ -4854,7 +4892,7 @@ var I18N={
     connFind:'Scan again', connStUp:'connected', connStWorking:'working', connStConnecting:'Connecting', connRetrying:'Searching again\u2026',
     connStSeen:'found', connStAway:'remembered, out of range',
     connViaPlugin:'plugin', connOwned:'Held by the machine',
-    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
+    thermo:'Thermometer', doser:'Bean doser', dzTitle:'Dispense beans', dzBeanTab:'Bean', dzBeans:'Beans', fwPubDesc:'What is published: ask GitHub which firmware is out for this machine. It only looks; installing is done from what the app carries, above.', fwPubCheck:'Check published firmware', fwPubChecking:'Checking\u2026', fwPubLatest:'Published: {v} ({c}).', fwPubCurrent:'The installed firmware is the published one or newer.', fwPubNewerThanApp:'It is newer than the firmware this app carries; update the Decaid app to be able to install it.', fwPubInApp:'The app carries it: install it with the update above.', fwPubNone:'No firmware is published for this machine.', fwPubIncomplete:'The check did not complete ({r}), so this says nothing about whether the machine is current.', fwPubRetry:'Try again after {t}.', fwPubFailed:'The check failed.', fwPubUnsupported:'This gateway cannot check published firmware (Decaid 0.9.5 or later can).', originAllow:'To keep using the name, add it on the tablet under Decaid Settings > Security > Allowed host names.', machineViaApp:'The gateway\u2019s security setting (extension management authorization) is on, so a skin cannot do this. Do it in the Decaid app\u2019s own settings on the tablet.', updWhyTitle:'Why:', updDiagCopy:'Copy diagnostics', updDiagCopied:'Diagnostics copied', updWhy_sigmeta:'The tablet could not read the signing details of the downloaded APK, so the check before installing stopped it. This is a known problem on Android 9 and 10 firmware (Decaid #1282). The APK itself is fine: download it from GitHub and install it over the app. There is no need to uninstall.', updWhy_signer:'The downloaded APK is signed differently from the installed app. An official update cannot be installed over an app you built yourself.', updWhy_broken:'The downloaded file could not be read as an APK. The download may be damaged; try again.', updWhy_download:'The download did not finish. Check the network and free space, then try again.', updWhy_check:'Checking GitHub for the update failed, possibly a rate limit. Try again in a while.', updWhy_other:'Installing failed unexpectedly. Copy the diagnostics and add them to a Decaid issue.', dzAllAsk:'Dispense {g} g from every module?', dzXTab:'XDOSING', dzPick:'Use', dzInUse:'In use', dzSlot:'Doser {n}', dzNoBean:'No bean', dzGo:'Dispense', dzDispense:'Dispense', dzAll:'Dispense all · {g} g', dzNone:'No dosing module connected', dzBusy:'Dispensing…', dzOk:'{g} g dispensed', dzFailed:'Failed — {e}', dzUncertain:'May have dispensed — check the cup', dzUncertainAsk:'{n} may already have dispensed. Dispense again?', dzMax:'Up to {n} modules can be connected at once', tDzOk:'{n}: {g} g dispensed', tDzFailed:'{n}: dispensing failed', tDzUncertain:'{n} may have dispensed — check the cup before trying again', tDzBean:'The shot will be saved with {b}', milkTempNow:'Milk now', milkStop:'Milk target', milkStopOff:'off', cellTemp:'Temp', milkStopCell:'Stop at',
     thermoNone:'no thermometer', tMilkReached:'Milk reached {v}° — steam stopped',
     connJoin:'Connect', connDrop:'Disconnect', connForget:'Forget',
     cnRecord:'list: {g}', cnUse:'Use', cnNotUsed:'not in use, {g} is', cnNoGrinder:'no grinder',
@@ -4873,7 +4911,7 @@ var I18N={
     connScanFound:'Found {list}', connScanItem:'{k} \u00d7{n}', connScanNone:'No new devices found', connDevice:'Device',
     dosingScanFailed:'The search failed:',
     dosingScale:'Dosing scale', dosingScaleDesc:'A second scale to weigh the dose on. It is held open for this skin only, is never used to weigh a shot, and is let go when the app closes.',
-    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
+    connTapHint:'What is connected — tap to change', dosingPicked:'Using \u201c{n}\u201d as the dosing scale', dosingPluginDevice:'\u201c{n}\u201d belongs to an installed plugin, not a scale. It was let go as the dosing scale so the plugin can connect it.', dosingNone:'None', dosingHeldShort:'connected', dosingAway:'Chosen scale (out of range)',
     dosingReading:'Dosing reading',
     dosingTareHint:'The \u2696 beside the dose on the main screen zeroes it too, without coming in here.', dosingWaiting:'Waiting for the scale', dosingWaitBrew:'Waiting for the machine and brewing scale first', dosingTare:'Zero',
     dosingHeld:'Dosing scale connected', dosingHoldFailed:'Could not hold the dosing scale',
@@ -4982,7 +5020,7 @@ var I18N={
     wfWaterNote:'Poured at {t}\u00b0, as the hot-water options are set.',
     wfStage_espresso:'Espresso', wfStage_water:'Hot water', wfStage_steam:'Steam',
     wfSaved:'Done', wfRecent:'Recent', wfLoaded:'Loaded', wfAll:'All', wfHistEmpty:'None of these yet', wfStartWhere:'Everything above is already set on the machine. Start it from Extract in the top bar, or from the group head.',
-    rsTitle:'Shot feedback', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
+    rsTitle:'Shot feedback', afcTagManual:'manual', afcTagAuto:'auto', afcTagPaused:'paused', afcShort:'Flow cal', afcNoSerial:'Enter your DE1 serial number in the plugin settings first.', afcPaused:'Calibration is paused. Open the plugin and use Check again.', afcManualNote:'This profile uses its own manual value. It is written when the profile is loaded.', afcAutoNote:'Learned from this profile’s usable weighed shots. It is written when the profile is loaded.', afcAutoNone:'Auto has not learned a value for this profile yet. Pull a shot with the scale on.', mcalAfcOn:'Auto Flow Calibration sets this value for each profile when it is loaded. A change made here pauses it until you review it in the plugin.', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
     rsModeIcon:'On', rsModeOff:'Off',
    
     rsYield:'Yield {y}g (target {w}g)', rsYieldOnly:'Yield {y}g', rsStopOther:'The shot was stopped ({r}), so this weight says nothing about the grind', rsVShort:'It came up short of the target',
@@ -5079,15 +5117,14 @@ var I18N={
     milkNoteKey:'우유', milkNote:'우유 {v}g',
     milkLogged:'{w} 샷에 기록했습니다', milkFailed:'기록하지 못했습니다:',
     doseTakeHint:'누르면 저울 값, 길게 누르면 직접 입력', rpmLbl:'RPM', grindRpmLbl:'분쇄 RPM',
-    grSrcLiveHint:'연결된 그라인더를 설정합니다 — 길게 누르면 그라인더 목록',
-    grPanelHint:'누르면 그라인더 설정 — 길게 누르면 그라인더 목록',
-    grSrcWatchHint:'이 그라인더는 읽기만 됩니다 — 숫자는 여기에 기록됩니다, 길게 누르면 그라인더 목록',
+    grSrcLiveHint:'연결된 그라인더를 설정합니다', grSettings:'그라인더 설정',
+    grSrcWatchHint:'이 그라인더는 읽기만 됩니다 — 숫자는 여기에 기록됩니다',
     grReads:'그라인더 표시값 {v}', grReadLbl:'표시값', doseChipAria:'{s} 값 {v}을 도징에 넣기', takeBar:'{s} {v} 도징에 넣기', takeMeasuring:'{s} {v} 측정 중', takeDone:'{v} 도징에 넣음', tempProfLbl:'프로파일', kpProfTemp:'프로파일 값 {v}', grDevVal:'기기 {v}', grManualDial:'분쇄도는 손으로 맞춤', grManualHint:'카드는 손으로 맞춘 분쇄도를 기록만 하고 그라인더에 보내지 않습니다. 속도는 그대로 그라인더에 보냅니다.', chipStale:'저울 값이 멈춰 있어요 · 저울을 확인해 주세요', chipDosingOff:'도징 저울 연결이 끊겼어요', chipEmpty:'저울에 원두를 올려 주세요', chipUnstable:'무게가 멈추면 넣을 수 있어요', doseTaken:'도징 {v} 넣음', noWeightStop:'무게로 멈추지 않음', stopEndLbl:'프로파일 끝', stopHaltLbl:'프로파일 멈춤', stopAbout:'약',
     grAutoReg:'“{n}” 플러그인 그라인더를 목록에 추가했습니다',
     grLinked:'연동', grInUse:'사용 중', undo:'되돌리기', usOffer:'지난 샷 설정', grindOffer:'지난 분쇄 {s}', bagFreeze:'냉동', bagThaw:'해동', bagFrozen:'냉동으로 표시했습니다', bagThawed:'해동으로 표시했습니다', rest_frozen:'냉동', stReady:'준비됨', stHeating:'예열 중', stBrewing:'추출 중', stSteam:'스팀', stWater:'온수', stFlush:'플러시', stRefill:'물 부족', stSleep:'절전', stNoMachine:'머신 없음', stBusy:'작업 중', stError:'오류', refillSub:'물탱크를 채우세요', lockShot:'추출 중에는 추출량만 바꿀 수 있습니다', lockBanner:'추출 중 \u00b7 추출량만 바꿀 수 있음', rdNoScale:'저울 없음', rdConnect:'연결', rdTakeScale:'저울 값 넣기 {v}', kpTakeScale:'저울 값 넣기 {v}', rdScanning:'도징 저울 찾는 중\u2026', beanPick:'원두 고르기', beanChange:'원두 바꾸기', noBeanDesc:'원두를 고르면 로스팅 날짜와 숙성 상태가 여기 보이고, 샷에 함께 저장됩니다.', stopAtG:'{v}에서 정지', stopByProfile:'프로파일 기준', stopNoScale:'프로파일대로 끝남', stopThisShot:'이번 샷에 적용', lastShotT:'지난 샷', devicesLbl:'기기', devicesIng:'연결 중', grStLinked:'연동', grStRead:'읽기만', grStHand:'손으로', grObs:'기기에는 {v}', nowVal:'지금 {v}', roastShort:'로스팅', feedShort:'이송', ratioShort:'비율', favLabel:'즐겨찾기', bgfAll:'전체', bgfReady:'적기', bgfFrozen:'냉동', bgfOut:'다 씀 \u00b7 보관', bgSortLbl:'정렬', bgsSmart:'추천순', bgsRoast:'로스팅일', bgsName:'이름', bgSelect:'선택', bgSelDone:'완료', bgSelN:'{n}개 선택', bgArchive:'보관', bgUnarchive:'꺼내기', bgDelete:'삭제', bgArchived:'{n}개를 보관했습니다', bgRestored:'{n}개를 꺼냈습니다', confirmDeleteBeans:'원두 {n}개를 삭제할까요?', bgMultiHint:'원두를 탭해 고른 뒤 할 일을 누르세요', beanPicked:'사용: {n}', grinderPicked:'사용: {n}', bgCardHint:'탭하면 사용 \u00b7 길게 누르거나 연필을 누르면 편집', rest_resting:'숙성 중', rest_ready:'적기', rest_fading:'지나는 중', rest_past:'지남', bagLeftShort:'남은 약 {l}g', bagsN:'봉투 {n}', bagUsedUp:'다 씀', bagRestore:'다시 사용', bagMarkedOut:'다 쓴 봉투로 표시했습니다', bagBackIn:'다시 쓰는 봉투로 돌렸습니다', saveBeanFirst:'원두를 먼저 저장하세요', saveGrinderFirst:'그라인더를 먼저 저장하세요', confirmDeleteGrinder:'이 그라인더를 삭제할까요?', noBeans:'아직 원두가 없습니다', noGrinders:'아직 그라인더가 없습니다', grLinkTitle:'플러그인 그라인더',
     grLinkWhat:'이름과 눈금은 플러그인을 따르고, 사용 중에는 레시피 카드에서 설정합니다. 버와 메모는 직접 입력하세요.',
     grLinkAway:'지금 연결되지 않음', grLinkGone:'이 그라인더를 관리하던 {p} 플러그인이 지금 설치돼 있지 않아 직접 편집할 수 있습니다.',
-    grSrcManualHint:'여기에만 기록됩니다 — 길게 누르면 그라인더 목록',
+    grSrcManualHint:'여기에만 기록됩니다',
     doseHoldHint:'탭하면 직접 입력, 길게 누르면 저울값', doseTypeHint:'누르면 직접 입력',
     doseTareHint:'누르면 도징 저울 영점',
     tare:'눌러서 영점', tared:'영점 됨', pressure:'압력', flow:'유량',
@@ -5174,7 +5211,7 @@ var I18N={
     vizGraph:'Visualizer 샷',
     catSkin:'스킨', skinHistory:'업데이트 내역', 
     pluginViaApp:'플러그인 설치, 켜기·끄기, 설정은 Decaid 앱 대시보드의 Plugins에서 할 수 있습니다.', skinViaApp:'스킨 업데이트는 Decaid 앱에서 설치합니다. 대시보드의 Web Interface 화면 오른쪽 위 메뉴에서 Check for updates를 누르세요.', skinOpenApp:'Decaid 앱 열기', autoUpdViaApp:'자동 업데이트는 Decaid 앱의 설정에서 켤 수 있습니다.', skinUpToDate:'스킨이 최신입니다.',
-    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 숫자 주소로 연 페이지에서만 변경을 받으므로 여기서 저장하면 실패합니다.', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'설치는 태블릿에서 직접 승인해야 합니다.', skinCheckFailed:'업데이트 확인 실패',
+    skinCheck:'업데이트 확인', skinChecking:'확인 중\u2026', skinUpdated:'업데이트했습니다 \u2014 새로고침하면 적용됩니다', skinThrottled:'Decaid가 확인하는 중입니다. 잠시 뒤에 다시 해 보세요.', originRefused:'이 페이지 주소에서 하는 변경은 Decaid가 받지 않습니다.', originName:'이 페이지는 {h}라는 이름 주소로 열려 있습니다. Decaid는 허용하지 않은 이름 주소로 연 페이지의 요청을 거절합니다(0.9.5부터는 모든 요청, 그 전에는 저장).', originOpenAt:'{u}로 여세요.', originOpenIp:'Decaid 앱에 나오는 태블릿의 IP 주소로 여세요.', appLocalApproval:'Decaid에 앱 설치 권한이 아직 없습니다. 태블릿의 설정 › 앱 › 특별한 앱 액세스 › 알 수 없는 앱 설치 › Decaid에서 허용한 뒤 다시 누르거나, 권한을 직접 묻는 Decaid 앱 자체 설정에서 업데이트하세요.', skinCheckFailed:'업데이트 확인 실패',
     skinNewer:'v{v}를 사용할 수 있습니다.', skinNewsFail:'업데이트 내역을 불러오지 못했습니다.',
     skinInstalledTag:'사용 중', skinAll:'전체 릴리스',
     skinStale:'v{v}가 설치되었지만 이 화면은 아직 v{r}입니다. 새로고침하면 적용됩니다.', skinReload:'새로고침', reloadBusy:'머신 동작이 끝난 뒤 새로고침하세요.',
@@ -5196,13 +5233,13 @@ var I18N={
     refillStoppedLbl:'급수 멈춤', refillStoppedToast:'리필 키트가 탱크를 채우지 못했습니다 \u2014 급수를 확인하세요',
     needsWater:'물 부족', needsWaterToast:'물이 부족합니다 \u2014 물을 채울 때까지 머신이 멈춥니다',
     sawAuto:'샷마다 추출 정지 시간 자동 맞춤', sawLearned:'추출 정지 시간을 {a}초 \u2192 {b}초로 맞췄습니다 (목표 {w}g에 {y}g)',
-    flowCal:'정지 시간 보정', flowCalDesc:'목표에 닿기 몇 초 전에 멈출지 정합니다. 저울은 무게를 조금 늦게 알리고 펌프가 멈춘 뒤에도 방울이 떨어지므로, 이 시간만큼 미리 멈춰야 목표에 맞습니다. 목표를 자꾸 넘기면 올리고, 모자라면 내리세요. 머신의 유량 측정은 바꾸지 않습니다.', fcWeight:'에스프레소 (저울)', fcVolume:'에스프레소 (저울 없을 때 부피)', fcHotWater:'온수 (저울)', stopHwW:'온수 저울 정지', stopHwWDesc:'저울 위 컵이 설정한 양에 닿으면 온수를 멈춥니다. 머신에는 250 ml를 보내고 이 스킨이 멈추므로(de1app 방식), 물량을 적게 세는 머신이라도 먼저 멈추지 않습니다. 끄면 설정한 양을 머신에 보내고 머신이 자기 추정량으로 멈춥니다. 이 화면이 꺼진 채 그룹헤드에서 시작하면 최대 250 ml까지 나올 수 있습니다.', hwNoVol:'머신 물량 계산 쓰지 않기', hwNoVolDesc:'기본은 꺼짐입니다. 켜면 머신에 물량 한도 없이 시간 상한만 보내, 물량을 실제보다 많게 세는 머신이 컵이 목표에 닿기 전에 멈추지 않게 합니다. 온수는 이 스킨이 저울로 멈추고, 스킨이나 저울 연결이 끊기면 시간 상한까지 계속 나옵니다. 시간 상한은 설정 유량의 절반 속도로 목표를 채우는 시간에 5초를 더한 값입니다(지금 {s}초). 온수 저울 정지가 켜져 있고 저울이 연결돼 있을 때만 쓰입니다.', hwLog:'온수 기록', hwLogDesc:'최근 온수마다 컵에 담긴 양, 머신이 센 물량, 무엇이 멈췄는지를 보여 줍니다. 복사를 누르면 흐름 기록까지 전체가 클립보드에 담깁니다.', hwLogCopy:'복사', hwLogClear:'지우기', hwLogCopied:'온수 기록을 복사했습니다', hwLogCup:'컵 {c} g (멈춘 순간 {s} g)', hwLogMachine:'머신 계산 {m} ml, 한도 {v} ml \u00b7 {t}초', hwLogHead:'{d} \u00b7 목표 {g} ml', hwLogJumps:' \u00b7 갑작스러운 무게 변화 {n}회 제외', hwLogNoScale:'저울 없음', hwrSkin:'스킨이 저울로 멈춤', hwrButton:'스킨의 버튼으로 멈춤', hwrVolume:'머신이 자기 물량 계산으로 멈춤', hwrTime:'머신 시간 제한({s}초)으로 멈춤', hwrGateway:'게이트웨이가 저울로 멈춤', hwrTank:'물탱크 부족으로 멈춤', hwrOther:'다른 곳에서 멈춤: 그룹헤드 버튼, 다른 앱 또는 머신', stopHwWNoScale:'저울이 연결돼 있어야 합니다. 없으면 머신이 자기 추정량으로 멈춥니다.', hwTab:'온수', hwFlow:'유량', hwFlowDesc:'머신이 온수를 내리는 속도입니다. 느리면 오래 걸리고, 빠르면 튀거나 멈춘 뒤 조금 더 넘칩니다.', fcDefault:'기본 {v}초', fcReset:'기본값', fcSec:'초', mcalTitle:'머신 유량 보정', mcalDesc:'DE1에는 유량계가 없어 펌프 동작으로 유량을 추정합니다. 이 값은 그 추정에 곱하는 보정값입니다. 온수나 저울 없는 추출이 설정한 양보다 적게(또는 많이) 나올 때 맞춥니다. 머신에 저장되고 게이트웨이가 이 머신용으로 기억합니다.', mcalNow:'현재 값', mcalSave:'머신에 저장', mcalConfirm:'머신 유량 보정을 {a}에서 {b}로 바꿀까요?', mcalSaved:'머신 유량 보정을 저장했습니다', mcalNew:'새 값', flowStopTab:'유량·정지', careTab:'관리·정보', mcalRange:'0.13~2.0 사이로 넣으세요',
+    flowCal:'정지 시간 보정', flowCalDesc:'목표에 닿기 몇 초 전에 멈출지 정합니다. 저울은 무게를 조금 늦게 알리고 펌프가 멈춘 뒤에도 방울이 떨어지므로, 이 시간만큼 미리 멈춰야 목표에 맞습니다. 목표를 자꾸 넘기면 올리고, 모자라면 내리세요. 머신의 유량 측정은 바꾸지 않습니다.', fcWeight:'에스프레소 (저울)', fcVolume:'에스프레소 (저울 없을 때 부피)', fcHotWater:'온수 (저울)', stopHwW:'온수 저울 정지', stopHwWDesc:'저울 위 컵이 설정한 양에 닿으면 온수를 멈춥니다. 머신에는 250 ml를 보내고 이 스킨이 멈추므로(de1app 방식), 물량을 적게 세는 머신이라도 먼저 멈추지 않습니다. 끄면 설정한 양을 머신에 보내고 머신이 자기 추정량으로 멈춥니다. 이 화면이 꺼진 채 그룹헤드에서 시작하면 최대 250 ml까지 나올 수 있습니다.', hwNoVol:'머신 물량 계산 쓰지 않기', hwNoVolDesc:'기본은 꺼짐입니다. 켜면 머신에 물량 한도 없이 시간 상한만 보내, 물량을 실제보다 많게 세는 머신이 컵이 목표에 닿기 전에 멈추지 않게 합니다. 온수는 이 스킨이 저울로 멈추고, 스킨이나 저울 연결이 끊기면 시간 상한까지 계속 나옵니다. 시간 상한은 설정 유량의 절반 속도로 목표를 채우는 시간에 5초를 더한 값입니다(지금 {s}초). 온수 저울 정지가 켜져 있고 저울이 연결돼 있을 때만 쓰입니다.', hwLog:'온수 기록', hwLogDesc:'최근 온수마다 컵에 담긴 양, 머신이 센 물량, 무엇이 멈췄는지를 보여 줍니다. 복사를 누르면 흐름 기록까지 전체가 클립보드에 담깁니다.', hwLogCopy:'복사', hwLogClear:'지우기', hwLogCopied:'온수 기록을 복사했습니다', hwLogCup:'컵 {c} g (멈춘 순간 {s} g)', hwLogMachine:'머신 계산 {m} ml, 한도 {v} ml \u00b7 {t}초', hwLogHead:'{d} \u00b7 목표 {g} ml', hwLogJumps:' \u00b7 갑작스러운 무게 변화 {n}회 제외', hwLogNoScale:'저울 없음', hwrSkin:'스킨이 저울로 멈춤', hwrButton:'스킨의 버튼으로 멈춤', hwrVolume:'머신이 자기 물량 계산으로 멈춤', hwrTime:'머신 시간 제한({s}초)으로 멈춤', hwrGateway:'게이트웨이가 저울로 멈춤', hwrTank:'물탱크 부족으로 멈춤', hwrOther:'다른 곳에서 멈춤: 그룹헤드 버튼, 다른 앱 또는 머신', stopHwWNoScale:'저울이 연결돼 있어야 합니다. 없으면 머신이 자기 추정량으로 멈춥니다.', hwTab:'온수', hwFlow:'유량', hwFlowDesc:'머신이 온수를 내리는 속도입니다. 느리면 오래 걸리고, 빠르면 튀거나 멈춘 뒤 조금 더 넘칩니다.', fcDefault:'기본 {v}초', fcReset:'기본값', fcSec:'초', mcalTitle:'머신 유량 보정', mcalDesc:'DE1에는 유량계가 없어 펌프 동작으로 유량을 추정합니다. 이 값은 그 추정에 곱하는 보정값입니다. 온수나 저울 없는 추출이 설정한 양보다 적게(또는 많이) 나올 때 맞춥니다. 머신에 기록되며, 게이트웨이는 따로 기억해 두었다가 다시 연결할 때 되살리지 않습니다. 머신 전원을 껐다 켠 뒤 값이 바뀌었으면 다시 맞추세요.', mcalNow:'현재 값', mcalSave:'머신에 저장', mcalConfirm:'머신 유량 보정을 {a}에서 {b}로 바꿀까요?', mcalSaved:'머신 유량 보정을 저장했습니다', mcalNew:'새 값', flowStopTab:'유량·정지', careTab:'관리·정보', mcalRange:'0.13~2.0 사이로 넣으세요',
     refillKit:'리필 키트', refillKitDesc:'배관 급수 머신은 스스로 물을 채우므로 탱크를 만수로 표시하고 저수위 경고를 띄우지 않습니다. 리필킷 장착 여부는 머신이 보고하며, 그 값이 틀렸을 때만 여기서 지정하세요.', rkOn:'강제 켜기', rkOff:'강제 끄기', rkYes:'있음', rkNo:'없음', rkDetected:'리필 킷 감지됨',
     machineInfo:'머신 정보', serial:'시리얼', firmware:'펌웨어', geminiDesc:'봉투 사진에서 원두 정보를 자동으로 채우는 데 사용. 이 기기에만 저장됩니다.',
     installed:'설치됨', available:'사용 가능', updateFirmware:'펌웨어 업데이트', fwUpToDate:'펌웨어가 최신입니다.', fwUnavailable:'펌웨어 정보 없음', fwConfirm:'펌웨어 {v}를 설치할까요? 몇 분 걸리며, 끝나면 머신 전원을 껐다 켜야 합니다.', updating:'업데이트 중…',
     fwIncompatible:'게이트웨이에 들어 있는 펌웨어는 이 머신({m})용이 아니라서 여기서 설치할 수 없습니다. 업데이트하려면 아래에서 이 머신용 펌웨어 파일을 직접 올리세요.', fwAhead:'설치된 펌웨어가 번들된 버전보다 새 버전입니다.', fwUnknown:'펌웨어 업데이트를 확인하지 못했습니다', fwErasing:'지우는 중…', fwUploading:'업로드 중', fwVerifying:'검증 중…', fwDone:'펌웨어 업데이트 완료', fwFailed:'펌웨어 업데이트 실패', fwFailedSuffix:'실패', fwTruncated:'업데이트가 확정되기 전에 스트림이 끊겼습니다', fwErrBody:'게이트웨이가 요청 본문을 거부했습니다', fwErrUnknown:'알 수 없는 펌웨어 아티팩트', fwErrBusy:'이미 펌웨어 업데이트가 진행 중입니다', fwErrInvalid:'펌웨어 검증에 실패했습니다', fwErrNoMachine:'머신이 연결되지 않았습니다', fwNoArtifact:'펌웨어 아티팩트 없음', fwInstallVerb:'펌웨어 설치', fwUploadVerb:'업로드', fwCancelBtn:'펌웨어 업데이트 취소', fwCancelSent:'취소 요청을 보냈습니다', fwCancelFailed:'취소 실패', fwManual:'또는 펌웨어 파일(.dat/.bin)을 직접 올립니다. 끝나면 머신 전원을 껐다 켜세요.', fwChoose:'파일 선택…', fwNoFile:'선택된 파일 없음', fwUploadBtn:'펌웨어 업로드', fwUploadConfirm:'{name}을(를) 올릴까요? 끝나면 머신 전원을 껐다 켜세요.', fwPowerCycle:'새 펌웨어를 쓰려면 머신 전원을 껐다 켜세요. 그 전까지는 이전 빌드로 동작합니다.', fwStayHint:'업데이트가 끝날 때까지 앱을 그대로 두세요. 새로고침하거나 앱을 나가면 업데이트가 취소됩니다. 업데이트하는 동안 머신은 절전 상태가 됩니다.',
     close:'닫기', save:'저장', saveOptions:'옵션 저장', delete:'삭제', useForShot:'샷에 사용', set:'설정',
-    beans:'원두', grinders:'그라인더', addBean:'+ 원두 추가', addGrinder:'+ 그라인더 추가', newBean:'새 원두', editBean:'원두 편집',     name:'이름', origin:'원산지', process:'가공', notes:'메모',
+    beans:'원두', grinders:'그라인더', grinderList:'그라인더 목록', addBean:'+ 원두 추가', addGrinder:'+ 그라인더 추가', newBean:'새 원두', editBean:'원두 편집',     name:'이름', origin:'원산지', process:'가공', notes:'메모',
     shotBeanGrinder:'원두 · 그라인더', roaster:'로스터', coffee:'원두', shotFixed:'샷 정보 수정됨',
     basketLabel:'바스켓', basketPh:'VST 18g, IMS Competition 20g…',
     basketListTitle:'바스켓 목록', basketManage:'바스켓 목록 관리', basketAdd:'추가',
@@ -5369,7 +5406,7 @@ var I18N={
     connFind:'다시 찾기', connStUp:'연결됨', connStWorking:'처리 중', connStConnecting:'연결 중', connRetrying:'다시 찾는 중\u2026',
     connStSeen:'찾음', connStAway:'기억됨, 범위 밖',
     connViaPlugin:'플러그인', connOwned:'머신이 가진 기기',
-    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
+    thermo:'온도계', doser:'원두 계량기', dzTitle:'원두 배출', dzBeanTab:'원두', dzBeans:'원두 목록', fwPubDesc:'게시된 펌웨어: 이 머신용으로 나온 최신 펌웨어를 GitHub에서 확인합니다. 확인만 하고, 설치는 위에서 앱에 포함된 펌웨어로 합니다.', fwPubCheck:'게시된 펌웨어 확인', fwPubChecking:'확인 중\u2026', fwPubLatest:'게시된 최신: {v} ({c}).', fwPubCurrent:'설치된 펌웨어가 게시된 최신과 같거나 더 새롭습니다.', fwPubNewerThanApp:'앱에 포함된 펌웨어보다 새 버전입니다. Decaid 앱을 업데이트하면 설치할 수 있습니다.', fwPubInApp:'앱에 포함돼 있으니 위의 업데이트로 설치할 수 있습니다.', fwPubNone:'이 머신용으로 게시된 펌웨어가 없습니다.', fwPubIncomplete:'확인을 끝내지 못했습니다({r}). 그래서 머신이 최신인지는 알 수 없습니다.', fwPubRetry:'{t} 이후에 다시 시도하세요.', fwPubFailed:'확인에 실패했습니다.', fwPubUnsupported:'이 게이트웨이는 게시된 펌웨어 확인을 지원하지 않습니다(Decaid 0.9.5 이상에서 가능).', originAllow:'이름을 계속 쓰려면 태블릿의 Decaid 설정 › 보안 › 허용 호스트 이름에 추가하세요.', machineViaApp:'게이트웨이 보안 설정(확장 관리 인증)이 켜져 있어 스킨에서는 이 작업을 할 수 없습니다. 태블릿의 Decaid 앱 설정에서 하세요.', updWhyTitle:'원인:', updDiagCopy:'진단 정보 복사', updDiagCopied:'진단 정보를 복사했습니다', updWhy_sigmeta:'받은 APK의 서명 정보를 이 태블릿이 읽지 못해 설치 전 검사에서 막혔습니다. Android 9·10 펌웨어에서 알려진 문제입니다(Decaid #1282). APK 자체는 정상이니 GitHub에서 받아 덮어쓰기로 설치하세요. 앱을 지울 필요는 없습니다.', updWhy_signer:'받은 APK의 서명이 설치된 앱과 다릅니다. 직접 빌드한 앱 위에는 공식 업데이트를 설치할 수 없습니다.', updWhy_broken:'받은 파일을 APK로 읽을 수 없습니다. 다운로드가 손상됐을 수 있으니 다시 시도하세요.', updWhy_download:'다운로드가 끝까지 되지 않았습니다. 네트워크와 저장 공간을 확인하고 다시 시도하세요.', updWhy_check:'업데이트 확인(GitHub)에 실패했습니다. 요청 제한일 수 있으니 잠시 뒤 다시 시도하세요.', updWhy_other:'설치 단계에서 예기치 않은 오류가 났습니다. 진단 정보를 복사해 Decaid 이슈에 붙여 주세요.', dzAllAsk:'모든 모듈에서 총 {g} g을 배출할까요?', dzXTab:'XDOSING', dzPick:'선택', dzInUse:'사용 중', dzSlot:'도징 {n}', dzNoBean:'원두 없음', dzGo:'원두 배출', dzDispense:'배출', dzAll:'모두 배출 · {g} g', dzNone:'연결된 계량 모듈이 없습니다', dzBusy:'배출 중…', dzOk:'{g} g 배출함', dzFailed:'실패 — {e}', dzUncertain:'배출됐을 수 있음 — 컵을 확인하세요', dzUncertainAsk:'{n}이(가) 이미 배출했을 수 있습니다. 다시 배출할까요?', dzMax:'모듈은 한 번에 {n}개까지 연결됩니다', tDzOk:'{n}: {g} g 배출', tDzFailed:'{n}: 배출 실패', tDzUncertain:'{n}: 배출됐을 수 있습니다 — 다시 하기 전에 컵을 확인하세요', tDzBean:'샷은 {b}(으)로 저장됩니다', milkTempNow:'우유 온도', milkStop:'우유 목표', milkStopOff:'끔', cellTemp:'온도', milkStopCell:'정지',
     thermoNone:'온도계 없음', tMilkReached:'우유 {v}° 도달 — 스팀을 멈췄습니다',
     connJoin:'연결', connDrop:'해제', connForget:'잊기',
     cnRecord:'목록: {g}', cnUse:'사용', cnNotUsed:'사용 안 함 · 지금 {g} 사용 중', cnNoGrinder:'그라인더 없음',
@@ -5388,7 +5425,7 @@ var I18N={
     connScanFound:'{list}를 찾았습니다', connScanItem:'{k} {n}대', connScanNone:'새로 찾은 기기가 없습니다', connDevice:'기기',
     dosingScanFailed:'찾기에 실패했습니다:',
     dosingScale:'도징 저울', dosingScaleDesc:'도징 무게를 재는 두 번째 저울입니다. 이 스킨을 위해서만 잡아 두며, 추출 계량에는 쓰이지 않고 앱을 닫으면 놓습니다.',
-    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
+    connTapHint:'연결 상태 — 누르면 변경', dosingPicked:'“{n}” 을 도징 저울로 잡았습니다', dosingPluginDevice:'“{n}” 은 저울이 아니라 설치된 플러그인의 장치입니다. 플러그인이 연결할 수 있게 도징 저울에서 놓았습니다.', dosingNone:'없음', dosingHeldShort:'연결됨', dosingAway:'선택한 저울 (범위 밖)',
     dosingReading:'도징 측정값',
     dosingTareHint:'메인 화면 도스 옆의 ⚖ 를 눌러도 영점이 잡힙니다. 여기까지 들어오지 않아도 됩니다.', dosingWaiting:'저울을 기다리는 중', dosingWaitBrew:'머신과 추출 저울 연결을 먼저 기다리는 중', dosingTare:'영점',
     dosingHeld:'도징 저울을 연결했습니다', dosingHoldFailed:'도징 저울을 잡지 못했습니다',
@@ -5498,7 +5535,7 @@ var I18N={
     wfWaterNote:'온수 설정대로 {t}°로 내립니다.',
     wfStage_espresso:'에스프레소', wfStage_water:'온수', wfStage_steam:'스팀',
     wfSaved:'완료', wfRecent:'최근 워크플로우', wfLoaded:'불러왔습니다', wfAll:'전체', wfHistEmpty:'해당하는 기록이 없습니다', wfStartWhere:'위 내용은 이미 머신에 저장됐습니다. 상단의 추출 버튼이나 그룹헤드로 시작하세요.',
-    rsTitle:'추출 피드백', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
+    rsTitle:'추출 피드백', afcTagManual:'수동', afcTagAuto:'자동', afcTagPaused:'멈춤', afcShort:'유량 보정', afcNoSerial:'먼저 플러그인 설정에 DE1 시리얼 번호를 넣으세요.', afcPaused:'보정이 멈췄습니다. 플러그인을 열어 Check again을 누르세요.', afcManualNote:'이 프로파일은 직접 정한 수동 값을 씁니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNote:'이 프로파일의 쓸 만한 저울 샷으로 배운 값입니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNone:'아직 이 프로파일로 배운 값이 없습니다. 저울을 켜고 추출해 보세요.', mcalAfcOn:'자동 유량 보정 플러그인이 프로파일을 불러올 때마다 이 값을 그 프로파일용 값으로 바꿉니다. 여기서 바꾸면 플러그인이 멈추고, 플러그인 화면에서 확인해야 다시 동작합니다.', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
     rsModeIcon:'사용', rsModeOff:'사용 안 함',
    
     rsYield:'추출량 {y}g (목표 {w}g)', rsYieldOnly:'추출량 {y}g', rsStopOther:'샷이 도중에 멈춰({r}) 이번 무게로는 분쇄를 판단할 수 없습니다', rsVShort:'목표보다 적게 나왔습니다',
@@ -5647,9 +5684,9 @@ var I18N={
     doseTakeHint:"轻点读取秤值，长按手动输入",
     rpmLbl:"RPM",
     grindRpmLbl:"研磨转速",
-    grSrcLiveHint:"调节已连接的磨豆机；长按打开磨豆机列表",
-    grPanelHint:"轻点打开磨豆机设置；长按打开磨豆机列表",
-    grSrcWatchHint:"此磨豆机仅提供读数，数值只记录于此；长按打开磨豆机列表",
+    grSrcLiveHint:"调节已连接的磨豆机",
+
+    grSrcWatchHint:"此磨豆机仅提供读数，数值记录于此",
     grReads:"磨豆机读数为 {v}",
     grAutoReg:"已通过插件添加磨豆机“{n}”",
     grLinked:"已关联",
@@ -5702,7 +5739,7 @@ var I18N={
     grLinkWhat:"名称和刻度随插件同步；使用时可在配方卡中调节。刀盘和备注由你填写。",
     grLinkAway:"当前未连接",
     grLinkGone:"管理此磨豆机的 {p} 插件尚未安装，可手动编辑此记录。",
-    grSrcManualHint:"仅记录于此；长按打开磨豆机列表",
+    grSrcManualHint:"仅记录于此",
     doseHoldHint:"轻点输入，长按读取电子秤",
     doseTypeHint:"轻点输入",
     doseTareHint:"称粉秤归零",
@@ -5938,7 +5975,7 @@ var I18N={
     fcReset:"默认值",
     fcSec:"s",
     mcalTitle:"咖啡机流量校准",
-    mcalDesc:"DE1 没有流量计，而是根据水泵状态估算流量。此值用于乘以估算结果。当热水或无秤萃取的实际出水量与设定不符时，可调整此值。它会写入咖啡机，网关也会为此机器保存。",
+    mcalDesc:"DE1 没有流量计，而是根据水泵状态估算流量。此值用于乘以估算结果。当热水或无秤萃取的实际出水量与设定不符时，可调整此值。它会写入咖啡机；网关不会另存或在重连后恢复此值。如果机器断电后数值改变，请重新设置。",
     mcalNow:"当前值",
     mcalSave:"保存到咖啡机",
     mcalConfirm:"将咖啡机流量校准值从 {a} 改为 {b}？",
@@ -7155,10 +7192,10 @@ var I18N={
     psNoPlugin:"Pourstep 插件未安装或未启用，请前往插件页面添加。",
     psFailed:"无法获取配方",
     originRefused:"Decaid 不接受来自当前页面地址的修改。",
-    originName:"当前页面通过主机名 {h} 打开，而 Decaid 只接受通过 IP 地址打开的页面提交修改，因此此处无法保存。",
+    originName:"当前页面通过主机名 {h} 打开。Decaid 会拒绝来自未获允许的主机名的请求：0.9.5 起包括所有请求，更早版本则限制保存操作。",
     originOpenAt:"请改用 {u} 打开。",
     originOpenIp:"请使用 Decaid 应用中显示的平板 IP 地址打开。",
-    appLocalApproval:"请在平板上确认安装。",
+    appLocalApproval:"Decaid 尚未获准安装应用。请在平板的“设置 → 应用 → 特殊应用权限 → 安装未知应用 → Decaid”中允许安装，再次点击更新；也可从 Decaid 自身设置中更新，按提示授权。",
     phAgo:"{m} · {n} 秒前",
     phStaleSub:"{n} 秒前的读数",
     phWaiting:"等待咖啡机响应",
@@ -7283,6 +7320,43 @@ var I18N={
     cfInstallOk:"安装",
     delProfTitle:"删除此曲线？",
     cfResetOk:"恢复",
+    grSettings:"磨豆机设置",
+    grinderList:"磨豆机列表",
+    dzBeans:"咖啡豆",
+    fwPubDesc:"查询 GitHub 上为这类机器发布的固件，仅检查版本；安装仍使用上方应用内附带的固件。",
+    fwPubCheck:"检查已发布固件",
+    fwPubChecking:"正在检查…",
+    fwPubLatest:"已发布：{v}（{c}）。",
+    fwPubCurrent:"已安装固件与发布版相同或更新。",
+    fwPubNewerThanApp:"发布版比当前应用内附带的固件更新；请先更新 Decaid 应用，再安装该固件。",
+    fwPubInApp:"应用已附带此版本，可使用上方更新操作安装。",
+    fwPubNone:"尚未为此机器发布固件。",
+    fwPubIncomplete:"检查未完成（{r}），无法据此判断机器固件是否为最新。",
+    fwPubRetry:"请在 {t} 后重试。",
+    fwPubFailed:"检查失败。",
+    fwPubUnsupported:"当前网关不支持检查已发布固件，需要 Decaid 0.9.5 或更高版本。",
+    originAllow:"若要继续使用此主机名，请在平板的“Decaid 设置 → 安全 → 允许的主机名”中添加。",
+    machineViaApp:"网关已开启扩展管理授权，皮肤无法执行此操作。请在平板上的 Decaid 应用自身设置中操作。",
+    updWhyTitle:"原因：",
+    updDiagCopy:"复制诊断信息",
+    updDiagCopied:"已复制诊断信息",
+    updWhy_sigmeta:"平板无法读取下载 APK 的签名信息，因此安装前检查未通过。这是 Android 9 和 10 部分固件的已知问题（Decaid #1282）。APK 本身正常，可从 GitHub 下载后覆盖安装，无需卸载原应用。",
+    updWhy_signer:"下载 APK 的签名与已安装应用不同。官方更新无法直接覆盖自行编译且签名不同的应用。",
+    updWhy_broken:"下载文件无法作为 APK 读取，可能已损坏，请重新下载。",
+    updWhy_download:"下载未完成，请检查网络和可用空间后重试。",
+    updWhy_check:"检查 GitHub 更新失败，可能受到请求频率限制，请稍后重试。",
+    updWhy_other:"安装意外失败，请复制诊断信息并附到 Decaid 问题报告中。",
+    dosingPluginDevice:"“{n}”属于已安装插件管理的设备，并非此处的称豆秤。已释放其称豆秤连接，以便对应插件接管。",
+    afcTagManual:"手动",
+    afcTagAuto:"自动",
+    afcTagPaused:"已暂停",
+    afcShort:"流量校准",
+    afcNoSerial:"请先在插件设置中填写 DE1 序列号。",
+    afcPaused:"校准已暂停，请打开插件并点击“Check again（重新检查）”。",
+    afcManualNote:"此曲线使用独立的手动校准值，载入曲线时写入机器。",
+    afcAutoNote:"根据此曲线的有效秤重萃取学习得到，载入曲线时写入机器。",
+    afcAutoNone:"自动校准尚未为此曲线学到数值，请连接电子秤完成一次萃取。",
+    mcalAfcOn:"Auto Flow Calibration 会在载入曲线时设置该曲线的校准值。在此修改会暂停插件，直到你在插件中检查并确认。",
   }
 
 };
@@ -7673,6 +7747,7 @@ function forgetDosingReading(){
   if(typeof renderMilkRow==='function') renderMilkRow();
   if(typeof syncConnDosing==='function') syncConnDosing(); }
 function initWebSockets(){
+  checkOriginReach();
   openWs('machine','/ws/v1/machine/snapshot',function(s){
     // The socket can deliver a burst of frames at once. Spacing samples by
     // the machine's own timestamp keeps the trace evenly paced when it does.
@@ -7697,6 +7772,7 @@ function initWebSockets(){
   api('GET','/api/v1/display').then(function(d){ if(d) displayState=d; }).catch(function(){});
   probeDosingSupport();
   reopenDosingWs();
+  startPluginSurfaces();
 }
 
 // ── GHC detection: decide Steam/Flush button behavior ───────────────
@@ -7786,6 +7862,7 @@ function onMachineState(ms,prev){
   var inEspresso=(ms.state==='espresso');
   if(ms.state!==prev) syncCarouselLock();
   if(prev==='espresso'&&ms.state!=='espresso') epFlushPendingWf();
+  if(inEspresso&&prev!=='espresso') pluginPageShotStarted();
   // Only the preinfusion + pouring substates are real extraction. preparingForShot
   // (heating/prep) and pouringDone (ending) are still the espresso state but must
   // not feed the graph -- there the profile display drives things, not live data.
@@ -9540,7 +9617,40 @@ function dosingId(){
   if(prefs.dosingScaleId) return prefs.dosingScaleId;
   var held=scaleDevices().filter(function(d){ return d.connectionRole==='auxiliary'; })[0];
   return held?held.id:''; }
-function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'; }); }
+// The native Bookoo scale driver takes any name with "bookoo" in it, so an
+// MT80 ("BOOKOO MT80 ...") turns up as a scale whenever its plugin did not
+// claim it first. A name an installed plugin claims is that plugin's device.
+var _pluginBleNames=[], _pluginScaleLetGo={};
+function pluginBleNamesFrom(list){
+  var out=[];
+  (Array.isArray(list)?list:[]).forEach(function(p){
+    ((p&&p.drivers)||[]).forEach(function(d){
+      var n=d&&d.ble&&d.ble.match&&d.ble.match.name;
+      if(!n||typeof n!=='object') return;
+      ['exact','prefix','contains'].forEach(function(k){
+        if(typeof n[k]==='string'&&n[k]) out.push({how:k,value:n[k].toLowerCase()}); }); }); });
+  return out; }
+function pluginClaimsName(name){
+  var s=String(name||'').toLowerCase(); if(!s) return false;
+  return _pluginBleNames.some(function(m){
+    return m.how==='exact'?s===m.value:m.how==='prefix'?s.indexOf(m.value)===0:s.indexOf(m.value)>=0; }); }
+function pluginOwnedScale(d){
+  return !!d&&d.type==='scale'&&String(d.id||'').indexOf('plugin:')!==0&&pluginClaimsName(d.name); }
+// Held here or chosen here, it is let go and forgotten once, so the gateway
+// does not reconnect it as a scale on its next start.
+function letGoPluginOwnedScales(){
+  (state.devices||[]).forEach(function(d){
+    if(!pluginOwnedScale(d)) return;
+    var chosen=prefs.dosingScaleId===d.id, held=d.connectionRole==='auxiliary';
+    if(!chosen&&!held) return;
+    if(chosen){ prefs.dosingScaleId=''; savePrefs();
+      closeWs('dosing'); state.dosingConnected=false; state.dosingWeight=null; }
+    if(_pluginScaleLetGo[d.id]) return;
+    _pluginScaleLetGo[d.id]=true;
+    toast(t('dosingPluginDevice').replace('{n}',d.name||d.id),'err');
+    api('PUT','/api/v1/devices/disconnect',{deviceId:d.id}).catch(function(){})
+      .then(function(){ return api('PUT','/api/v1/devices/forget',{deviceId:d.id}).catch(function(){}); }); }); }
+function scaleDevices(){ return (state.devices||[]).filter(function(d){ return d.type==='scale'&&!pluginOwnedScale(d); }); }
 function deviceById(id){ var f=(state.devices||[]).filter(function(d){ return d.id===id; }); return f[0]||null; }
 // The scale the shot is weighed on cannot also be held as the dosing scale.
 // A gateway that predates connection roles reports none at all, and a connected
@@ -9630,6 +9740,7 @@ function releaseDosingScale(id){
 // Called whenever the device list changes: take the hold when the chosen scale
 // turns up, and let the socket follow it.
 function syncDosing(){
+  letGoPluginOwnedScales();
   renderDosingRow(); syncConnDosing();
   if(_brewReconnectBusy) return;
   if(!dosingSupported()) return;
@@ -9646,7 +9757,7 @@ function dosingMaybeHold(){
   if(_brewReconnectBusy) return;
   if(!dosingSupported()||state.shotRunning) return;
   var id=dosingId(), d=id?deviceById(id):null;
-  if(!d||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
+  if(!d||pluginOwnedScale(d)||d.connectionRole==='auxiliary'||d.connectionRole==='primary') return;
   if(!connStagesSettled()) return;
   if(Date.now()-_dosingHoldAt<8000) return;
   _dosingHoldAt=Date.now();
@@ -10110,6 +10221,7 @@ function thermoPluginsFrom(list){
     return p&&p.id!==DOSER_PLUGIN&&p.loaded!==false&&(p.drivers||[]).some(function(d){ return d&&d.type==='sensor'; }); })
     .map(function(p){ return p.id; }); }
 function setPluginDevices(list){
+  _pluginBleNames=pluginBleNamesFrom(list);
   setThermoPlugins(thermoPluginsFrom(list));
   setDoserOn(doserOnFrom(list)); }
 function setThermoPlugins(ids){
@@ -10235,11 +10347,21 @@ function connectDevice(id,body,ms,opts){
     function(e){ delete _connInFlight[id]; if(opts.late!==false) _connLate[id]=Date.now(); throw e; });
   _connInFlight[id]=done;
   return done; }
+// Decaid 0.9.5 moved the scan to POST and keeps the GET only for older
+// clients; a gateway from before that answers the POST 404 or 405, and from
+// then on it is asked by GET.
+var _scanGetOnly=false;
+function scanDevices(){
+  var q='/api/v1/devices/scan?connect=false';
+  if(_scanGetOnly) return api('GET',q,null,60000);
+  return api('POST',q,null,60000).catch(function(e){
+    if(e&&(e.status===404||e.status===405)){ _scanGetOnly=true; return api('GET',q,null,60000); }
+    throw e; }); }
 function connRetry(id,body,ms,first){
   _connRetry[id]=true; toast(t('connRetrying'));
   if(connOpen()) renderConnModal();
   scanBegin();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000).then(function(list){
+  return scanDevices().then(function(list){
       scanEnd();
       if(Array.isArray(list)) state.devices=list;
       var st=connDevState(list,id);
@@ -10391,6 +10513,7 @@ function renderDoser(){
 // With a module connected the bean card has two tabs: the bean, and XDOSING,
 // which holds every connected module and the dispense of all of them.
 var _dzTab='';
+var LIST_ICO='<svg class="ico-list" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4.5h8M7 9h8M7 13.5h8M3 4.5h.01M3 9h.01M3 13.5h.01"/></svg>';
 function doserOpen(){ return _dzTab==='x'&&doserUp().length>0; }
 function openDoser(){
   var c=document.getElementById('connOverlay');
@@ -10414,7 +10537,8 @@ function renderDzTabs(){
       +escapeHtml(t('dzBeanTab'))+'</button>'
     +'<button class="dz-tab dz-xtab'+(open?' on':'')+(k?' '+k:'')+'" onclick="pickDzTab(\'x\')">'
       +escapeHtml(t('dzXTab'))+' <b class="dz-num">'+n+'</b></button></div>'
-    +(open?'<button class="m-btn primary dz-all" id="doserAllBtn" onclick="doserDispenseAll()"></button>':''):'';
+    +(open?'<button type="button" class="list-btn dz-beans" id="dzBeansBtn" onclick="openBeanModal()" title="'+escapeAttr(t('dzBeans'))+'" aria-label="'+escapeAttr(t('dzBeans'))+'">'+LIST_ICO+'</button>'
+      +'<button class="m-btn primary dz-all" id="doserAllBtn" onclick="doserDispenseAll()"></button>':''):'';
   info.classList.toggle('dz-on',on);
   info.classList.toggle('dz-mod',open);
   panel.hidden=!open;
@@ -10477,7 +10601,7 @@ function connVia(d){ return /^plugin:/.test(d.id||'')?t('connViaPlugin'):''; }
 function connBtn(label,call,off){
   return '<button class="m-btn cn-btn"'+(off?' disabled':'')
     +' onclick="'+call+'"><span>'+escapeHtml(label)+'</span></button>'; }
-function connLocked(){ return !!state.shotRunning||_dosingScanning||!!_connBusy; }
+function connLocked(){ return !!state.shotRunning||_dosingScanning||!!_connBusy||_brewReconnectBusy; }
 // Each role is one quadrant, and each quadrant answers the same two
 // questions in the same order: what is holding this now, and what else is
 // within reach. Only the second list grows, so only the second one scrolls.
@@ -10635,7 +10759,7 @@ function connScan(){
   if(connLocked()) return;
   _dosingScanning=true; scanBegin(); renderConnModal(); syncConnDosing();
   var before=(state.devices||[]).slice();
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){ if(Array.isArray(list)) state.devices=list;
       toast(connScanSays(before,state.devices||[]),'ok'); },
       function(e){ toast(t('dosingScanFailed')+' '+apiErrorText(e),'err'); })
@@ -11409,7 +11533,8 @@ function syncStopCell(){
   var c=ys.hidden?null:profileStop();
   cell.hidden=!c;
   setText(lbl,c?t(stopLabelKey(c)):'');
-  cell.classList.toggle('short',!!c&&ys.classList.contains('short')); }
+  cell.classList.toggle('short',!!c&&ys.classList.contains('short'));
+  renderPluginTiles(); }
 // The dose has no range of its own, only bounds no dose gets near, so a typo
 // cannot send something absurd. A range stored by an older version is ignored.
 var DOSE_MIN=1, DOSE_MAX=60;
@@ -11611,6 +11736,7 @@ function syncTempOrig(){
   // the place is kept either way, so what stops the shot does not move
   el.classList.toggle('off',!on);
   el.setAttribute('aria-hidden',on?'false':'true');
+  renderPluginTiles();
   if(!on) return;
   var o=brewTempOrigC();
   setText(document.getElementById('tempProfV'),convTemp(o).toFixed(1));
@@ -12833,7 +12959,8 @@ var _brewReconnectBusy=false, _brewRetryAt=0, _brewIdleSince=0;
 function setBrewReconnect(on){ prefs.brewReconnect=!!on; _brewRetryAt=0; savePrefs(); }
 function brewReconnectAllowed(id){
   return !!id&&prefs.brewReconnect!==false&&gwSettings.preferredScaleId===id&&id!==dosingId()
-    &&!/^plugin:|^usb:/.test(id)&&id!=='usb-hds:any'
+    &&(!/^plugin:/.test(id)||/^plugin:timemore-esp\.reaplugin:esp:/.test(id))
+    &&!/^usb:/.test(id)&&id!=='usb-hds:any'
     &&!document.hidden&&!_asleep&&!fwHoldsAwake()&&state.connected
     &&state.machine.state==='idle'&&!state.scaleConnected&&!state.shotRunning
     &&!state.steamRunning&&!state.waterRunning&&!state.flushRunning
@@ -12853,12 +12980,12 @@ function reconnectBrewScale(){
   }).then(function(list){
     if(!Array.isArray(list)||!brewReconnectAllowed(id)) return null;
     state.devices=list;
-    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&d.state==='connected'; })) return null;
-    return api('GET','/api/v1/devices/scan?connect=false',null,60000);
+    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&(d.state==='connected'||d.state==='connecting'); })) return null;
+    return scanDevices();
   }).then(function(list){
     if(!Array.isArray(list)||!brewReconnectAllowed(id)) return;
     state.devices=list;
-    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&d.state==='connected'; })) return;
+    if(list.some(function(d){ return d.type==='scale'&&d.connectionRole!=='auxiliary'&&(d.state==='connected'||d.state==='connecting'); })) return;
     var target=list.filter(function(d){ return d.id===id&&d.type==='scale'; })[0];
     if(!target||target.connectionRole==='auxiliary'||target.state==='connecting') return;
     return api('PUT','/api/v1/devices/connect',{deviceId:id,connectionRole:'primary'},20000);
@@ -12929,7 +13056,7 @@ function dosingScan(){
   if(_dosingScanning||state.shotRunning) return Promise.resolve();
   _dosingScanning=true; scanBegin(); renderDosingRow(); syncConnDosing();
   var before=scaleDevices().length;
-  return api('GET','/api/v1/devices/scan?connect=false',null,60000)
+  return scanDevices()
     .then(function(list){
       if(Array.isArray(list)) state.devices=list;
       var found=scaleDevices().length;
@@ -13167,7 +13294,8 @@ function stopKeypad(x){
 // The DE1 measures the water it pumps and stops hot water, and a shot with no
 // scale, on that measurement. When it reads high the cup gets less than was
 // set. The multiplier corrects the measurement itself; the gateway writes it
-// to the machine and keeps it for that machine.
+// to the machine. From Decaid 0.9.4 the gateway keeps no copy and never
+// re-applies it on reconnect, so the machine's own value is the only one.
 var _mcal={cur:null,next:null,known:false}, MCAL_MIN=0.13, MCAL_MAX=2.0;
 function loadMachineCal(){
   return api('GET','/api/v1/machine/calibration').then(function(r){
@@ -13181,12 +13309,20 @@ function renderMachineCal(){
 function mcalHtml(){
   var cur=_mcal.cur, val=(_mcal.next!=null)?_mcal.next:cur;
   return '<div class="set-desc" style="margin-bottom:8px">'+escapeHtml(t('mcalDesc'))+'</div>'
+    +mcalAfcHtml()
     +'<div class="mcal-now">'+escapeHtml(t('mcalNow'))+': <b>'+(cur==null?'\u2014':cur.toFixed(3))+'</b></div>'
     +'<div class="mcal-new"><label>'+escapeHtml(t('mcalNew'))+'</label>'
       +'<div class="grind-stepper"><button class="ms-btn" onclick="mcalStep(-0.01)"'+(cur==null?' disabled':'')+'>\u2212</button>'
       +'<button type="button" class="mcal-val" id="mcalNew" onclick="mcalKeypad()"'+(cur==null?' disabled':'')+'>'+(val==null?'':val.toFixed(3))+'</button>'
       +'<button class="ms-btn" onclick="mcalStep(0.01)"'+(cur==null?' disabled':'')+'>+</button></div>'
       +'<button class="m-btn primary" onclick="mcalSave()"'+(cur==null?' disabled':'')+'>'+escapeHtml(t('mcalSave'))+'</button></div>'; }
+// With Auto Flow Calibration writing, a value set here is not the last word:
+// the plugin sets its own per profile, and treats a change from here as an
+// outside edit that pauses it until it is reviewed in its page.
+function mcalAfcHtml(){
+  if(!afcWrites(_afc)) return '';
+  return '<div class="mcal-afc"><span>'+escapeHtml(t('mcalAfcOn'))+'</span>'
+    +'<button type="button" class="m-btn" onclick="afcOpen()">'+escapeHtml(t('afcOpen'))+'</button></div>'; }
 function mcalInputVal(){ return (_mcal.next!=null)?_mcal.next:_mcal.cur; }
 function mcalSetNext(v){
   _mcal.next=Math.round(v*1000)/1000;
@@ -13210,7 +13346,7 @@ function mcalWrite(next){
   return api('POST','/api/v1/machine/calibration',{flowMultiplier:next}).then(function(){
     _mcal.cur=next; _mcal.next=null;
     toast(t('mcalSaved'),'ok'); return loadMachineCal(); })
-    .catch(function(e){ toast(t('saveFailed')+' '+apiErrorText(e),'err'); }); }
+    .catch(function(e){ toast(needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+apiErrorText(e),'err'); }); }
 // ── Firmware ────────────────────────────────────────────────────────
 // Ported from insight/streamline.js so the three skins behave alike: a firmware
 // flash is not something to get subtly different on one of them.
@@ -13270,7 +13406,7 @@ function consumeFirmwareStream(res,onProgress){
       return pump(); }); }
   return pump(); }
 function fwHttpError(status){
-  var m={400:t('fwErrBody'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
+  var m={400:t('fwErrBody'),401:t('machineViaApp'),403:t('machineViaApp'),404:t('fwErrUnknown'),408:t('fwErrBody'),409:t('fwErrBusy'),
          413:t('fwErrBody'),422:t('fwErrInvalid'),503:t('fwErrNoMachine')};
   return new Error(m[status]||(t('fwFailed')+' ('+status+')')); }
 // Flash a bundled catalog artifact. `force` bypasses only the version-newer
@@ -13413,6 +13549,7 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
         +escapeHtml(t('updateFirmware'))+'</button></div>'; }
     if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
     if(s.releaseNotes) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(String(s.releaseNotes).slice(0,400))+'</div>';
+    h+='<div class="fw-pub" id="fwPub">'+fwPubHtml()+'</div>';
     h+='<div id="fwProgress" class="fw-prog" style="display:none"></div>';
     // manual file upload: the developer/recovery path the other skins also offer
     h+='<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwManual'))+'</div>';
@@ -13426,6 +13563,42 @@ function loadFirmware(){ var box=document.getElementById('fwBox'); if(!box) retu
     // is when a flash has gone wrong and the page is not showing progress.
     h+='<button class="m-btn stop" id="fwCancel" style="margin-top:18px" onclick="fwCancel()">'+escapeHtml(t('fwCancelBtn'))+'</button>';
     box.innerHTML=h; fwPaintProgress(); fwSetButtons(); }); }
+// Decaid 0.9.5 can look up what firmware is published for a stream, without
+// reading the machine, downloading or installing anything. It is asked only
+// when pressed, since every check spends the shared GitHub allowance, and an
+// answer that is not complete is never shown as being current.
+var _fwPub=null, _fwPubBusy=false;
+function fwFamily(){ return /bengle/i.test(String(machineInfo.model||''))?'bengle':'de1'; }
+function fwCheckPublished(){
+  if(_fwPubBusy) return Promise.resolve();
+  _fwPubBusy=true; fwPubPaint();
+  return api('POST','/api/v1/machine/firmware/check',{machineFamily:fwFamily(),channel:'stable'},20000)
+    .then(function(r){ _fwPub={res:r}; },
+      function(e){ _fwPub=(e&&(e.status===404||e.status===405))?{unsupported:true}:{error:apiErrorText(e)}; })
+    .then(function(){ _fwPubBusy=false; fwPubPaint(); }); }
+function fwPubPaint(){ var el=document.getElementById('fwPub'); if(el) el.innerHTML=fwPubHtml(); }
+function fwPubVerdict(r){
+  var pub=parseInt(r.candidate&&r.candidate.releaseVersion,10), s=_fwSummary||{};
+  if(!(pub>0)) return '';
+  if(s.installedBuild!=null&&s.installedBuild>=pub) return t('fwPubCurrent');
+  if(s.latestBuild!=null&&pub>s.latestBuild) return t('fwPubNewerThanApp');
+  return t('fwPubInApp'); }
+function fwPubHtml(){
+  var btn='<button class="m-btn tinted" onclick="fwCheckPublished()"'+(_fwPubBusy?' disabled':'')+'>'
+    +escapeHtml(_fwPubBusy?t('fwPubChecking'):t('fwPubCheck'))+'</button>';
+  var p=_fwPub, msg='';
+  if(p&&p.unsupported) msg=t('fwPubUnsupported');
+  else if(p&&p.error) msg=t('fwPubFailed')+' '+p.error;
+  else if(p&&p.res){ var r=p.res;
+    if(r.status==='available'&&r.candidate){
+      msg=t('fwPubLatest').replace('{v}',String(r.candidate.releaseVersion||'')).replace('{c}',String(r.candidate.channel||'stable'))
+        +' '+fwPubVerdict(r); }
+    else if(r.status==='none_published') msg=t('fwPubNone');
+    else { msg=t('fwPubIncomplete').replace('{r}',String(r.reason||r.status||''));
+      if(r.retryAt) msg+=' '+t('fwPubRetry').replace('{t}',new Date(r.retryAt).toLocaleTimeString()); } }
+  return '<div class="set-desc" style="margin-top:18px">'+escapeHtml(t('fwPubDesc'))+'</div>'
+    +'<div style="display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap">'+btn+'</div>'
+    +(msg?'<div class="set-desc" style="margin-top:8px">'+escapeHtml(msg)+'</div>':''); }
 function fwModelName(m){ return m==='DE1Plus'?'DE1+':(m||'—'); }
 function fwApplyClick(){
   var s=_fwSummary; if(!s||!s.artifactId){ toast(t('fwNoArtifact'),'err'); return; }
@@ -13438,7 +13611,63 @@ function fwApplyClick(){
 // current without polling; the REST read is only the fallback for a socket that
 // never came up.
 var appUpdate=null, _appFetched=false;
-function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; renderAppUpdate(); }
+function onAppUpdate(s){ if(!s||!s.phase) return; appUpdate=s; if(s.phase!=='error') _updWhy=null; renderAppUpdate(); }
+// The update state says only that the install failed. Why is in the gateway's
+// own log (0.9.4 and later write the APK check's reason and what was
+// downloaded), which the log route serves to the device's own pages, so a
+// failed update reads it once and says what it found.
+var _updWhy=null, UPD_LOG_KB=256;
+var UPD_ANY=/APK validation rejected|APK download failed|Error downloading update|App update download failed|App update installation failed|Failed to install APK|Error checking for updates|Update check before install failed/i;
+var UPD_RULES=[
+  {k:'sigmeta',re:/APK validation rejected: .*signing certificate metadata/i},
+  {k:'signer',re:/APK validation rejected: .*(signer does not match|multiple signers|signer metadata is ambiguous|has no signing certificates)/i},
+  {k:'broken',re:/APK validation rejected: .*(archive parser returned no package metadata|file is empty|missing or not a regular file|package identity)/i},
+  {k:'other',re:/APK validation rejected:/i},
+  {k:'download',re:/APK download failed|Error downloading update|App update download failed/i},
+  {k:'check',re:/Error checking for updates|Update check before install failed/i},
+  {k:'other',re:/Failed to install APK|App update installation failed/i}];
+function updLogTime(line){ var m=/^\[[^\]]*\] (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d)/.exec(line); return m?Date.parse(m[1]+'T'+m[2]):null; }
+function updLogStrip(line){ return String(line).replace(/^\[[^\]]*\] /,'').replace(/(\d\d:\d\d:\d\d)\.\d+/,'$1'); }
+function updLogMsg(line){ var i=line.indexOf(' - '); return i>=0?line.slice(i+3):line; }
+// The log is newest first. The newest failure line marks the attempt, and only
+// lines within a few seconds of it belong to that attempt.
+function updateLogReason(text){
+  var lines=String(text||'').split(/\r?\n/), at=-1;
+  for(var i=0;i<lines.length;i++){ if(UPD_ANY.test(lines[i])){ at=i; break; } }
+  if(at<0) return null;
+  var t0=updLogTime(lines[at]), win=[];
+  for(var j=at;j<lines.length&&win.length<40;j++){
+    var tj=updLogTime(lines[j]);
+    if(tj!=null&&t0!=null&&Math.abs(t0-tj)>10000) break;
+    win.push(lines[j]); }
+  var kind='other', line=lines[at];
+  outer: for(var r=0;r<UPD_RULES.length;r++){
+    for(var w=0;w<win.length;w++){ if(UPD_RULES[r].re.test(win[w])){ kind=UPD_RULES[r].k; line=win[w]; break outer; } } }
+  var size='';
+  for(var x=at;x<lines.length&&x<at+60;x++){
+    if(/Downloaded update: bytes=|APK download failed: receivedBytes=/.test(lines[x])){ size=updLogStrip(lines[x]); break; } }
+  return {kind:kind,line:updLogStrip(line),size:size}; }
+function loadUpdWhy(){
+  if(_updWhy) return;
+  var st=_updWhy={res:null,loading:true};
+  fetch(GATEWAY.http+'/api/v1/logs?kb='+UPD_LOG_KB,{cache:'no-store'})
+    .then(function(r){ return r.ok?r.text():''; })
+    .then(function(txt){ st.res=updateLogReason(txt); },function(){})
+    .then(function(){ st.loading=false; if(_updWhy===st) renderAppUpdate(); }); }
+function updWhyHtml(){
+  var w=_updWhy&&_updWhy.res; if(!w) return '';
+  return '<div class="app-why"><div class="set-desc"><b>'+escapeHtml(t('updWhyTitle'))+'</b> '+escapeHtml(t('updWhy_'+w.kind))+'</div>'
+    +'<code>'+escapeHtml(updLogMsg(w.line))+'</code>'
+    +(w.size?'<code>'+escapeHtml(updLogMsg(w.size))+'</code>':'')
+    +'<button class="m-btn" onclick="copyUpdateDiag(_updWhy&&_updWhy.res)">'+escapeHtml(t('updDiagCopy'))+'</button></div>'; }
+function copyUpdateDiag(w){
+  if(!w) return;
+  var s=appUpdate||{};
+  copyPhoneUrl(['Decaid app update failed',
+    'installed: '+(s.currentVersion||'?')+'  available: '+(s.latestVersion||'?'),
+    'skin: '+SKIN_ID+' '+(skinRunningVer||''),
+    'browser: '+navigator.userAgent,
+    w.line, w.size].filter(Boolean).join('\n'),'updDiagCopied'); }
 function fetchAppUpdate(){ if(_appFetched) return; _appFetched=true;
   api('GET','/api/v1/update').then(onAppUpdate).catch(function(){ _appFetched=false; }); }
 function appSend(cmd){ var ws=sockets.update;
@@ -13472,7 +13701,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
   var h='<div class="sp-info-grid">'+infoCell(t('installed'),s.currentVersion||'—')
     +infoCell(t('available'),s.latestVersion||'—')+'</div>';
   var note='';
-  if(ph==='error') note=s.error||t('appFailed');
+  if(ph==='error'){ note=s.error||t('appFailed'); loadUpdWhy(); }
   else if(ph==='checking') note=t('appChecking');
   else if(ph==='downloading') note=t('appDownloading')+(s.progress!=null?' '+Math.round(s.progress*100)+'%':'');
   else if(ph==='installing') note=t('appInstalling');
@@ -13483,6 +13712,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
     +'<button class="m-btn primary" id="appAct" onclick="appInstall()"'+((can&&!busy)?'':' disabled')+'>'+escapeHtml(label)+'</button>'
     +'<button class="m-btn tinted" id="appChk" onclick="appCheck()"'+(busy?' disabled':'')+'>'+escapeHtml(t('appCheck'))+'</button></div>';
   if(note) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(note)+'</div>';
+  if(ph==='error') h+=updWhyHtml();
   if(can&&!s.installable) h+='<div class="set-desc" style="margin-top:8px">'+escapeHtml(t('appManual'))+'</div>';
   if(ph==='downloading'&&s.progress!=null){
     h+='<div class="fw-prog"><div class="fw-prog-track"><div class="fw-prog-fill" style="width:'+Math.round(s.progress*100)+'%"></div></div></div>'; }
@@ -13497,7 +13727,7 @@ function renderAppUpdate(){ var box=document.getElementById('appBox'); if(!box) 
 // are the history. The page in front of the user can be older than what is on
 // disk, so the version it was loaded from is read from the manifest beside it
 // rather than assumed.
-var SKIN_ID='liquid-aqua', SKIN_REPO='SongPaul/liquid-aqua-skin';
+var SKIN_ID='liquid-aqua', SKIN_REPO='ethan-yangcheng/liquid-aqua-skin';
 var SKIN_NEWS_TTL=6*3600*1000;
 var skinInfo=null, skinNews=null, skinRunningVer=null, _skinNewsState='';
 function skinRepo(){
@@ -13674,7 +13904,7 @@ function openPluginPage(id,opts){
   if(_plOv) closePluginPage();
   var src=pluginUiSrc(id,opts.view,opts.context);
   var ov=document.createElement('div'); ov.className='pl-ov'; ov.id='pluginOverlay';
-  var box=document.createElement('div'); box.className='pl-box'+(opts.full?' full':'');
+  var box=document.createElement('div'); box.className='pl-box'+(opts.full?' full':'')+(opts.fit&&!opts.full?' pending':'');
   var fr=document.createElement('iframe');
   fr.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
   fr.title=opts.name||id; fr.src=src;
@@ -13682,7 +13912,7 @@ function openPluginPage(id,opts){
   x.setAttribute('aria-label',t('close')); x.textContent='\u00d7';
   box.appendChild(fr); box.appendChild(x); ov.appendChild(box);
   var origin=''; try{ origin=new URL(src).origin; }catch(_){}
-  var st={ov:ov,box:box,frame:fr,origin:origin,onClose:opts.onClose||null};
+  var st={ov:ov,box:box,frame:fr,origin:origin,onClose:opts.onClose||null,closeOnShot:opts.closeOnShot===true};
   st.onMsg=function(e){ pluginPageMessage(st,e); };
   st.onKey=function(e){ if(e.key==='Escape'&&!document.getElementById('keypadOverlay').classList.contains('show')) closePluginPage(); };
   window.addEventListener('message',st.onMsg);
@@ -13699,7 +13929,7 @@ function openPluginPage(id,opts){
 function closePluginPage(){
   var st=_plOv; if(!st) return;
   _plOv=null;
-  clearTimeout(st.timer);
+  clearTimeout(st.timer); clearTimeout(st.fitTimer);
   window.removeEventListener('message',st.onMsg);
   document.removeEventListener('keydown',st.onKey);
   if(st.ov.parentNode) st.ov.parentNode.removeChild(st.ov);
@@ -13708,13 +13938,25 @@ function pluginPageMessage(st,e){
   if(_plOv!==st||!st.frame||e.source!==st.frame.contentWindow) return;
   var d=e.data||{}, ty=d.type;
   if(ty==='streamline:close'){ closePluginPage(); return; }
-  if(ty==='streamline:ready'){ st.ready=true; clearTimeout(st.timer); return; }
+  if(ty==='streamline:ready'){ st.ready=true; clearTimeout(st.timer);
+    // fit waits for a size; a page that never sends one gets the plain window
+    if(st.box.classList.contains('pending')) st.fitTimer=setTimeout(function(){ st.box.classList.remove('pending'); },300);
+    return; }
   if(e.origin!==st.origin) return;
-  if(ty==='streamline:size'){
-    if(st.box.classList.contains('full')) return;
-    var f=fitPluginBox(d.width,d.height); if(!f) return;
-    st.box.style.width=f.w+'px'; st.box.style.height=f.h+'px'; st.box.classList.add('fit'); }
+  if(ty==='streamline:size') pluginPageSized(st,d.width,d.height);
   else if(ty==='streamline:numpad') pluginNumpad(st,d); }
+function pluginPageSized(st,w,h){
+  if(st.box.classList.contains('full')) return;
+  var f=fitPluginBox(w,h); if(!f) return;
+  clearTimeout(st.fitTimer);
+  st.box.style.width=f.w+'px'; st.box.style.height=f.h+'px';
+  st.box.classList.add('fit'); st.box.classList.remove('pending'); }
+// closeOnShot: the page is told the shot started and then put away, so it
+// never covers the shot.
+function pluginPageShotStarted(){
+  var st=_plOv; if(!st||!st.closeOnShot) return;
+  try{ st.frame.contentWindow.postMessage({type:'streamline:espresso-start'},st.origin||'*'); }catch(_){}
+  closePluginPage(); }
 function pluginNumpadInput(raw){
   if(!raw||typeof raw!=='object') return null;
   var min=+raw.min, max=+raw.max;
@@ -13736,19 +13978,44 @@ function pluginNumpad(st,d){
     onOk:function(v){ reply(v==null?null:Math.max(n.min,Math.min(n.max,+(+v).toFixed(n.decimals)))); },
     onCancel:function(){ setTimeout(function(){ reply(null); },0); } }); }
 // Auto Flow Calibration sets the machine's flow multiplier for the profile
-// that is loaded, from that profile's last two weighed shots. The editor says
-// what it holds for the profile open in it.
+// that is loaded. 1.x worked it out from that profile's last two weighed
+// shots; 2.x keeps a value per profile, Manual (keyed by title) or what Auto
+// learned (keyed by title, version and steps), and writes it when the profile
+// is loaded. The two report different status shapes. The editor says what it
+// holds for the profile open in it.
 var AFC_ID='auto-flow-cal.reaplugin', _afc=null;
+function afcIsV2(s){ return !!(s&&s.plugin&&s.schemaVersion==null&&typeof s.enabled==='boolean'&&s.machines&&typeof s.machines==='object'); }
 function afcLoad(){
   return api('GET','/api/v1/plugins/'+AFC_ID+'/status')
-    .then(function(s){ _afc=(s&&s.schemaVersion===1&&s.plugin)?s:null; },function(){ _afc=null; })
-    .then(syncAfcRow); }
+    .then(function(s){ _afc=(s&&s.plugin&&(s.schemaVersion===1||afcIsV2(s)))?s:null; },function(){ _afc=null; })
+    .then(function(){ syncAfcRow(); if(_mcal.known) renderMachineCal(); }); }
 function syncAfcRow(){
   var el=document.getElementById('epAfc'); if(!el) return;
   var h=afcLineHtml(_afc,editing&&editing.profile&&editing.profile.title);
   el.hidden=!h; el.innerHTML=h; }
+function afcWrites(s){ return !!s&&(afcIsV2(s)?s.calibrationWritesAllowed===true:!!(s.plugin&&s.plugin.enabled&&!s.plugin.dryRun)); }
+function afcV2Machine(s){ var m=s.machines['s:'+(s.expectedSerial||'')]; return (m&&typeof m==='object')?m:null; }
+function afcV2Learned(m,title){
+  var v=null;
+  Object.keys(m.programs||{}).forEach(function(k){
+    if(k.indexOf('p:')!==0) return;
+    var o=null; try{ o=JSON.parse(k.slice(2)); }catch(_){ return; }
+    var r=m.programs[k]; if(!o||o.title!==title||!r) return;
+    var x=(r.applied>0)?r.applied:(r.target>0?r.target:null); if(x) v=x; });
+  return v; }
+function afcV2Line(s,title){
+  var m=afcV2Machine(s), manual=m&&m.overrides?m.overrides['t:'+title]:undefined;
+  var isManual=typeof manual==='number'&&manual>0;
+  var cur=isManual?manual:(m?afcV2Learned(m,title):null);
+  var note, tag=isManual?t('afcTagManual'):t('afcTagAuto');
+  if(!s.enabled){ note=t('afcOff'); tag=t('afcTagOff'); }
+  else if(!s.expectedSerial){ note=t('afcNoSerial'); tag=t('afcTagOff'); }
+  else if(!s.calibrationWritesAllowed){ note=t('afcPaused'); tag=t('afcTagPaused'); }
+  else note=isManual?t('afcManualNote'):cur?t('afcAutoNote'):t('afcAutoNone');
+  return {cur:cur,tag:tag,note:note}; }
 function afcLineHtml(s,title){
   if(!s||!s.plugin) return '';
+  if(afcIsV2(s)){ var l=afcV2Line(s,title); return afcRowHtml(l.cur?'×'+(+l.cur).toFixed(3):'',l.tag,l.note); }
   var m=s.machine||{}, cal=m.calibration||{}, dec=(s.evaluation&&s.evaluation.lastDecision)||null;
   var active=!!title&&s.profile&&s.profile.activeTitle===title;
   var cur=(active&&m.currentMultiplier>0)?'\u00d7'+(+m.currentMultiplier).toFixed(3):'';
@@ -13760,13 +14027,144 @@ function afcLineHtml(s,title){
   else if(dec&&dec.reason) note=afcWhy(dec.reason);
   else note=t('afcNone');
   var tag=!s.plugin.enabled?t('afcTagOff'):!active?'':s.plugin.dryRun?t('afcTagDry'):cal.ownsCurrentMultiplier?t('afcTagOwn'):t('afcTagHeld');
+  return afcRowHtml(cur,tag,note); }
+function afcRowHtml(cur,tag,note){
   return '<span>'+escapeHtml(t('afcTitle'))+'</span>'
     +'<button type="button" class="ep-calbtn" title="'+escapeAttr(note)+'" aria-label="'+escapeAttr(t('afcOpen')+': '+note)+'"'
-    +' onclick="openPluginPage(AFC_ID,{name:\'Auto Flow Calibration\',onClose:afcLoad})">'
+    +' onclick="afcOpen()">'
     +'<b>'+(cur||'\u2014')+'</b>'+(tag?'<small>'+escapeHtml(tag)+'</small>':'')+'<i>\u203a</i></button>'; }
+function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'); }
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];
 function afcWhy(r){ return AFC_WHY.indexOf(r)>=0?t('afcWhy_'+r):t('afcWhyOther').replace('{r}',r); }
+// ── Plugin surfaces ─────────────────────────────────────────────────
+// A plugin that declares an http `skin` endpoint answers it with small fixed
+// kinds of UI, the contract Streamline defines (docs/plugin-surfaces.md in
+// streamline-js), so one answer works on both skins. No plugin script runs
+// here: the answer is checked, drawn with textContent, and its actions come
+// from a fixed list. This skin draws the line or hint for the temperature
+// tile, opens pages, follows `live` pushes and honours `settingsOpen`; kinds
+// and tiles it does not draw are ignored, so a newer plugin shows less
+// rather than failing.
+var PS_TILES=['dose','drink','grind','temperature'], PS_ID_RE=/^[A-Za-z0-9_-]{1,40}$/,
+  PS_MAX=16, PS_READ_MS=2000, PS_POLL_MS=60000;
+var _ps={order:[],by:{},meta:{},live:{},poll:null,last:0};
+function psStr(v,max){ return (typeof v==='string'&&v.length>=1&&v.length<=max)?v:null; }
+function psOpenAction(a){
+  if(!a||typeof a!=='object'||a.type!=='open') return null;
+  if(a.view!=null&&!(typeof a.view==='string'&&PS_ID_RE.test(a.view))) return null;
+  return {view:a.view||null,overlay:a.presentation==='overlay',fit:a.fit===true,
+    full:a.size==='full',closeOnShot:a.closeOnShot===true}; }
+function parseSkinAnswer(a){
+  if(!a||typeof a!=='object'||a.version!==1) return null;
+  var out=[], ids={}, slots={};
+  (Array.isArray(a.surfaces)?a.surfaces.slice(0,PS_MAX):[]).forEach(function(s){
+    if(!s||typeof s!=='object'||typeof s.id!=='string'||!PS_ID_RE.test(s.id)||ids[s.id]) return;
+    ids[s.id]=1;
+    if((s.kind!=='tile-line'&&s.kind!=='tile-hint')||PS_TILES.indexOf(s.tile)<0) return;
+    var text=psStr(s.text,s.kind==='tile-line'?40:24); if(text==null) return;
+    var slot=s.tile+':'+s.kind; if(slots[slot]) return; slots[slot]=1;
+    out.push({id:s.id,kind:s.kind,tile:s.tile,text:text,title:psStr(s.title,80),
+      active:s.active===true,action:psOpenAction(s.action)}); });
+  var live=(a.live&&typeof a.live==='object'&&typeof a.live.endpoint==='string'&&PS_ID_RE.test(a.live.endpoint))?a.live.endpoint:null;
+  var so=psOpenAction(a.settingsOpen);
+  return {surfaces:out,live:live,settingsOpen:(so&&so.overlay)?so:null}; }
+function psDeclares(p,id,type){
+  var a=p&&p.api; a=Array.isArray(a)?a:(a?[a]:[]);
+  return a.some(function(e){ return e&&e.id===id&&e.type===type; }); }
+function loadPluginSurfaces(){
+  _ps.last=Date.now();
+  return api('GET','/api/v1/plugins',null,PS_READ_MS).then(function(list){
+    var ps=(Array.isArray(list)?list:[]).filter(function(p){ return p&&p.loaded&&typeof p.id==='string'&&psDeclares(p,'skin','http'); });
+    _ps.order=ps.map(function(p){ return p.id; });
+    var meta={}; ps.forEach(function(p){ meta[p.id]={name:p.name||p.id,api:p.api}; }); _ps.meta=meta;
+    Object.keys(_ps.by).forEach(function(id){ if(!meta[id]) delete _ps.by[id]; });
+    Object.keys(_ps.live).forEach(function(id){ if(!meta[id]) psCloseLive(id); });
+    return Promise.all(ps.map(function(p){ return psReadSkin(p.id); })); },function(){})
+    .then(renderPluginTiles); }
+function psReadSkin(id){
+  return api('GET','/api/v1/plugins/'+encodeURIComponent(id)+'/skin',null,PS_READ_MS).then(function(a){
+    var r=parseSkinAnswer(a), m=_ps.meta[id];
+    _ps.by[id]=r;
+    psSyncLive(id,(r&&r.live&&m&&psDeclares(m,r.live,'websocket'))?r.live:null); },
+    function(){ _ps.by[id]=null; }); }
+function psRefresh(id){
+  if(!_ps.meta[id]) return Promise.resolve();
+  if(id===AFC_ID) afcLoad();
+  return psReadSkin(id).then(renderPluginTiles); }
+// Any message on the plugin's socket means its answer changed. The first of
+// a burst is acted on at once, the rest folded into one more read 300 ms on.
+function psSyncLive(id,ep){
+  var L=_ps.live[id]; if(L&&L.ep===ep) return;
+  if(L) psCloseLive(id);
+  if(!ep) return;
+  L={ep:ep,ws:null,t:null,more:false,opened:false,dead:false,retry:null}; _ps.live[id]=L;
+  psOpenLive(id,L); }
+function psOpenLive(id,L){
+  if(L.dead) return;
+  var ws; try{ ws=new WebSocket(GATEWAY.ws+'/ws/v1/plugins/'+encodeURIComponent(id)+'/'+encodeURIComponent(L.ep)); }catch(_){ return; }
+  L.ws=ws;
+  ws.onopen=function(){ if(L.opened) psOnLive(id); L.opened=true; };
+  ws.onmessage=function(){ psOnLive(id); };
+  ws.onclose=function(){ L.ws=null; if(!L.dead) L.retry=setTimeout(function(){ psOpenLive(id,L); },5000); };
+  ws.onerror=function(){ try{ ws.close(); }catch(_){} }; }
+function psOnLive(id){
+  var L=_ps.live[id]; if(!L) return;
+  if(L.t){ L.more=true; return; }
+  psRefresh(id);
+  L.t=setTimeout(function fold(){ L.t=null; if(!L.more) return;
+    L.more=false; psRefresh(id); L.t=setTimeout(fold,300); },300); }
+function psCloseLive(id){
+  var L=_ps.live[id]; if(!L) return;
+  L.dead=true; clearTimeout(L.t); clearTimeout(L.retry);
+  if(L.ws) try{ L.ws.close(); }catch(_){}
+  delete _ps.live[id]; }
+function psStopLive(){ Object.keys(_ps.live).forEach(psCloseLive); }
+function psTile(tile){
+  var kinds=['tile-line','tile-hint'];
+  for(var k=0;k<kinds.length;k++) for(var i=0;i<_ps.order.length;i++){
+    var r=_ps.by[_ps.order[i]]; if(!r) continue;
+    for(var j=0;j<r.surfaces.length;j++){ var s=r.surfaces[j];
+      if(s.tile===tile&&s.kind===kinds[k]) return {plugin:_ps.order[i],s:s}; } }
+  return null; }
+function psLabel(id){ return id===AFC_ID?t('afcShort'):((_ps.meta[id]&&_ps.meta[id].name)||id); }
+// The temperature row has three places: the temperature, what the profile
+// had (kept in place even while empty) and what ends the shot (usually
+// empty). The line takes the third when it is free, else the second when the
+// profile's is empty, else it waits.
+function renderPluginTiles(){
+  var cell=document.getElementById('plgTempCell'); if(!cell||!_ps) return;
+  var prof=document.getElementById('tempProf'), stop=document.getElementById('stopCell');
+  var hit=psTile('temperature');
+  var place=!hit?0:(stop&&!stop.hidden)?((prof&&prof.classList.contains('off'))?2:0):3;
+  if(prof) prof.classList.toggle('ps-yield',place===2);
+  cell.hidden=!place;
+  if(!place){ cell.style.gridColumn=''; return; }
+  cell.style.gridColumn=String(place);
+  setText(document.getElementById('plgTempLbl'),psLabel(hit.plugin));
+  setText(document.getElementById('plgTempV'),hit.s.text);
+  cell.title=hit.s.title||'';
+  cell.classList.toggle('on',hit.s.active);
+  cell.disabled=!hit.s.action; }
+function psTapTile(tile){
+  var hit=psTile(tile); if(!hit||!hit.s.action) return;
+  psOpen(hit.plugin,hit.s.action); }
+function psOpen(id,a){
+  if(!a.overlay){ pluginGoTo(pluginPageUrl(id,a.view)); return null; }
+  return openPluginPage(id,{view:a.view,fit:a.fit,full:a.full,closeOnShot:a.closeOnShot,
+    name:psLabel(id),onClose:function(){ psRefresh(id); }}); }
+// Settings > Open: the answer is read on the tap, so a slow or failing read
+// just opens the page as before.
+function openPluginFromSettings(id,name){
+  var done=function(a){ if(a) psOpen(id,a);
+    else openPluginPage(id,{name:name||id,onClose:function(){ psRefresh(id); if(id===AFC_ID&&!_ps.meta[id]) afcLoad(); }}); };
+  return api('GET','/api/v1/plugins/'+encodeURIComponent(id)+'/skin',null,PS_READ_MS)
+    .then(function(a){ var r=parseSkinAnswer(a); done(r&&r.settingsOpen); },function(){ done(null); }); }
+function startPluginSurfaces(){
+  loadPluginSurfaces();
+  clearInterval(_ps.poll); _ps.poll=setInterval(loadPluginSurfaces,PS_POLL_MS);
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden&&Date.now()-_ps.last>2000) loadPluginSurfaces(); }); }
 function pluginHasUI(p){ var a=p.api; if(!a) return false; a=Array.isArray(a)?a:[a]; return a.some(function(e){ return e&&e.id==='ui'&&e.type==='http'; }); }
 function renderPluginList(){ var box=document.getElementById('pluginList'); if(!box) return; box.innerHTML='';
   if(!pluginsCache.length){ box.innerHTML='<div class="ls-empty">'+t('noPlugins')+'</div>'; return; }
@@ -13814,7 +14212,7 @@ function syncPluginsIntro(){
 // same refusal.
 function originRefused(e,h){
   if(!e) return false;
-  if(e.status===403) return /not allowed from this browser origin/i.test(String(e.detail||e.message||''));
+  if(e.status===403) return /not allowed from this browser origin|from this browser origin|on the device address|only answers its IP address|started by another site/i.test(String(e.detail||e.message||''));
   if(h===undefined) h=location.hostname;
   return !e.status&&e.name!=='AbortError'&&!hostIsNumeric(h); }
 function needsApp(e){ if(originRefused(e)) return false;
@@ -13829,6 +14227,19 @@ function mgmtRefusalText(e,fallback){
 // number; opened by a name, every save here would fail without a word.
 function hostIsNumeric(h){ h=String(h||'');
   return isLocalHost(h)||/^\d{1,3}(\.\d{1,3}){3}$/.test(h)||h.indexOf(':')>=0; }
+// From 0.9.5 the gateway refuses every request from a page opened by a name
+// it has not been told to allow, so nothing on the page works, not only
+// saving. Asked once at start, and only for a page opened by a name.
+function checkOriginReach(h){
+  if(h===undefined) h=location.hostname;
+  var b=document.getElementById('originBanner');
+  if(hostIsNumeric(h)){ if(b) b.hidden=true; return Promise.resolve(); }
+  return api('GET','/api/v1/manifest',null,5000).then(function(){ if(b) b.hidden=true; },
+    function(e){ if(e&&e.name==='AbortError') return;
+      if(e&&e.status&&e.status!==403) return;
+      if(!b) return;
+      b.textContent=t('originName').replace('{h}',h)+' '+t('originAllow')+' '+originHowText();
+      b.hidden=false; }); }
 function originNoticeHtml(h){
   if(h===undefined) h=location.hostname;
   if(hostIsNumeric(h)) return '';
@@ -13874,7 +14285,7 @@ function pluginCfgHeadHtml(p){
   var h='';
   if(p.description||pluginHasUI(p)) h+='<div class="pcf-head">'
     +(p.description?'<div class="pcf-desc">'+escapeHtml(p.description)+'</div>':'<span></span>')
-    +(pluginHasUI(p)?'<button type="button" class="m-btn primary" onclick="openPluginPage(pluginCfgId,{name:document.getElementById(\'pluginCfgTitle\').textContent})">'
+    +(pluginHasUI(p)?'<button type="button" class="m-btn primary" onclick="openPluginFromSettings(pluginCfgId,document.getElementById(\'pluginCfgTitle\').textContent)">'
       +escapeHtml(t('plOpenPage'))+'</button>':'')+'</div>';
   h+='<div class="pcf-ver">v'+escapeHtml(p.version||'')+(p.author?' \u00b7 '+escapeHtml(p.author):'')+'</div>';
   return h; }
@@ -22196,6 +22607,15 @@ function loadLastShotSecs(id){
   },function(){ delete _lsSecs[id]; }).then(function(){
     var el=document.getElementById('lsTime');
     if(el&&lastShotSummary&&lastShotSummary.id===id) el.textContent=lastShotSecsText(id); }); }
+// The bean the shot was pulled with, as the recipe recorded it.
+function syncLastShotBean(s){
+  var el=document.getElementById('lsBean'); if(!el) return;
+  var c=(s&&s.workflow&&s.workflow.context)||{};
+  var name=String(c.coffeeName||'').trim(), ro=String(c.coffeeRoaster||'').trim();
+  el.hidden=!name;
+  if(!name){ el.textContent=''; el.removeAttribute('title'); return; }
+  el.innerHTML=escapeHtml(name)+(ro?' <span class="ro">· '+escapeHtml(ro)+'</span>':'');
+  el.title=name+(ro?' · '+ro:''); }
 // Populate the "Last Shot" mini panel + today's count from the shot history.
 function loadLastShot(){
   if(loadBusy('lastshot')) return;
@@ -22206,11 +22626,12 @@ function loadLastShot(){
   recentShots=items; syncProfileStop();
   syncShotRead();
   var todayEl=document.getElementById('lsToday');
+  syncLastShotBean(items.length?items[0]:null);
   if(!items.length){ box.innerHTML='<div class="ls-empty">'+t('noShots')+'</div>'; if(profEl) profEl.innerHTML='<span class="ls-t">'+escapeHtml(t('lastShotT'))+'</span>'; if(todayEl) todayEl.textContent=''; return; }
   var s=items[0], an=s.annotations||{};
   // Show which profile produced this shot (group prefix dimmed if present).
   if(profEl){ var pr=(s.workflow&&s.workflow.profile)||{}; var stt=splitTitle(pr.title||''); 
-    profEl.innerHTML='<span class="ls-t">'+escapeHtml(t('lastShotT'))+'</span>'+(stt.name?(' \u00b7 '+escapeHtml(stt.name)):''); }
+    profEl.textContent=stt.name||t('lastShotT'); profEl.title=pr.title||''; }
   var today=new Date(); var cnt=items.filter(function(x){ var d=new Date(x.createdAt||x.timestamp); return d.getFullYear()===today.getFullYear()&&d.getMonth()===today.getMonth()&&d.getDate()===today.getDate(); }).length;
   // Use values that exist without a saved log: the recipe context (targetDoseWeight/
   // targetYield) is set before every shot. Fall back to DYE annotations when present
@@ -22659,8 +23080,8 @@ var chartReviewing=false, chartReviewLabel=null, reviewProfile=null;
 // The card's button is the way in and the way back out, so it has to read
 // as whichever the next press will do.
 function syncReviewControls(){
-  var lbl=document.getElementById('lsGraphLbl'), ico=document.getElementById('lsGraphIco');
-  if(lbl) lbl.textContent=t(chartReviewing?'backToLive':'viewGraph');
+  var btn=document.getElementById('lsGraphBtn'), ico=document.getElementById('lsGraphIco');
+  if(btn){ var nm=t(chartReviewing?'backToLive':'viewGraph'); btn.title=nm; btn.setAttribute('aria-label',nm); btn.classList.toggle('on',chartReviewing); }
   if(ico) ico.textContent=chartReviewing?'\u21a9':'\u2197'; }
 // Two things made the live trace stutter. Without a guide the axis was
 // whatever had been recorded, so at the start of a shot every sample doubled
@@ -22845,15 +23266,11 @@ function openRpmKeypad(){
   document.getElementById('keypadOverlay').classList.add('show'); }
 // Tap opens the grinder page as it always did; a hold asks which grinder the
 // number on this card belongs to.
-function bindGrindSrc(){
-  var el=document.getElementById('grindModelBtn'); if(!el||el._bound) return;
-  el._bound=true;
-  bindActionLongPress(el, grinderTap, openGrinderPage); }
+function bindGrindSrc(){}
 // A tap on a connected grinder that brings its own settings panel opens that
 // panel; a hold, or a tap on anything else, opens the grinder list, which is
 // where the grinder in use is chosen. Decided at the tap, so it follows the
 // grinder coming and going.
-function grinderTap(){ if(mt80Surface()) openMt80Panel(); else openGrinderPage(); }
 // The two numbers on the card are the two the grinder API carries. A
 // grinder with more than that says so by declaring a surface, which is a
 // page of its own -- the MT80 keeps its feed speed, its presets and its
@@ -23049,6 +23466,8 @@ function updateGrindRow(){ syncGrinderGlyph(); var row=document.getElementById('
   // A grinder that is not linked heads the column by its name alone, and
   // opens the grinders.
   var gb=document.getElementById('grindModelBtn'); if(gb) gb.hidden=!live;
+  var panel=live&&!!mt80Surface(), cfg=document.getElementById('grindCfgBtn'), gcard=document.getElementById('grinderCard');
+  if(cfg) cfg.hidden=!panel; if(gcard) gcard.classList.toggle('has-cfg',panel);
   var hand=document.getElementById('grindHand');
   if(hand){ hand.hidden=live||!context.grinderModel; setText(hand,live?'':(context.grinderModel||'')); }
   var obs=gObserved(), shows=(obs!=null&&obs!==gSetting())?obs:'';
@@ -23058,7 +23477,7 @@ function updateGrindRow(){ syncGrinderGlyph(); var row=document.getElementById('
   setText(document.getElementById('grindSt'),rd?' \u00b7 '+t('grDevVal').replace('{v}',rd):'');
   var btn=document.getElementById('grindModelBtn');
   if(btn){ btn.classList.toggle('unlinked',!cmd);
-    btn.title=t(mt80Surface()?'grPanelHint':cmd?'grSrcLiveHint':live?'grSrcWatchHint':'grSrcManualHint')
+    btn.title=t(cmd?'grSrcLiveHint':live?'grSrcWatchHint':'grSrcManualHint')
       +(shows?('\n'+t('grReads').replace('{v}',shows)):''); }
   // The connected grinder's own number wins while it is connected; the
   // workflow's is what is left when nothing is reporting.

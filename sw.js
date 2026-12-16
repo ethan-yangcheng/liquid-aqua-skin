@@ -4,7 +4,7 @@
  * stale shot or a stale water level would be worse than an honest failure, and
  * the page already knows how to say it cannot reach the machine.
  */
-var VER = '1.254.0-zh.6';
+var VER = '1.260.0-zh.1';
 var CACHE = 'liquid-aqua-' + VER;
 var CORE = ['index.html', 'zh-typography.css', 'dot-numbers.css', 'dot-numbers.js', 'dot-numbers.woff', 'dot-numbers-heavy.woff', 'skin-manifest.json', 'inter-latin.woff2', 'inter-latin-ext.woff2'];
 

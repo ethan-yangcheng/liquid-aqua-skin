@@ -41,6 +41,14 @@ with an empty 200 and lists what it held back under the results, so a run
 leaves the machine as it found it. A case that wants to assert a request was
 made should check what the skin would send, not send it.
 
+**Decaid 0.9.5 and later.** Such a gateway answers browsers only from the
+device's own origins (the port of the skin it serves, the API port and the docs
+port), so a page on the runner's own port boots with nothing. When the gateway
+refuses the runner's origin, the runner sets the gateway's skin folder
+(`webUiPath`) to this repository for the run, loads the suites from the
+gateway's skin port and sets the folder back when it finishes. That setting is
+the one thing a run changes on the gateway; run it against a simulated gateway.
+
 ## Writing a case
 
 ```js
@@ -94,3 +102,24 @@ style.
 | `compare` | the shot comparison takes the whole width of the shot detail, with its heading above its tabs and the overlay below them |
 | `rating` | the tasting answer stored on the gateway's 0-10 enjoyment scale and read back as stars, Visualizer's 0-100 brought down to it |
 | `gw092` | what Decaid 0.9.2 and 0.9.3 changed: a stopped refill kit, plugin management left to the app, holding Sleep to leave the app, liked shots only, and the tokenless skin update check |
+
+## Maintained Chinese fork: offline gateway checks
+
+Run `node tools/test/offline-browser.cjs` with `playwright` on `NODE_PATH`, a
+local static server at `http://127.0.0.1:4179`, and `CHROME_PATH` if needed.
+`SKIN_PREVIEW_URL` changes the local server; `TEST_LANGS=en,zh` selects languages.
+Optional positional arguments select suites, for example `esp pluginscale gw095`.
+All gateway and external HTTP requests and WebSockets are intercepted. Fixtures
+include a bean and a previous shot; no real machine is used. The default run
+covers plugin surfaces, plugin-owned native-device filtering, 0.9.5 scan APIs,
+list icons, grinders, cards, thermometers, dosing modules and scale connections.
+
+`esp` verifies the actual `timemore-esp.reaplugin:esp` ID, BLE name claim,
+primary-scale selection, no accidental removal by the native-device filter,
+weight/flow WebSocket consumers, standard tare and idle-only retry eligibility.
+`sleep-scale.cjs` additionally tests POST/GET discovery, retry pacing, exact-target
+connection, and races with sleep, shots, other primary scales and settings changes.
+Chinese typography and prefix-free ratios are intentional fork requirements;
+card/main-screen expectations follow those rules. List-icon cleanup waits for
+its asynchronous fixture reset before the next case. These checks do not replace
+Android BLE acceptance testing or implement ESP screen-mode/timer commands.

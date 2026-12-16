@@ -49,9 +49,9 @@ async function sleepTests(){
  handlers.pointerup();handlers.click({preventDefault(){},stopPropagation(){}});assert.equal(taps,0);
  handlers.pointerdown({button:0,clientX:0,clientY:0});c.advance(100);handlers.pointerup();handlers.click({});assert.equal(taps,1);
 }
-function scaleContext(){
+function scaleContext(targetId){
  let now=1000;const calls=[];
- const target={id:'bookoo-mini',type:'scale',state:'disconnected'};
+ const target={id:targetId||'bookoo-mini',type:'scale',state:'disconnected'};
  const c={prefs:{brewReconnect:true},gwSettings:{preferredScaleId:target.id},document:{hidden:false},_asleep:false,
  state:{connected:true,machine:{state:'idle'},scaleConnected:false,devices:[]},_dosingScanning:false,_connBusy:'',
  dosingId:()=>'',fwHoldsAwake:()=>false,connOpen:()=>false,Date:{now:()=>now},savePrefs(){},loadDevices(){},
@@ -59,7 +59,9 @@ function scaleContext(){
  if(url==='/api/v1/settings')return Promise.resolve({...c.gwSettings});
  if(url.includes('/scan?'))return Promise.resolve([target]);
  return Promise.resolve([]);},calls,advance(ms){now+=ms;}};
- vm.createContext(c);vm.runInContext(section('// Bounded, idle-only discovery','function setBrewScale(id){'),c);return c;
+ vm.createContext(c);
+ vm.runInContext(section('var _scanGetOnly=false;','function connRetry('),c);
+ vm.runInContext(section('// Bounded, idle-only discovery','function setBrewScale(id){'),c);return c;
 }
 async function runScale(c){await c.reconnectBrewScale();c.advance(10001);await c.reconnectBrewScale();}
 async function scaleTests(){
@@ -68,13 +70,28 @@ async function scaleTests(){
  const hold={_brewReconnectBusy:true,dosingSupported:()=>true,state:{shotRunning:false},
    dosingId:()=> 'dosing',deviceById:()=>({id:'dosing'}),connStagesSettled:()=>true,
    Date:{now:()=>20000},_dosingHoldAt:0,held:0,holdDosingScale(){hold.held++;}};
- vm.createContext(hold);vm.runInContext(section('function dosingMaybeHold(){','function setDosingScale('),hold);
+ vm.createContext(hold);
+ vm.runInContext(section('var _pluginBleNames=[]','// Held here or chosen here'),hold);
+ vm.runInContext(section('function dosingMaybeHold(){','function setDosingScale('),hold);
  hold.dosingMaybeHold();assert.equal(hold.held,0,'auxiliary timer yields to primary retry');
  hold._brewReconnectBusy=false;hold.dosingMaybeHold();assert.equal(hold.held,1,'auxiliary hold resumes normally');
 
  let c=scaleContext();await runScale(c);assert.equal(c.calls.filter(x=>x[0]==='PUT').length,1);
+ assert.ok(c.calls.some(x=>x[0]==='POST'&&x[1].includes('/scan?')),'0.9.5 reconnect uses POST discovery');
  assert.equal(c.calls.at(-1)[2].deviceId,'bookoo-mini');assert.equal(c.calls.at(-1)[2].connectionRole,'primary');
  const n=c.calls.length;await c.reconnectBrewScale();assert.equal(c.calls.length,n,'retry rate limited');
+ c=scaleContext();const oldGateway=c.respond;
+ c.respond=(m,u)=>m==='POST'&&u.includes('/scan?')?Promise.reject(Object.assign(Error('old gateway'),{status:405})):oldGateway(m,u);
+ await runScale(c);assert.equal(c._scanGetOnly,true,'old gateway fallback is remembered');
+ assert.equal(c.calls.filter(x=>x[1].includes('/scan?')).map(x=>x[0]).join(','),'POST,GET');
+ assert.equal(c.calls.at(-1)[2].deviceId,'bookoo-mini');
+ const espId='plugin:timemore-esp.reaplugin:esp:AA:BB:CC:DD:EE:FF';
+ c=scaleContext(espId);await runScale(c);
+ assert.equal(c.calls.at(-1)[2].deviceId,espId,'ESP uses its full plugin identity');
+ assert.equal(c.calls.at(-1)[2].connectionRole,'primary','ESP reconnect is a brewing-scale connection');
+ assert.ok(c.calls.some(x=>x[0]==='POST'&&x[1].includes('/scan?')),'ESP late-on starts discovery');
+ c=scaleContext('plugin:unrelated.reaplugin:scale:AA');await runScale(c);
+ assert.equal(c.calls.length,0,'other plugin devices are not opted into skin reconnect');
  for(const alter of [c=>c._asleep=true,c=>c.document.hidden=true,c=>c.state.machine.state='espresso',c=>c.state.scaleConnected=true,c=>c.state.connected=false,c=>c._dosingScanning=true,c=>c._connBusy='manual',c=>c.state.deviceBusy=true,c=>c.gwSettings.preferredScaleId=null,c=>c.prefs.brewReconnect=false,c=>c.gwSettings.preferredScaleId='usb-hds:any',c=>c.dosingId=()=> 'bookoo-mini',c=>c.connOpen=()=>true]){
  c=scaleContext();alter(c);await runScale(c);assert.equal(c.calls.length,0,'unsafe/unwanted reconnect blocked');}
  c=scaleContext();const respond=c.respond;c.respond=(m,u)=>u.includes('/scan?')?Promise.resolve([{id:'other-scale',type:'scale'}]):respond(m,u);
@@ -93,5 +110,7 @@ async function scaleTests(){
  await runScale(c);assert.equal(c.calls.length,1,'honor preferences changed in another skin');
  c=scaleContext();c.respond=(m,u)=>u==='/api/v1/settings'?Promise.resolve(c.gwSettings):Promise.resolve([{id:'another',type:'scale',state:'connected',connectionRole:'primary'}]);
  await runScale(c);assert.ok(!c.calls.some(x=>x[1].includes('/scan?')),'live primary scale prevents scan');
+ c=scaleContext(espId);c.respond=(m,u)=>u==='/api/v1/settings'?Promise.resolve(c.gwSettings):Promise.resolve([{id:'another',type:'scale',state:'connecting',connectionRole:'primary'}]);
+ await runScale(c);assert.ok(!c.calls.some(x=>x[1].includes('/scan?')),'connecting primary scale prevents competing ESP scan');
 }
 (async()=>{await sleepTests();await scaleTests();console.log('PASS: confirmed sleep, wake grace/expiry/failure, duplicate presses, long-press/return/firmware guards, and preferred-scale discovery/retry/race safeguards.');})().catch(e=>{console.error(e);process.exitCode=1;});

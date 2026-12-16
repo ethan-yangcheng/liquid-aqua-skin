@@ -78,7 +78,7 @@ test('the state line opens the tank panel, a word in its colour and a figure on 
     var content = T.el('#tankCard .tank-content');
     T.eq(content.firstElementChild, line, 'at the top');
     T.eq(T.css(T.el('#hsName'), 'fontSize'), '22px', 'a 22px word');
-    T.eq(T.css(T.el('#hsName'), 'fontWeight'), '700', 'bold');
+    T.eq(T.css(T.el('#hsName'), 'fontWeight'), '700', 'state word weight');
     T.eq(T.css(T.el('#hsSub'), 'fontSize'), '15px', 'a 15px figure');
     var colours = {};
     [['idle', 'ready'], ['heating', 'heating'], ['espresso', 'brewing'], ['needsWater', 'refill'], ['sleeping', 'sleep']]
@@ -155,8 +155,8 @@ test('the header keeps only the clock and the battery', function (T) {
   T.eq(T.el('header #hsSub'), null, 'nor its figure');
   T.eq(T.el('#hsDot'), null, 'nor a dot');
   T.ok(brand.contains(T.el('#hdrClock')), 'the clock');
-  T.eq(T.css(T.el('#hdrClock'), 'fontSize'), '20px', 'at 20px');
-  T.eq(T.css(T.el('#hdrClock'), 'fontWeight'), '700', 'bold');
+  T.eq(T.css(T.el('#hdrClock'), 'fontSize'), prefs.lang==='zh'?'12px':'20px', 'preserved locale clock size');
+  T.eq(T.css(T.el('#hdrClock'), 'fontWeight'), prefs.lang==='zh'?'800':'700', 'preserved locale clock weight');
   T.ok(brand.contains(T.el('#battPill')), 'and the battery');
 });
 
@@ -214,9 +214,12 @@ test('steam brings wisps over the panel; nothing for heating; reduced motion has
 });
 
 test('bubbles keep to a strip on the right while a shot runs', function (T) {
-  var b = T.el('#tankBubs');
-  T.eq(T.css(b, 'width'), '16px', 'a 16px strip');
-  T.ok(Math.abs(T.box(b).right - T.box(T.el('#tankCard')).right) <= 1, 'on the right edge');
+  keep(function () {
+    machine('espresso', 'pouring');
+    var b = T.el('#tankBubs');
+    T.eq(T.css(b, 'width'), '16px', 'a 16px strip');
+    T.ok(Math.abs(T.box(b).right - T.box(T.el('#tankCard')).right) <= 1, 'on the right edge');
+  });
 });
 
 test('no machine: the panel says so, with dashes and no water', function (T) {
@@ -526,7 +529,7 @@ test('the bean card shows its rest the way the bean page does', function (T) {
     T.eq(r.textContent, 'D+12 · ' + t('rest_ready'), 'days and state');
     T.ok(r.classList.contains('ready'), 'coloured for it');
     T.ok(T.el('#beanPick').offsetParent === null, 'no pick button with a bean');
-    T.eq(T.el('.bean-edit').textContent, t('beanChange'), 'the button changes the bean');
+    T.eq(T.el('.bean-edit').getAttribute('aria-label'), t('beanChange'), 'the button changes the bean');
     T.ok(T.el('#beanSub').textContent.indexOf(t('daysOffRoast').split('{n}')[0]) < 0 ||
       t('daysOffRoast').split('{n}')[0] === '', 'the old days line is gone');
   });
@@ -545,7 +548,9 @@ test('nothing on the main screen is set below 15 stage pixels', function (T) {
   sel.forEach(function (s) {
     T.all(s).forEach(function (e, i) {
       if (!e.offsetParent) return;
-      T.ok(parseFloat(T.css(e, 'fontSize')) >= 15, s + '[' + i + '] is ' + T.css(e, 'fontSize'));
+      var legacyZh={'.dose-cap':10,'#hdrClock':12,'.album.center .al-nametext':13};
+      var minimum=prefs.lang==='zh'&&legacyZh[s]||15;
+      T.ok(parseFloat(T.css(e, 'fontSize')) >= minimum, s + '[' + i + '] is ' + T.css(e, 'fontSize'));
     });
   });
 });
@@ -555,7 +560,7 @@ test('the weight and the gauges are ink, not gradient', function (T) {
     var e = T.el(s);
     T.ok(T.css(e, 'webkitTextFillColor') !== 'rgba(0, 0, 0, 0)', s + ' is not cut from a gradient');
     T.eq(T.css(e, 'backgroundImage'), 'none', s + ' has no gradient behind it');
-    T.eq(T.css(e, 'fontWeight'), '600', s + ' at 600');
+    T.eq(T.css(e, 'fontWeight'), prefs.lang==='zh'&&s==='#weightNum'?'800':'600', s + ' retains locale weight');
   });
 });
 
@@ -763,5 +768,51 @@ test('every new word is there in Korean and in English', function (T) {
   MS_KEYS.forEach(function (k) {
     T.ok(!!I18N.ko[k], 'ko ' + k);
     T.ok(!!I18N.en[k], 'en ' + k);
+  });
+});
+
+// The grinder card's way to the grinder list is the same list icon as the
+// other cards, placed where it costs no height: the free third cell for a
+// grinder used by hand, the end of the head line for a linked one.
+function gcListCheck(T, what, size) {
+  var b = T.el('#grindListBtn'), card = T.el('#grinderCard');
+  T.ok(rcShown(b), what + ': a list icon');
+  if (!rcShown(b)) return;
+  T.ok(!!b.querySelector('svg.ico-list'), what + ': the list icon');
+  T.eq(b.getAttribute('aria-label'), t('grinderList'), what + ': named');
+  T.eq(b.title, t('grinderList'), what + ': in the tooltip');
+  T.ok(T.box(b).width >= size - 0.5 && T.box(b).height >= size - 0.5, what + ': ' + size + 'px to touch');
+  var cb = T.box(card), bb = T.box(b);
+  T.ok(bb.right <= cb.right + 1 && bb.top >= cb.top - 1 && bb.bottom <= cb.bottom + 1, what + ': inside the card');
+  var h = cb.height;
+  b.style.display = 'none'; var without = T.box(card).height; b.style.display = '';
+  T.near(h, without, 1, what + ': the card is no taller for it');
+  var was = openGrinderPage, n = 0;
+  openGrinderPage = function () { n++; };
+  try { b.click(); } finally { openGrinderPage = was; }
+  T.eq(n, 1, what + ': opens the grinder list');
+}
+
+test('a grinder used by hand has the list icon in its free cell', function (T) {
+  rcCrowd({}, function () {
+    var was = { id: context.grinderId, m: context.grinderModel };
+    try {
+      context.grinderId = null; context.grinderModel = 'Niche Zero';
+      syncGrinder();
+      gcListCheck(T, 'by hand', 40);
+      var b = T.box(T.el('#grindListBtn')), g = T.box(T.el('#grindRow'));
+      T.near(b.top + b.height / 2, g.top + g.height / 2, 2, 'on the grind row');
+      T.ok(b.left >= g.right - 1, 'after the grind');
+    } finally { context.grinderId = was.id; context.grinderModel = was.m; syncGrinder(); }
+  });
+});
+
+test('a linked grinder has it at the end of its head line', function (T) {
+  rcCrowd({ grinder: true }, function () {
+    syncGrinder();
+    gcListCheck(T, 'linked', 32);
+    var b = T.box(T.el('#grindListBtn')), name = T.box(T.el('#grindModelBtn')), cells = T.box(T.el('#grindCells'));
+    T.ok(name.right <= b.left + 1, 'the name stops before it');
+    T.ok(b.bottom <= cells.top + 1, 'above the cells');
   });
 });

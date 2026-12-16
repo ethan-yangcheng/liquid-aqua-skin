@@ -127,7 +127,7 @@ The **Extraction** graph draws pressure, flow, weight and weight flow, with the 
 
 - While steam, flush or hot water runs, both graphs switch to that action.
 - **Extraction guideline** (Settings › General › Display) draws what the shot should look like under the live trace. The guideline is either the loaded profile, or a past shot you chose in the shot log.
-- **View Graph** on the last-shot card puts the last shot's recording on the graph. **Back to live** returns it.
+- **↗** (View Graph) on the last-shot card puts the last shot's recording on the graph; it turns into **↩** (Back to live), which returns it.
 - **Tap the graph** to open the [monitor](#monitor).
 
 ### Profiles
@@ -136,7 +136,7 @@ The carousel shows your profiles as covers. Each cover draws the profile's curve
 
 - The tabs above it are **Favourites**, **No tag**, and the tags you have chosen to show on the main screen.
 - **Tap the centred cover** to load it. Swipe or use the arrows to move. Only the centred cover carries its name.
-- **☆** adds the profile to your favourites or removes it. **Profiles** opens the [profile list](#profiles).
+- **☆** adds the profile to your favourites or removes it. The list icon (**≡**, Profiles) opens the [profile list](#profiles). Every control that only takes you to a list is that icon, named in its tooltip, so the cards keep their width for what they show.
 - While a shot runs, the profile is locked.
 - With **Camera** turned on in Settings, a camera picture takes the place of the album. Scan the code it shows with a phone to send that phone's camera, or an IP-camera app's stream.
 
@@ -148,6 +148,7 @@ Below the carousel is the recipe: **Dose**, **Ratio** and **Yield** on one row, 
 - **The take bar** runs across the card between the rows, only while there is a reading worth taking: received in the last 10 s, still for about a second and at least 0.5 g. It says what a press does: **⤓ Acaia Lunar 18.3 g into the dose** (the dosing scale when one is set, otherwise the brewing scale). A press puts the reading in the dose, with **Undo** in the message, and the bar goes, since the dose now is the reading; it comes back when the reading moves by more than 0.2 g or the dose is changed. A set dosing scale is the only source: if it drops out, the brewing scale does not stand in. Otherwise there is no bar and the card is a row shorter: a reading still settling greys the dose with an amber dot, and the dose's title says so. Amber means only that: the number is still moving. An empty scale, a scale gone quiet or a dosing scale not connected show nothing. There is no bar during a shot or with no scale at all. The dose keypad offers the reading as a button on the same terms, shown with the amber dot and not yet pressable while it settles; there it fills the number and **Set** takes it.
 - **Temperature** reads the profile's first step. Changing it moves the whole profile by the same amount, so a profile that runs 94 → 90 → 88 brews 92 → 88 → 86 when set to 92; a step with no temperature of its own takes the card's. The number is kept per profile and the profile itself is not rewritten. When it differs from the profile, **Profile 88.0** is said beside it (its place is kept empty otherwise, so nothing beside it moves), and the temperature keypad offers **Profile 88.0** as a button that puts the profile's own temperatures back.
 - **What stops the shot** is the brewing scale at the yield, and that goes without saying. When the loaded profile ends the shot on its own before or about at the yield (on its clock, its own volume without a scale, or a last step that ends on weight), it is said on the temperature's row: **Profile ends / about 36.0 g**, or **Profile stops / 36.0 ml** without a scale. The value is amber when it is short of the yield. If the profile ran out on an earlier shot, the yield it actually poured is shown instead of the estimate.
+- **A plugin's line** takes a free place in the temperature row when a plugin offers one through the `skin` answer Streamline also reads. [Auto Flow Calibration](https://github.com/tadelv/decaid-de1-autocal-plugin) 2 shows the flow multiplier there (`Flow cal ×0.835`); a tap opens the plugin's own page over the screen, and a page that asks for it closes when a shot starts.
 
 The yield is also sent as the profile's target weight, as other skins do.
 
@@ -155,7 +156,7 @@ The yield is also sent as the profile's target weight, as other skins do.
 
 #### Grinder card
 
-The grinder has a card of its own between the recipe and the bean card, shown whenever a grinder is in use. A grinder used by hand is its name beside its **Grind**, stepped by your grinder's own step size; tap the name for the grinders. A grinder driven by a plugin that is connected and in use has a head line with its dot, its name and what it reads (**Bookoo MT80 · reads 418**); tap the name for the grinder's own panel (the MT80) or the grinders, hold it for the grinders. Under the head, **Grind**, **RPM** and, for the MT80, **Feed** each have a minus and a plus that step by what the grinder declares; a control the grinder does not declare is not shown. A linked grinder that does not take the grind setting is dialled by hand: its **Grind** has no minus or plus, and a tap types what was dialled for the shot to record, while its speeds keep theirs. A grinder that only reports also shows what it reads, with nothing to press. Grinders are changed from the device menu, not from the card. A grinder's editor has **Grind dialled by hand**: on, the card records the grind without buttons and sends nothing to the grinder for it, even when its plugin could set it (the MT80's gap is turned on the grinder); its speeds still go to it.
+The grinder has a card of its own between the recipe and the bean card, shown whenever a grinder is in use. The list icon on it opens the grinder list: in the free cell beside the grind for a grinder used by hand, at the end of the head line for a linked one, so the card is no taller for it. A grinder used by hand is its name beside its **Grind**, stepped by your grinder's own step size. A grinder driven by a plugin that is connected and in use has a head line with its dot, its name and what it reads (**Bookoo MT80 · reads 418**). A linked grinder with a panel of its own (the MT80) also has a settings icon (**⚙**) before the list icon, which opens that panel. The name itself only names the grinder: the list is the list icon's, the panel the settings icon's. Under the head, **Grind**, **RPM** and, for the MT80, **Feed** each have a minus and a plus that step by what the grinder declares; a control the grinder does not declare is not shown. A linked grinder that does not take the grind setting is dialled by hand: its **Grind** has no minus or plus, and a tap types what was dialled for the shot to record, while its speeds keep theirs. A grinder that only reports also shows what it reads, with nothing to press. Grinders are changed from the device menu, not from the card. A grinder's editor has **Grind dialled by hand**: on, the card records the grind without buttons and sends nothing to the grinder for it, even when its plugin could set it (the MT80's gap is turned on the grinder); its speeds still go to it.
 
 A grind is a number on one grinder's dial: the MT80 counts its gap in **µm**, a Niche counts steps. So the grind is remembered per bean and grinder, and picking a grinder brings back its own: the last grind used with it for this bean, else for any bean, else what its record holds, else nothing. The other grinder's number is never carried across. The MT80's unit goes with its grind on the keypad, in the grinder's head line and in the shot records; the grind cells on the grinder card and the phone's recipe show the number alone, never cut short, a long one set a step smaller. **Last shot's settings** offers a grind together with the grinder it was set on.
 
@@ -165,7 +166,7 @@ The bean card shows the coffee in use with the same rest badge as the bean page 
 
 The right column is as tall as the screen, so the take bar, the grinder card and the XDOSING tabs are paid for by the bean card. It gives up whole lines, never half of one: the facts go a row at a time, the second row first, so no more than a row's worth of room is left empty, and the name and the line with the rest badge and origin stay. With XDOSING the bean tab is the name and that line alone, with **Change bean** on the tab row.
 
-The last-shot card shows that shot's profile, dose, yield, ratio and time, each with its unit beside it. **Shot Log** opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
+The last-shot card shows that shot's profile and, on a second line under it, the bean it was pulled with (coffee · roaster, cut short when long, whole in the tooltip); the card title appears only while there is no shot yet. Then dose, yield, ratio and time, each with its unit beside it. The list icon (Shot Log) opens the [shot log](#shot-log). When the [shot feedback](#shot-feedback) finds a yield or time that is off, that number turns amber with a small arrow (short or long). Channelling, a grind that reads coarse or fine, and a temperature that was off are named in a small tag beside the profile; tapping it opens the shot log.
 
 ---
 
@@ -239,7 +240,7 @@ With a dosing scale, the steam card also weighs the milk, the way the shot card 
 
 With the RedxKey bean doser plugin (`redxkey.reaplugin`) turned on, the device sheet gains a **Bean doser** cell. Up to four modules can be connected at once, which is the gateway's limit for one plugin. With a module connected, the bean card has two tabs: **Bean** and **XDOSING**, which shows how many modules are connected.
 
-- XDOSING lists every connected module on one line: its number, its bean, its grams, **Dispense** and **Use**. **Dispense all · N g** sits beside the tabs, which stay in place while the list scrolls under them when the modules do not all fit.
+- XDOSING lists every connected module on one line: its number, its bean, its grams, **Dispense** and **Use**. The list icon beside the tabs opens the bean list, since the bean row and its change button step aside here. **Dispense all · N g** sits beside the tabs, which stay in place while the list scrolls under them when the modules do not all fit.
 - Each module can be given a bean from the bean list. The bean and grams are kept on this tablet under the module's name.
 - Grams run from 0 to 25.5 g in 0.1 g steps. A single module with nothing kept starts at the recipe dose.
 - A module that pours makes its bean the recipe's bean, so the next shot is saved with it. **Dispense all** takes the bean of the module that poured the most. **Use** does the same without pouring.
@@ -269,7 +270,7 @@ One action at full screen: the graphs worth watching and the numbers worth readi
 
 ![Profiles](docs/profiles.png)
 
-**Profiles** on the main screen opens the list. Every profile is a card with its curve, peak, temperature and expected time.
+The list icon on the profile card opens the list. Every profile is a card with its curve, peak, temperature and expected time.
 
 - **Search** by name or notes. Filter by **Espresso / Brew · tea / Clean · manual / All**, **Hidden**, or the **Bin**.
 - Profiles are grouped into **Favourites** and **Recently used**, followed by the rest.
@@ -310,7 +311,7 @@ The head is one line: the title, the kind and the weight to stop at. **Details**
 
 ![Beans](docs/beans.png)
 
-Open it from **Change bean** on the bean card, or by holding the grinder name in the recipe. **Beans | Grinders** in the head switches between the two, and **+ Add bean** (or grinder) beside it starts a new one. Beans and grinders are cards: **tap to use one**, and hold or use the pencil to edit.
+Open it from the list icon (Change bean) on the bean card, or by holding the grinder name in the recipe. **Beans | Grinders** in the head switches between the two, and **+ Add bean** (or grinder) beside it starts a new one. Beans and grinders are cards: **tap to use one**, and hold or use the pencil to edit.
 
 - A bean's card shows its bag photo and a badge with its days off roast and how far past roast it is, such as **D+12 · Ready** (**Resting**, **Ready**, **Fading**, **Past peak**, or **Frozen**, in blue, with the days in the freezer left out).
 - Filter by **All / Ready / Frozen / Used up**, and order by **Suggested**, roast date or name. **Select** acts on several beans at once: put them away, bring them back, or delete.
@@ -419,7 +420,7 @@ Settings is a list of categories, each with its own tabs. On an upright tablet o
 | **Machine** | Four tabs. **Tank** (refill warning, refill kit); **Flow & stop** (stop timing with the learned shot stop, hot water: flow, scale stop, stopping in the skin, and the machine flow calibration); **Machine settings** (USB charger, fan, tank heater, steam purge, sleep after inactivity); **Care & info** (clean, descale, air purge, machine info, sensor calibration read only) |
 | **Scale** | refuse to start without a scale, room to reach the target, and what to do with the scale when the machine sleeps |
 | **Phone** | the address and QR code for the [phone app](#phone) |
-| **Updates** | **Firmware** (update, or upload a file), **App update** for Decaid, **Skin** release history |
+| **Updates** | **Firmware** (update, upload a file, or **Check published firmware** on Decaid 0.9.5, which only looks up the newest release for the machine and says whether the app already carries it), **App update** for Decaid (with the reason from the log when it fails), **Skin** release history |
 | **AI** | the provider (Gemini, Claude or OpenAI) and its key, with a key check. **What the reader remembers** |
 | **Plugins** | installed plugins, and grinder plugins with their GitHub addresses. On Decaid 0.9.2, or once the gateway refuses a change for want of a token, plugins are installed, switched and configured in the Decaid app, and this page says so instead of offering switches that would be refused |
 
@@ -428,6 +429,7 @@ Settings is a list of categories, each with its own tabs. On an upright tablet o
 - **Language** offers English and Korean built in, plus thirteen more languages that are translated once with your AI key and kept.
 - **Room to reach the target**: when a profile would end on its clock before the target weight, its last step is held up to 20 seconds longer. The shot still stops at the target. The stored profile is not changed.
 - **Machine flow calibration**: the DE1 estimates flow from its pump, and this multiplier scales that estimate for espresso as well as hot water. The value is typed on the skin's keypad or stepped by 0.01, written to the machine and read back. It is not worked out from a hot water pour: the machine's hot water error changes with flow, so one pour does not give a calibration ([decaid #1128](https://github.com/decentespresso/decaid/issues/1128)). The last value read is shown at once and refreshed behind it.
+  - With [Auto Flow Calibration](https://github.com/tadelv/decaid-de1-autocal-plugin) writing, the plugin sets this value for each profile when it is loaded (its own Manual value, or what Auto learned), and a change made here pauses it until it is reviewed in the plugin. The pane says so and opens the plugin. The profile editor's **Flow calibration** line shows the profile's value with *manual* or *auto*; 1.x and 2.x of the plugin are both read.
 - **Screen effects** turns off the moving water, the curved graph's motion, the sheen across a cover, the touch ripple and the glass blur on the other pages, for a tablet that stutters. The **frame meter** shows frames per second; tap it for a log of slow frames and what ran around them.
 
 ---
@@ -503,7 +505,11 @@ In the browser the same keys are kept with an `aurora_` prefix.
 
 **There is no update button.** On Decaid 0.9.2, or with extension management protection turned on, skin updates are installed from the Decaid app: Web Interface on the dashboard, then the menu at the top right, then Check for updates. From 0.9.3 the button is there unless the gateway has refused it.
 
-**Saves fail and Settings warns about the address.** Decaid 0.9.3 takes settings and extension changes only from a page opened by a number (`localhost`, `127.0.0.1` or the tablet's IP address), not by a name such as `decaid.local`. Open the skin by the address the warning gives.
+**Saves fail, or nothing works, and a banner warns about the address.** Decaid 0.9.3 and 0.9.4 take settings and extension changes only from a page opened by a number (`localhost`, `127.0.0.1` or the tablet's IP address), not by a name such as `decaid.local`; from 0.9.5 the gateway refuses every request from such a page, so the skin shows a banner across the top. Open the skin by the tablet's IP address, or add the name on the tablet under Decaid Settings › Security › Allowed host names.
+
+**The in-app update fails.** When an app update fails, Settings › Updates › App update reads the gateway's log and says why under the error (Decaid 0.9.4 and later log it): a signature the tablet could not read (Android 9 and 10 firmware, Decaid #1282), a different signer, a damaged or unfinished download, or a failed check. **Copy diagnostics** copies the versions and the log lines for an issue. If the update asks for approval, allow Decaid under Settings › Apps › Special app access › Install unknown apps on the tablet. Installing the release APK over the app keeps all data; do not uninstall.
+
+**Firmware or flow calibration says to use the Decaid app.** With **Require authorization for extension management** on (Decaid 0.9.5), firmware, calibration and advanced-settings writes need a token a skin page does not have. Do them in the Decaid app's own settings, or turn the protection off.
 
 **The tank is red and the water is not hot.** The tank is at or below the refill level. On a plumbed machine, set *Refill kit* in Settings › Machine › Tank.
 
