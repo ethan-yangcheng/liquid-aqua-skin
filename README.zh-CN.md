@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.1**。
+本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.2**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -20,6 +20,8 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 沿用 `liquid-aqua` 皮肤 ID，更新现有 Liquid Aqua，不额外创建一份皮肤。之后的中文更新与修复统一维护在 `feat/simplified-chinese` 分支；更新需要先由维护者同步并测试，不会自动跟随上游。
 
 ## 本次更新
+
+- **1.261.1-zh.2**：移除设备图片背后的大圆与光晕，只保留右下角小状态灯：连接绿色，未连接暗色。
 
 - **1.261.1-zh.1**：同步上游 v1.261.0–v1.261.1，新增萃取记录中的流量校准计算器，补齐 38 项中文。启用 Auto Flow Calibration 时可应用为当前曲线的手动值；无插件时需确认后写入机器全局值。计算器显示在历史页前方。
 - 顶部设备区只显示咖啡机和萃取秤，使用你提供的透明实物图片。ESP 为红色泰摩秤，Bookoo 为黑色 Bookoo Mini；已连接亮绿灯，未连接/连接中为暗灯，离线保留所选型号。

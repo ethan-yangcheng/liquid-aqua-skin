@@ -2,5 +2,5 @@
   "id": "liquid-aqua",
   "name": "Liquid Aqua",
   "description": "简体中文维护版：仅显示咖啡机和萃取秤，使用 Decent、Bookoo 与泰摩 ESP 实物图片和连接状态灯；支持实时萃取图、曲线与出液量记忆、咖啡豆、萃取历史和流量校准计算器，保留 ESP/Bookoo 自动重连及休眠保护。",
-  "version": "1.261.1-zh.1"
+  "version": "1.261.1-zh.2"
 }

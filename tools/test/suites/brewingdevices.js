@@ -31,11 +31,14 @@ test('connected ESP is red-scale photo with two green lights; discovery is dark'
  T.ok(T.el('#cgScale img').src.indexOf('timemore-esp.png')>=0,'red ESP photo');
  T.ok(T.el('#cgMachine').classList.contains('up'),'machine green');
  T.ok(T.el('#cgScale').classList.contains('up'),'scale green');
- T.eq(T.css(T.el('#cgScale .cg-dot'),'backgroundColor'),'rgb(52, 201, 135)','green behind photo');
+ T.eq(T.css(T.el('#cgScale .cg-dot'),'display'),'none','no large circle behind photo');
+ T.eq(getComputedStyle(T.el('#cgScale'),'::after').backgroundColor,'rgb(37, 196, 123)','small green lamp');
+ T.eq(getComputedStyle(T.el('#cgScale'),'::after').width,'8px','small lamp size');
  bdFixture('esp',false);
  T.ok(!T.el('#cgMachine').classList.contains('up')&&!T.el('#cgScale').classList.contains('up'),'discovered devices stay dark');
  T.ok(T.el('#cgScale img').src.indexOf('timemore-esp.png')>=0,'selected ESP survives disconnect');
- T.ok(T.css(T.el('#cgScale .cg-dot'),'backgroundColor')!=='rgb(52, 201, 135)','dark lamp');
+ T.eq(T.css(T.el('#cgScale .cg-dot'),'display'),'none','no offline background circle');
+ T.eq(getComputedStyle(T.el('#cgScale'),'::after').backgroundColor,'rgb(102, 106, 120)','small dark lamp');
 });});
 test('Bookoo uses its own photo; stale previous name cannot override an offline ESP preference',function(T){return bdKeep(function(){
  bdFixture('bookoo',true);T.ok(T.el('#cgScale img').src.indexOf('bookoo-mini.png')>=0,'Bookoo photo');
