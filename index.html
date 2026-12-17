@@ -2440,6 +2440,13 @@ body.night .ep-grid .gname{color:var(--ink)}
 .lc-modal{width:440px}
 .fcal-modal .modal-head{gap:10px}
 .fcal-modal .modal-title{flex:1}
+.afc-change-modal{width:440px}
+.afc-change-profile{font-size:16px;font-weight:700;color:var(--ink);margin:2px 0 16px}
+.afc-change-values{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0 18px;color:var(--ink-soft)}
+.afc-change-values>div{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:92px}
+.afc-change-values small{font-size:11px;font-weight:700;color:var(--ink-mute)}
+.afc-change-values b{font-size:25px;color:var(--la-accent);font-variant-numeric:tabular-nums}
+.afc-change-values>span{font-size:24px;color:var(--ink-mute)}
 .fcal-tag{font-size:12px;font-weight:600;color:var(--la-accent);background:var(--la-accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
 .fcal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;min-height:0}
 .fcal-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto;padding-right:4px}
@@ -4603,6 +4610,17 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
   <div class="modal wide fcal-modal" role="dialog" aria-modal="true" aria-labelledby="fcalTitle">
     <div class="modal-head"><div class="modal-title" id="fcalTitle" data-i18n="fcalTitle">Flow calibrator</div><span id="fcalTag"></span><button class="modal-close" onclick="closeFlowCal()">&times;</button></div>
     <div class="modal-body" id="fcalBody"></div>
+  </div>
+</div>
+<div class="overlay" id="afcChangeOverlay" onclick="if(event.target===this)closeAfcChangeNotice()">
+  <div class="modal afc-change-modal" role="dialog" aria-modal="true" aria-labelledby="afcChangeTitle">
+    <div class="modal-head"><div class="modal-title" id="afcChangeTitle"></div><button class="modal-close" onclick="closeAfcChangeNotice()">&times;</button></div>
+    <div class="modal-body">
+      <div class="afc-change-profile" id="afcChangeProfile"></div>
+      <div class="afc-change-values"><div><small id="afcChangeOldLbl"></small><b id="afcChangeOld"></b></div><span>→</span><div><small id="afcChangeNewLbl"></small><b id="afcChangeNew"></b></div></div>
+      <div class="set-desc" id="afcChangeDesc"></div>
+      <div class="modal-actions"><button class="m-btn" onclick="closeAfcChangeNotice()" id="afcChangeClose"></button></div>
+    </div>
   </div>
 </div>
 <div class="overlay" id="laConfirmOverlay" onclick="if(event.target===this)dismissOverlay(this)">
@@ -7444,6 +7462,9 @@ var I18N={
   }
 
 };
+Object.assign(I18N.en,{afcChangedTitle:'Flow calibration updated',afcChangedProfile:'Profile: {p}',afcChangedOld:'Before',afcChangedNew:'Now',afcChangedDesc:'Auto Flow Calibration changed this profile after the shot.',afcChangedClose:'Got it'});
+Object.assign(I18N.ko,{afcChangedTitle:'유량 보정 업데이트',afcChangedProfile:'프로파일: {p}',afcChangedOld:'이전',afcChangedNew:'현재',afcChangedDesc:'추출 후 자동 유량 보정이 이 프로파일을 바꿨습니다.',afcChangedClose:'확인'});
+Object.assign(I18N.zh,{afcChangedTitle:'流量校准已更新',afcChangedProfile:'曲线：{p}',afcChangedOld:'调整前',afcChangedNew:'调整后',afcChangedDesc:'本次萃取结束后，自动流量校准更新了这条曲线。',afcChangedClose:'知道了'});
 var _lang='en';
 
 // ── Languages beyond the two written by hand ───────────────────────────────
@@ -8077,6 +8098,7 @@ function shotLanded(s){
   else afterLanding(s); }
 function afterLanding(s){ stampGrinderLine(s); rememberGrind(s);
   refreshSelectedProfileGraph(true);
+  afcCheckShotChange(s);
   Promise.resolve(runShotRead(s.id)).catch(function(){}).then(dropUnusedPrime);
   loadLastShot(); }
 function noteShotBefore(){
@@ -13992,6 +14014,37 @@ function afcV2Line(s,title){
   else if(!s.calibrationWritesAllowed){ note=t('afcPaused'); tag=t('afcTagPaused'); }
   else note=isManual?t('afcManualNote'):cur?t('afcAutoNote'):t('afcAutoNone');
   return {cur:cur,tag:tag,note:note}; }
+function afcCurrentFor(s,title){
+  if(!s||!title) return null;
+  if(afcIsV2(s)){ var vm=afcV2Machine(s); if(!vm) return null; var ov=vm.overrides&&vm.overrides['t:'+title];
+    if(typeof ov==='number'&&isFinite(ov)&&ov>0) return ov; return afcV2Learned(vm,title); }
+  var m=s.machine||{}, active=s.profile&&s.profile.activeTitle===title;
+  return active&&isFinite(m.currentMultiplier)&&m.currentMultiplier>0?+m.currentMultiplier:null; }
+function afcChangedNumber(v){ return isFinite(v)?'×'+(+v).toFixed(3):'—'; }
+function closeAfcChangeNotice(){ var o=document.getElementById('afcChangeOverlay'); if(o) o.classList.remove('show'); }
+function openAfcChangeNotice(title,before,after){
+  var o=document.getElementById('afcChangeOverlay'); if(!o) return;
+  var set=function(id,key){ var e=document.getElementById(id); if(e) e.textContent=t(key); };
+  set('afcChangeTitle','afcChangedTitle'); set('afcChangeOldLbl','afcChangedOld'); set('afcChangeNewLbl','afcChangedNew'); set('afcChangeClose','afcChangedClose');
+  var p=document.getElementById('afcChangeProfile'); if(p) p.textContent=t('afcChangedProfile').replace('{p}',title||'—');
+  var a=document.getElementById('afcChangeOld'); if(a) a.textContent=afcChangedNumber(before);
+  var b=document.getElementById('afcChangeNew'); if(b) b.textContent=afcChangedNumber(after);
+  var d=document.getElementById('afcChangeDesc'); if(d) d.textContent=t('afcChangedDesc');
+  o.classList.add('show');
+}
+function afcCheckShotChange(shot){
+  if(!shot||!fcalAfcOn||!fcalAfcOn()) return;
+  var title=fcalProfileTitle(shot), before=fcalRecorded(shot), tries=0;
+  if(!title||before==null) return;
+  function read(){
+    return api('GET','/api/v1/plugins/'+AFC_ID+'/status',null,4000).then(function(s){
+      var after=afcCurrentFor(s,title);
+      if(after!=null&&Math.abs(after-before)>=0.0005){ openAfcChangeNotice(title,before,after); afcLoad(); return; }
+      if(++tries<3) return new Promise(function(r){setTimeout(r,900);}).then(read);
+    }).catch(function(){});
+  }
+  setTimeout(read,700);
+}
 function afcLineHtml(s,title){
   if(!s||!s.plugin) return '';
   if(afcIsV2(s)){ var l=afcV2Line(s,title); return afcRowHtml(l.cur?'×'+(+l.cur).toFixed(3):'',l.tag,l.note); }
