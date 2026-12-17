@@ -123,3 +123,16 @@ Chinese typography and prefix-free ratios are intentional fork requirements;
 card/main-screen expectations follow those rules. List-icon cleanup waits for
 its asynchronous fixture reset before the next case. These checks do not replace
 Android BLE acceptance testing or implement ESP screen-mode/timer commands.
+
+### Two-device maintained fork (1.261.1-zh.1)
+
+The default offline browser run now selects `pluginsurf`, `pluginscale`, `gw095`,
+`listicons`, `connretry`, `esp`, `brewingdevices` and `flowfit` in both languages.
+`brewingdevices` replaces the removed four-role UI acceptance with two-role
+photos/status, stale preference and primary/auxiliary separation, removed
+settings and workflow/editor entry checks. Existing upstream grinder/dosing
+suites remain reference material for the upstream feature scope.
+`pluginscale` and `connretry` now assert the user's disabled dosing role rather
+than expecting auxiliary holds or thermometer sections in the device sheet.
+Set `DEVICE_PREVIEWS=1` to capture ESP/Bookoo/offline header states and the
+connection sheet under `output/playwright/` using synthetic devices.

@@ -4,9 +4,12 @@ This repository is an independently maintained fork of SongPaul/liquid-aqua-skin
 Before changing runtime code or syncing upstream, read `CUSTOMIZATIONS.zh-CN.md`
 and `README.zh-CN.md`. The customization register is the durable source of the
 user's requirements and records known limitations; keep it current.
-Read its pending next-release requirements too: C10 removes the three fixed
-grinder-plugin recommendations (MT80, xBloom Studio, E64 WS) on the next upstream
-sync. This is recorded work, not an already implemented or released feature.
+Preserve C10–C11: no grinder-plugin recommendations or dosing/grinder settings.
+The header and connection sheet expose only machine + brewing scale, using the
+local DE1/Bookoo/ESP PNGs and green connected/dim disconnected indicators. Keep
+ESP/Bookoo primary-scale discovery; do not re-enable auxiliary holds or grinder
+registration/sync when merging upstream. Preserve historical data. Run the
+`brewingdevices`, `pluginscale` and `connretry` browser suites for this scope.
 
 - Maintain `feat/simplified-chinese` in `ethan-yangcheng/liquid-aqua-skin`.
   Do not switch the installation/update source back to upstream or open/reopen

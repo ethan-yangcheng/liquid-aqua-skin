@@ -66,11 +66,11 @@ test('the MT80 is not offered or picked as the dosing scale', function (T) {
   T.eq(prefs.dosingScaleId, '', 'the lone "scale" is not picked by itself');
   state.devices = [PS_MT80, PS_REAL];
   autoPickDosing();
-  T.eq(prefs.dosingScaleId, PS_REAL.id, 'the real scale is the one picked');
+  T.eq(prefs.dosingScaleId, '', 'no scale is auto-picked for the removed dosing role');
   psRestore(was);
 });
 
-test('a dosing choice that is the MT80 is dropped and the hold let go', function (T) {
+test('removed dosing role never reconnects or mutates a legacy MT80 choice', function (T) {
   var was = api, calls = [];
   api = function (m, p, b) { calls.push(m + ' ' + p + ' ' + JSON.stringify(b || null)); return Promise.resolve({}); };
   psSetup([psCopy(PS_MT80, { state: 'connected', connectionRole: 'auxiliary' })]);
@@ -78,11 +78,9 @@ test('a dosing choice that is the MT80 is dropped and the hold let go', function
   _pluginScaleLetGo = {};
   syncDosing();
   return psWait(30).then(function () {
-    T.eq(prefs.dosingScaleId, '', 'the choice is cleared');
-    T.ok(calls.indexOf('PUT /api/v1/devices/disconnect {"deviceId":"' + PS_MT80.id + '"}') >= 0, 'the hold is let go');
-    T.ok(calls.indexOf('PUT /api/v1/devices/forget {"deviceId":"' + PS_MT80.id + '"}') >= 0, 'and forgotten, so it is not taken back on the next start');
-    T.ok(psToast().indexOf('BOOKOO MT80 1A2B3C4D') >= 0, 'the user is told which device and why');
-    T.ok(calls.every(function (c) { return c.indexOf('/devices/connect') < 0; }), 'no hold is attempted');
+    T.eq(prefs.dosingScaleId, PS_MT80.id, 'legacy data is retained');
+    T.eq(dosingId(), '', 'legacy choice is inactive');
+    T.eq(calls.length, 0, 'no automatic device writes from the removed role');
     calls = [];
     syncDosing(); dosingMaybeHold();
     return psWait(30);
@@ -112,6 +110,7 @@ test('without the plugin list the skin keeps treating it as a scale', function (
   setPluginDevices([]);
   state.devices = [PS_MT80];
   prefs.dosingScaleId = '';
-  T.eq(dosingPickable().length, 1, 'nothing known to claim it, so it is a scale as before');
+  T.eq(scaleDevices().length, 1, 'native scale visibility still follows plugin name claims');
+  T.eq(dosingPickable().length, 0, 'dosing role is still unavailable');
   psRestore(was);
 });

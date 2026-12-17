@@ -2438,6 +2438,47 @@ body.night .ep-grid .gname{color:var(--ink)}
 /* a question can be asked from inside any dialog, the keypad's included */
 #laConfirmOverlay{z-index:280}
 .lc-modal{width:440px}
+.fcal-modal .modal-head{gap:10px}
+.fcal-modal .modal-title{flex:1}
+.fcal-tag{font-size:12px;font-weight:600;color:var(--la-accent);background:var(--la-accent-soft);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.fcal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;min-height:0}
+.fcal-list{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow-y:auto;padding-right:4px}
+.fcal-list-h{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 4px}
+.fcal-row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;padding:9px 11px;border-radius:12px;border:1px solid var(--edge);background:var(--sheet);color:var(--ink);font:inherit;cursor:pointer}
+.fcal-row.on{border-color:var(--la-accent);background:var(--la-accent-soft)}
+.fcal-row .d{font-size:13px;font-weight:600}
+.fcal-row .y{grid-column:1;font-size:12px;color:var(--ink-soft)}
+.fcal-row .m{grid-column:2;grid-row:1/3;align-self:center;font-size:12px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.fcal-main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.fcal-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fcal-title{font-size:20px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.fcal-sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+.fcal-vals{display:flex;gap:18px;text-align:right}
+.fcal-vals small{display:block;font-size:12px;color:var(--ink-soft)}
+.fcal-vals b{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fcal-chart{position:relative;height:260px;background:var(--sheet);border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+.fcal-chart canvas{position:absolute;inset:0;width:100%;height:100%}
+.fcal-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-soft)}
+.fcal-legend span::before{content:'';display:inline-block;width:16px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.fcal-legend .lf::before{border-color:#38a8de}
+.fcal-legend .lw::before{border-color:#8b5e34}
+.fcal-legend .lo::before{border-top:2px dashed rgba(128,128,140,.8)}
+.fcal-legend .lz::before{height:10px;border:0;background:rgba(56,168,222,.18)}
+.fcal-pred{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);padding:8px 12px;border-radius:12px;background:var(--la-accent-soft)}
+.fcal-pred b{font-variant-numeric:tabular-nums}
+.fcal-pred em{font-style:normal;font-size:12px;color:var(--ink-soft)}
+.fcal-mult{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fcal-mult .k{font-size:15px;font-weight:600;color:var(--ink)}
+.fcal-big{font:inherit;font-size:30px;font-weight:700;color:var(--la-accent);background:none;border:0;padding:0;cursor:pointer;font-variant-numeric:tabular-nums}
+.fcal-pct{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.fcal-reset{margin-left:auto}
+.fcal-slider input[type=range]{flex:1}
+.fcal-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-soft);padding:0 54px;margin-top:-6px;font-variant-numeric:tabular-nums}
+.fcal-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge);padding-top:12px}
+.fcal-foot span{font-size:13px;color:var(--ink-soft);line-height:1.45}
+.fcal-entry{display:flex;align-items:center;gap:10px;margin:10px 0 4px;font-size:12px;color:var(--ink-soft)}
+.fcal-entry b{font-variant-numeric:tabular-nums}
+@media (max-width:760px){ .fcal{grid-template-columns:1fr} .fcal-list{flex-direction:row;overflow-x:auto;max-height:none} .fcal-row{min-width:150px} .fcal-head{flex-direction:column} .fcal-vals{text-align:left} }
 .lc-body{font-size:15px;font-weight:500;line-height:1.55;color:var(--ink-soft);white-space:pre-line;overflow-wrap:anywhere}
 .lc-body:empty{display:none}
 .pl-ov{position:fixed;inset:0;z-index:265;background:rgba(30,27,58,.55);display:flex;align-items:center;justify-content:center}
@@ -3548,6 +3589,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 </style>
 <link rel="stylesheet" href="zh-typography.css">
 <link rel="stylesheet" href="dot-numbers.css">
+<link rel="stylesheet" href="device-photos.css">
 <script src="dot-numbers.js" defer></script>
 </head>
 <body>
@@ -3569,12 +3611,8 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
       </div>
       <button class="conn-toggle off" id="btnConnect" onclick="openConnModal()" data-i18n-title="connTapHint">
         <span class="conn-grid">
-          <span class="cglyph" id="cgMachine" data-ico="machine"></span>
-          <span class="cglyph" id="cgScale" data-ico="scale"></span>
-          <span class="cglyph" id="cgDosing" data-ico="dosing"></span>
-          <span class="cglyph" id="cgGrinder" data-ico="grinder"></span>
-          <span class="cglyph" id="cgThermo" data-ico="thermo" hidden></span>
-          <span class="cglyph" id="cgDoser" data-ico="doser" hidden></span>
+          <span class="cglyph" id="cgMachine"><i class="cg-dot" aria-hidden="true"></i><img src="assets/devices/decent-de1.png" alt="" draggable="false"></span>
+          <span class="cglyph" id="cgScale"><i class="cg-dot" aria-hidden="true"></i><img src="assets/devices/bookoo-mini.png" alt="" draggable="false"></span>
         </span><span class="conn-lbl" id="connLbl" data-i18n="devicesLbl">Devices</span>
       </button></div>
 
@@ -3836,7 +3874,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
         </div>
       </div>
 
-    <div class="grinder-card glass" id="grinderCard" hidden>
+    <div class="grinder-card glass" id="grinderCard" hidden inert aria-hidden="true">
       <div class="gc-head" id="grindHead"><span class="rd-chip gr-name" id="grindModelBtn"><i class="rd-dot" id="grindDot"></i><span class="rd-n" id="grindModel">Grinder</span><span class="rd-v" id="grindSt"></span></span></div>
       <div class="gc-row" id="grindCells">
           <span class="gr-hand" id="grindHand" hidden></span>
@@ -4202,7 +4240,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 <!-- ── Beans & Grinder full page ───────────────────────────────── -->
 <div class="editpage" id="beanPage">
   <div class="ep-head">
-    <div class="ep-head-left"><div class="ep-title" data-i18n="beansGrinders">Beans &amp; Grinders</div>
+    <div class="ep-head-left"><div class="ep-title" data-i18n="beans">Beans</div>
       <div class="set-seg bg-headtabs" id="bgHeadTabs" role="tablist"></div></div>
     <button class="m-btn primary bg-addbtn" id="bgAddBtn" type="button" onclick="bgSelectNew(bgTab)"></button>
     <button class="ep-close" onclick="closeBeanPage()">✕ <span data-i18n="close">Close</span></button>
@@ -4561,6 +4599,12 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 
 <!-- The skin's own yes-or-no. The browser's confirm() ignores the night
      theme, the language and the type size, and a screenshot cannot see it. -->
+<div class="overlay" id="fcalOverlay" onclick="if(event.target===this)closeFlowCal()">
+  <div class="modal wide fcal-modal" role="dialog" aria-modal="true" aria-labelledby="fcalTitle">
+    <div class="modal-head"><div class="modal-title" id="fcalTitle" data-i18n="fcalTitle">Flow calibrator</div><span id="fcalTag"></span><button class="modal-close" onclick="closeFlowCal()">&times;</button></div>
+    <div class="modal-body" id="fcalBody"></div>
+  </div>
+</div>
 <div class="overlay" id="laConfirmOverlay" onclick="if(event.target===this)dismissOverlay(this)">
   <div class="modal lc-modal" role="alertdialog" aria-modal="true" aria-labelledby="lcTitle" aria-describedby="lcBody">
     <div class="modal-head"><div class="modal-title" id="lcTitle"></div><button class="modal-close" onclick="lcChoose(false)">×</button></div>
@@ -4887,7 +4931,7 @@ var I18N={
     tempLabel:'Temp °C', exitTitle:'Exit condition', exitOver:'over', exitUnder:'under', noLimit:'no limit', volLimit:'Volume limit', wtLimit:'Weight limit', exitDesc:'Leave this step the moment the reading crosses the line, even if its time is not up. This is what ends a shot early while every number on screen still looks right.',
     legWeight:'Weight', legWeightFlow:'Weight flow', wflow:'Weight flow',
     scaleBrew:'Brewing scale',
-    connTitle:'Devices', connDesc:'What is connected, and what else is within reach.',
+    connTitle:'Devices', connDesc:'Coffee machine and brewing scale connections.',
     connNowHeld:'Connected now', connNoneHeld:'Nothing connected', connNothing:'Nothing else found',
     connFind:'Scan again', connStUp:'connected', connStWorking:'working', connStConnecting:'Connecting', connRetrying:'Searching again\u2026',
     connStSeen:'found', connStAway:'remembered, out of range',
@@ -5021,6 +5065,7 @@ var I18N={
     wfStage_espresso:'Espresso', wfStage_water:'Hot water', wfStage_steam:'Steam',
     wfSaved:'Done', wfRecent:'Recent', wfLoaded:'Loaded', wfAll:'All', wfHistEmpty:'None of these yet', wfStartWhere:'Everything above is already set on the machine. Start it from Extract in the top bar, or from the group head.',
     rsTitle:'Shot feedback', afcTagManual:'manual', afcTagAuto:'auto', afcTagPaused:'paused', afcShort:'Flow cal', afcNoSerial:'Enter your DE1 serial number in the plugin settings first.', afcPaused:'Calibration is paused. Open the plugin and use Check again.', afcManualNote:'This profile uses its own manual value. It is written when the profile is loaded.', afcAutoNote:'Learned from this profile’s usable weighed shots. It is written when the profile is loaded.', afcAutoNone:'Auto has not learned a value for this profile yet. Pull a shot with the scale on.', mcalAfcOn:'Auto Flow Calibration sets this value for each profile when it is loaded. A change made here pauses it until you review it in the plugin.', afcTagOwn:'auto', afcTagHeld:'held', afcTagDry:'dry run', afcTagOff:'off', stopW:'Weight', stopV:'Volume', stopCommon:'Common values', plOpenPage:'Open plugin page', stopTitle:'Stop timing', stopOwnLbl:'Use this profile’s own values', stopHint:'Used while this profile is loaded; other profiles go back to the common values in Settings. Learning from shots moves these.', stopCommonNote:'The loaded profile uses its own: {a}', afcTitle:'Flow calibration (auto)', afcOpen:'Open plugin', afcOwn:'Set for this profile by Auto Flow Calibration.', afcOther:'Set from its last two weighed shots when this profile is loaded.', afcDry:'Dry run: worked out but not written to the machine.', afcOff:'Automatic flow calibration is off.', afcNone:'Nothing worked out for this profile yet.', afcWhyOther:'Left as it is: {r}', afcWhy_insufficient_history:'Left as it is: needs two weighed shots of this profile.', afcWhy_shots_disagree:'Left as it is: the last two shots disagree.', afcWhy_deadband:'Left as it is: already close enough.', afcWhy_external_override:'Left as it is: it was changed elsewhere.', afcWhy_no_scale_data:'Left as it is: the shots have no scale data.', afcWhy_profile_mismatch:'Left as it is: the shots were on another version of the profile.', afcWhy_machine_busy:'Left as it is: the machine was busy.', afcWhy_no_machine:'Left as it is: no machine connected.', afcWhy_non_de1_machine:'Left as it is: not a DE1.', afcWhy_insufficient_stable_region:'Left as it is: the shots had no steady stretch to measure.', ysVolume:'Profile stops at {a} ml', ysStep:'Profile stops at {a} g', ysTime:'Profile ends near {a} g', ysPast:'Last ended at {a} g', ysClock:'Profile ends at {n} s', rsTagChannel:'Channelling', rsTagCoarse:'Grind coarse', rsTagFine:'Grind fine', rsTagTemp:'Temperature off', rsVRanOut:'The profile ended before the target weight', rsMore:'Details', rsRanOut:'The profile\u2019s time ran out at {y}g ({p}% of {w}g)', rsRanOutFix:'Give the last step about {n}s more', rsRanOutWhy:'It was pouring about {f}g/s at the end, so {n}s more reaches the target.', rsRanOutTight:'Pressure sat at its limit, so less water came through than the profile asked. Change the grind first; lengthen the last step only if it still falls short.', rsRanOutYield:'Or, if it tasted good, set the yield to {y}g', rsRanOutYieldWhy:'That is what this profile pours in its time.', rsSetting:'Read the shot', rsSettingDesc:'When a shot ends, its pressure, flow and weight are checked right here, with no AI and no network. A yield or time that is off is marked on the last-shot card, and the full reading is in the shot log.',
+    fcalTitle:'Flow calibrator', fcalOpen:'Flow calibration', fcalEntryFit:'Worked out from this shot\u2019s scale data', fcalEntryNone:'Redraw this shot at another multiplier', fcalHistory:'Shots of this profile', fcalRecorded:'Recorded', fcalCurrent:'Current', fcalMachineFlow:'Machine flow', fcalWeightFlow:'Weight flow', fcalOriginal:'Original', fcalWindow:'Measured stretch', fcalPredicted:'Predicted', fcalRough:'rough: the stretch was not steady', fcalUsePred:'Use prediction', fcalValue:'Flow multiplier', fcalReset:'Reset', fcalNoFit:'No prediction from this shot.', fcalNoFit_missing_historical_multiplier:'No prediction: the shot did not record the multiplier it was pulled at (Decaid 0.9.5 or later records it).', fcalNoFit_no_scale_data:'No prediction: the shot has no scale data.', fcalNoFit_last_step_unknown:'No prediction: the last step of the shot is unknown.', fcalNoFit_insufficient_last_step:'No prediction: the last step was too short.', fcalNoFit_insufficient_last_step_evidence:'No prediction: the last step had no steady weighed stretch of 2 s or more.', fcalNoFit_out_of_range:'No prediction: the result was outside 0.35 to 2.0.', fcalNoFit_invalid_machine_timestamps:'No prediction: the shot\u2019s timing is broken.', fcalApplyAfc:'Apply to Manual', fcalAfcNote:'Auto Flow Calibration keeps this as the Manual value for {p} and writes it whenever that profile is loaded.', fcalAfcOther:'Load {p} first: the plugin takes a Manual value only for the profile loaded now.', fcalAfcSame:'Manual already holds this value.', fcalAfcBusy:'The plugin cannot take a value right now. Open it to see why.', fcalAfcNoView:'Could not read Auto Flow Calibration. Open the plugin to check it.', fcalAfcConfirm:'Set the Manual flow calibration of {p} to {v}?', fcalAfcSaved:'Manual {v} set for {p}', fcalAfcWaiting:'Manual {v} saved for {p}; written when the machine is idle', fcalAfcFailed:'The plugin did not confirm the change.', fcalNoCurrent:'Could not read the machine\u2019s current value.', fcalMachineSame:'The machine already has this value.', fcalMachineNote:'Saved to the machine, so every profile uses it.', fcalMachineAfc:'Saved to the machine. Auto Flow Calibration counts it as an outside change and pauses until you review it.',
     rsModeIcon:'On', rsModeOff:'Off',
    
     rsYield:'Yield {y}g (target {w}g)', rsYieldOnly:'Yield {y}g', rsStopOther:'The shot was stopped ({r}), so this weight says nothing about the grind', rsVShort:'It came up short of the target',
@@ -5401,7 +5446,7 @@ var I18N={
     tempLabel:'온도 °C', exitTitle:'조건부 넘김', exitOver:'이상', exitUnder:'이하', noLimit:'제한 없음', volLimit:'부피 제한', wtLimit:'무게 제한', exitDesc:'측정값이 이 선을 넘는 순간, 시간이 남아도 다음 단계로 넘어갑니다. 화면의 숫자는 전부 정상인데 샷이 일찍 끝나는 원인이 이것입니다.',
     legWeight:'누적 추출량', legWeightFlow:'초당 추출량', wflow:'초당 추출량',
     scaleBrew:'추출 저울',
-    connTitle:'연결 기기', connDesc:'지금 연결된 기기와, 연결할 수 있는 기기입니다.',
+    connTitle:'연결 기기', connDesc:'커피 머신과 추출 저울의 연결 상태입니다.',
     connNowHeld:'현재 연결된 기기', connNoneHeld:'연결 없음', connNothing:'다른 기기 없음',
     connFind:'다시 찾기', connStUp:'연결됨', connStWorking:'처리 중', connStConnecting:'연결 중', connRetrying:'다시 찾는 중\u2026',
     connStSeen:'찾음', connStAway:'기억됨, 범위 밖',
@@ -5536,6 +5581,7 @@ var I18N={
     wfStage_espresso:'에스프레소', wfStage_water:'온수', wfStage_steam:'스팀',
     wfSaved:'완료', wfRecent:'최근 워크플로우', wfLoaded:'불러왔습니다', wfAll:'전체', wfHistEmpty:'해당하는 기록이 없습니다', wfStartWhere:'위 내용은 이미 머신에 저장됐습니다. 상단의 추출 버튼이나 그룹헤드로 시작하세요.',
     rsTitle:'추출 피드백', afcTagManual:'수동', afcTagAuto:'자동', afcTagPaused:'멈춤', afcShort:'유량 보정', afcNoSerial:'먼저 플러그인 설정에 DE1 시리얼 번호를 넣으세요.', afcPaused:'보정이 멈췄습니다. 플러그인을 열어 Check again을 누르세요.', afcManualNote:'이 프로파일은 직접 정한 수동 값을 씁니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNote:'이 프로파일의 쓸 만한 저울 샷으로 배운 값입니다. 프로파일을 불러올 때 머신에 씁니다.', afcAutoNone:'아직 이 프로파일로 배운 값이 없습니다. 저울을 켜고 추출해 보세요.', mcalAfcOn:'자동 유량 보정 플러그인이 프로파일을 불러올 때마다 이 값을 그 프로파일용 값으로 바꿉니다. 여기서 바꾸면 플러그인이 멈추고, 플러그인 화면에서 확인해야 다시 동작합니다.', afcTagOwn:'자동', afcTagHeld:'그대로', afcTagDry:'시험', afcTagOff:'꺼짐', stopW:'무게', stopV:'부피', stopCommon:'공통 값', plOpenPage:'플러그인 화면 열기', stopTitle:'추출 정지 배수', stopOwnLbl:'이 프로파일만의 값 사용', stopHint:'이 프로파일을 불러왔을 때만 쓰고, 다른 프로파일은 설정의 공통 값으로 돌아갑니다. 샷에서 배우는 자동 학습도 이 값을 움직입니다.', stopCommonNote:'불러온 프로파일은 자체 값 사용 중: {a}', afcTitle:'유량 보정 (자동)', afcOpen:'플러그인 열기', afcOwn:'Auto Flow Calibration이 이 프로파일에 맞춘 값입니다.', afcOther:'이 프로파일을 불러오면 최근 저울 샷 두 개로 맞춥니다.', afcDry:'시험 모드: 계산만 하고 머신에는 쓰지 않습니다.', afcOff:'자동 유량 보정이 꺼져 있습니다.', afcNone:'아직 이 프로파일로 계산한 값이 없습니다.', afcWhyOther:'그대로 둠: {r}', afcWhy_insufficient_history:'그대로 둠: 이 프로파일의 저울 샷이 두 개 필요합니다.', afcWhy_shots_disagree:'그대로 둠: 최근 두 샷의 결과가 서로 다릅니다.', afcWhy_deadband:'그대로 둠: 지금 값과 차이가 작습니다.', afcWhy_external_override:'그대로 둠: 다른 곳에서 값을 바꿨습니다.', afcWhy_no_scale_data:'그대로 둠: 샷에 저울 기록이 없습니다.', afcWhy_profile_mismatch:'그대로 둠: 샷이 다른 버전의 프로파일입니다.', afcWhy_machine_busy:'그대로 둠: 머신이 사용 중이었습니다.', afcWhy_no_machine:'그대로 둠: 머신이 연결돼 있지 않습니다.', afcWhy_non_de1_machine:'그대로 둠: DE1이 아닙니다.', afcWhy_insufficient_stable_region:'그대로 둠: 샷에 쟴 만한 안정 구간이 없습니다.', ysVolume:'프로파일 {a}ml에서 멈춤', ysStep:'프로파일 {a}g에서 멈춤', ysTime:'프로파일 끝 약 {a}g', ysPast:'지난번 {a}g에서 끝남', ysClock:'프로파일 {n}초에 끝', rsTagChannel:'채널링', rsTagCoarse:'분쇄 굵음', rsTagFine:'분쇄 고움', rsTagTemp:'온도 이탈', rsVRanOut:'목표 무게 전에 프로파일이 끝났습니다', rsMore:'자세히', rsRanOut:'프로파일 시간이 끝나 {y}g에서 멈췄습니다 (목표 {w}g, {p}%)', rsRanOutFix:'마지막 단계를 약 {n}초 늘리세요', rsRanOutWhy:'끝날 때 초당 약 {f}g씩 나오고 있었으니 {n}초를 더 주면 목표에 닿습니다.', rsRanOutTight:'압력이 상한에 걸려 물이 프로파일 요구만큼 나오지 못했습니다. 먼저 분쇄를 바꿔 보고, 그래도 모자라면 마지막 단계를 늘리세요.', rsRanOutYield:'또는 맛이 좋았다면 추출량을 {y}g으로', rsRanOutYieldWhy:'이 프로파일이 정해진 시간에 내리는 양입니다.', rsSetting:'추출 후 분석', rsSettingDesc:'샷이 끝나면 압력·유량·무게 기록을 이 기기에서 바로 분석합니다(AI·인터넷을 쓰지 않음). 추출량이나 시간이 벗어나면 이전 샷 카드에 작게 표시되고, 자세한 내용은 샷 기록에서 볼 수 있습니다.',
+    fcalTitle:'유량 보정 계산기', fcalOpen:'유량 보정', fcalEntryFit:'이 샷의 저울 기록으로 계산한 값', fcalEntryNone:'다른 보정값으로 이 샷을 다시 그려 봅니다', fcalHistory:'이 프로파일의 샷', fcalRecorded:'추출 당시', fcalCurrent:'현재', fcalMachineFlow:'머신 유량', fcalWeightFlow:'무게 유량', fcalOriginal:'원래 기록', fcalWindow:'계산 구간', fcalPredicted:'예측값', fcalRough:'참고용: 구간이 고르지 않았습니다', fcalUsePred:'예측값 쓰기', fcalValue:'유량 보정값', fcalReset:'되돌리기', fcalNoFit:'이 샷으로는 예측할 수 없습니다.', fcalNoFit_missing_historical_multiplier:'예측 불가: 추출 당시의 보정값이 기록되지 않은 샷입니다(Decaid 0.9.5부터 기록).', fcalNoFit_no_scale_data:'예측 불가: 저울 기록이 없는 샷입니다.', fcalNoFit_last_step_unknown:'예측 불가: 샷의 마지막 단계를 알 수 없습니다.', fcalNoFit_insufficient_last_step:'예측 불가: 마지막 단계가 너무 짧습니다.', fcalNoFit_insufficient_last_step_evidence:'예측 불가: 마지막 단계에 2초 이상 고르게 무게가 늘어난 구간이 없습니다.', fcalNoFit_out_of_range:'예측 불가: 결과가 0.35~2.0 밖입니다.', fcalNoFit_invalid_machine_timestamps:'예측 불가: 샷의 시간 기록이 깨져 있습니다.', fcalApplyAfc:'수동 값으로 적용', fcalAfcNote:'자동 유량 보정 플러그인이 이 값을 {p}의 수동 값으로 두고, 이 프로파일을 불러올 때마다 머신에 씁니다.', fcalAfcOther:'먼저 {p} 프로파일을 불러오세요. 플러그인은 지금 불러온 프로파일의 수동 값만 받습니다.', fcalAfcSame:'수동 값이 이미 이 값입니다.', fcalAfcBusy:'플러그인이 지금은 값을 받을 수 없습니다. 플러그인을 열어 이유를 확인하세요.', fcalAfcNoView:'자동 유량 보정 플러그인을 읽지 못했습니다. 플러그인을 열어 확인하세요.', fcalAfcConfirm:'{p}의 수동 유량 보정을 {v}로 정할까요?', fcalAfcSaved:'{p} 수동 {v}로 정했습니다', fcalAfcWaiting:'{p} 수동 {v}를 저장했습니다. 머신이 쉬는 상태가 되면 씁니다', fcalAfcFailed:'플러그인이 변경을 확인해 주지 않았습니다.', fcalNoCurrent:'머신의 현재 값을 읽지 못했습니다.', fcalMachineSame:'머신이 이미 이 값입니다.', fcalMachineNote:'머신에 저장되어 모든 프로파일에 쓰입니다.', fcalMachineAfc:'머신에 저장됩니다. 자동 유량 보정 플러그인은 이를 외부 변경으로 보고, 플러그인 화면에서 확인할 때까지 멈춥니다.',
     rsModeIcon:'사용', rsModeOff:'사용 안 함',
    
     rsYield:'추출량 {y}g (목표 {w}g)', rsYieldOnly:'추출량 {y}g', rsStopOther:'샷이 도중에 멈춰({r}) 이번 무게로는 분쇄를 판단할 수 없습니다', rsVShort:'목표보다 적게 나왔습니다',
@@ -6501,7 +6547,7 @@ var I18N={
     wflow:"称重流速",
     scaleBrew:"萃取秤",
     connTitle:"设备",
-    connDesc:"已连接的设备及附近可用的设备。",
+    connDesc:"咖啡机和萃取秤的连接状态及可用设备。",
     connNowHeld:"当前连接",
     connNoneHeld:"未连接设备",
     connNothing:"未发现其他设备",
@@ -7320,6 +7366,44 @@ var I18N={
     cfInstallOk:"安装",
     delProfTitle:"删除此曲线？",
     cfResetOk:"恢复",
+    fcalTitle:"流量校准计算器",
+    fcalOpen:"流量校准",
+    fcalEntryFit:"根据本杯的秤重数据计算",
+    fcalEntryNone:"用其他校准值重新绘制本杯曲线",
+    fcalHistory:"本曲线的萃取记录",
+    fcalRecorded:"萃取时",
+    fcalCurrent:"当前",
+    fcalMachineFlow:"机器流量",
+    fcalWeightFlow:"秤测流速",
+    fcalOriginal:"原始记录",
+    fcalWindow:"计算区间",
+    fcalPredicted:"预测值",
+    fcalRough:"仅供参考：计算区间不够稳定",
+    fcalUsePred:"使用预测值",
+    fcalValue:"流量校准倍数",
+    fcalReset:"重置",
+    fcalNoFit:"无法根据本杯预测。",
+    fcalNoFit_missing_historical_multiplier:"无法预测：未记录本杯萃取时的校准倍数（Decaid 0.9.5 起会记录）。",
+    fcalNoFit_no_scale_data:"无法预测：本杯没有电子秤数据。",
+    fcalNoFit_last_step_unknown:"无法预测：无法确定本杯的最后萃取阶段。",
+    fcalNoFit_insufficient_last_step:"无法预测：最后萃取阶段过短。",
+    fcalNoFit_insufficient_last_step_evidence:"无法预测：最后萃取阶段缺少至少 2 秒的稳定秤重区间。",
+    fcalNoFit_out_of_range:"无法预测：结果超出 0.35–2.0 的范围。",
+    fcalNoFit_invalid_machine_timestamps:"无法预测：本杯的时间记录异常。",
+    fcalApplyAfc:"应用为手动值",
+    fcalAfcNote:"Auto Flow Calibration 会将此值保存为 {p} 的手动校准值，并在每次载入该曲线时写入机器。",
+    fcalAfcOther:"请先载入 {p}：插件只接受当前已载入曲线的手动校准值。",
+    fcalAfcSame:"手动校准值已经是此数值。",
+    fcalAfcBusy:"插件目前无法接受新数值，请打开插件查看原因。",
+    fcalAfcNoView:"无法读取 Auto Flow Calibration，请打开插件检查。",
+    fcalAfcConfirm:"将 {p} 的手动流量校准值设为 {v}？",
+    fcalAfcSaved:"已将 {p} 的手动值设为 {v}",
+    fcalAfcWaiting:"已为 {p} 保存手动值 {v}，将在机器空闲时写入",
+    fcalAfcFailed:"插件未确认本次修改。",
+    fcalNoCurrent:"无法读取机器当前的校准值。",
+    fcalMachineSame:"机器当前已经使用此数值。",
+    fcalMachineNote:"保存到机器后，所有曲线都会使用此值。",
+    fcalMachineAfc:"此值会保存到机器。Auto Flow Calibration 会将其视为外部修改并暂停，直到你在插件中检查确认。",
     grSettings:"磨豆机设置",
     grinderList:"磨豆机列表",
     dzBeans:"咖啡豆",
@@ -7763,7 +7847,7 @@ function initWebSockets(){
         if(chart.weight.length>chart.max){ chart.weight.shift(); chart.wflow.shift(); chart.wt.shift(); } } } });
   openWs('water','/ws/v1/machine/waterLevels',function(m){ state.water.current=m.currentLevel||0; state.water.refill=m.refillLevel||0; updateWaterUI(); });
   openWs('devices','/ws/v1/devices',devicesFrame);
-  openWs('grinder','/ws/v1/grinder/snapshot',grinderFrame);
+  // This fork subscribes only to brewing devices, not the grinder.
   openWs('shotState','/ws/v1/machine/shotState',shotStateFrame,{optional:true});
   openWs('display','/ws/v1/display',function(d){ if(d&&d.brightness!==undefined) displayState=d; });
   openWs('update','/ws/v1/update',function(m){
@@ -8267,9 +8351,9 @@ function devicesFrame(m){
 function brewScaleOf(list){
   var all=(list||[]).filter(function(d){ return d&&d.type==='scale'; });
   var aux=all.filter(function(d){ return d.connectionRole==='auxiliary'; })[0];
-  var dz=prefs.dosingScaleId||(aux?aux.id:'');
+  var dz=aux?aux.id:'';
   var sc=all.filter(function(d){ return d.connectionRole!=='auxiliary'&&d.id!==dz; });
-  var held=sc.filter(function(d){ return d.connectionRole==='primary'; })[0]; if(held) return held;
+  var held=sc.filter(function(d){ return d.connectionRole==='primary'; }).sort(function(a,b){ return (b.state==='connected')-(a.state==='connected')||(b.state==='connecting')-(a.state==='connecting'); })[0]; if(held) return held;
   var pref=(gwSettings&&gwSettings.preferredScaleId)||'';
   var chosen=(pref&&!scaleFamilyId(pref))?sc.filter(function(d){ return d.id===pref; })[0]:null;
   if(chosen) return chosen;
@@ -8729,7 +8813,20 @@ function syncHdrState(){
 function cglyph(id,cls,title){
   var e=document.getElementById(id); if(!e) return;
   e.className='cglyph'+(cls?(' '+cls):'');
-  e.title=title||''; }
+  e.title=title||''; e.setAttribute('aria-label',e.title); }
+function brewDevicePhoto(){
+  var active=connBrewScale(), id=active?active.id:((gwSettings||{}).preferredScaleId||'');
+  var d=active||deviceById(id), name=d?(d.name||''):(id?'':state.scaleName||'');
+  return /timemore-esp\.reaplugin:esp:|bm[- ]?esp|timemore|tes015/i.test(id+' '+name)?'timemore-esp':'bookoo-mini'; }
+function syncBrewDevicePhotos(){
+  var key=brewDevicePhoto(), el=document.querySelector('#cgScale img');
+  if(el&&el.getAttribute('src')!=='assets/devices/'+key+'.png') el.src='assets/devices/'+key+'.png';
+  ['cgMachine','cgScale'].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    var connected=id==='cgMachine'?state.connected:state.scaleConnected;
+    var label=t(id==='cgMachine'?'machine':'scaleBrew')+' — '+t(connected?'connStUp':'connDropped');
+    if(id==='cgScale') label+=' ('+(key==='timemore-esp'?'TIMEMORE ESP':'Bookoo Mini')+')';
+    el.title=label; el.setAttribute('aria-label',label); }); }
 function updateConnUI(s){ var btn=document.getElementById('btnConnect');
   btn.className='conn-toggle'+(s==='ing'?' ing':'');
   setText(document.getElementById('connLbl'),t(s==='ing'?'devicesIng':'devicesLbl'));
@@ -8738,7 +8835,7 @@ function updateConnUI(s){ var btn=document.getElementById('btnConnect');
     t('machine')+(state.machineName?(' \u2014 '+state.machineName):''));
   cglyph('cgScale',state.scaleConnected?'up':brewScaleConnecting()?'ing':'',
     t('scale')+(state.scaleName?(' \u2014 '+state.scaleName):''));
-  syncConnDosing(); syncConnGrinder(); syncConnExtras(); syncDevNames(); bindGrindSrc();
+  syncBrewDevicePhotos(); syncDevNames();
   // The sheet is a view of the same list the glyphs read, so a device that
   // appears mid-scan appears there too, without being asked for again.
   if(connOpen()) renderConnModal(); }
@@ -8768,14 +8865,7 @@ function syncGrinderGlyph(){
   if(use==='linked') title+=' \u00b7 '+t('grInUse');
   if(use==='held') title+=' \u00b7 '+t('cnNotUsed').replace('{g}',context.grinderModel||t('cnNoGrinder'));
   cglyph('cgGrinder',use==='linked'?'up':use==='held'?'held':'',title); }
-function syncConnGrinder(){
-  var d=grinderDevice();
-  var now=(d&&d.state==='connected')?(d.id||'1'):null;
-  syncGrinderGlyph();
-  if(now!==_grinderWas){
-    _grinderWas=now;
-    if(now) Promise.all([loadGrinderInfo(),loadGrinderState()]).then(ensurePluginGrinders);
-    else { grinderInfo=null; grinderSnap=null; syncGrinder(); } } }
+function syncConnGrinder(){ }
 // A grinder that comes from a plugin belongs to that plugin. There is exactly
 // one record per plugin grinder driver, keyed by the ids the plugin declares --
 // in extras, because the gateway gives every record its own UUID and will not
@@ -8845,46 +8935,7 @@ function createPluginGrinder(info,here,mt){
     context.grinderId=saved.id; context.grinderModel=saved.model;
     return api('PUT','/api/v1/workflow',{context:{grinderId:saved.id,grinderModel:saved.model}})
       .catch(function(){}); }); }
-function ensurePluginGrinders(){
-  if(_ensuring) return _ensuring;
-  var dev=grinderDevice();
-  var devKey=(dev&&dev.state==='connected')?pluginKeyOfDevice(dev.id):'';
-  var mt80On=devKey.indexOf(MT80_ID+':')===0;
-  _ensuring=Promise.all([
-      api('GET','/api/v1/plugins'),
-      api('GET','/api/v1/grinders'),
-      mt80On?api('GET',mt80Url('?state=1')).then(null,function(){ return null; }):null ])
-  .then(function(r){
-    var plugins=Array.isArray(r[0])?r[0]:[], list=r[1], mt=r[2];
-    // without the list nothing can be known to be missing
-    if(!Array.isArray(list)) return null;
-    grinders=list;
-    var keys={}, names={}, jobs=[];
-    plugins.forEach(function(p){
-      if(!p||p.loaded===false) return;
-      (p.drivers||[]).forEach(function(dr){
-        if(!dr||dr.type!=='grinder') return;
-        var info=pluginGrinderInfo(p,dr), here=(info.key===devKey);
-        keys[info.key]=true; names[info.key]=info.model;
-        if(here&&mt80On&&mt&&mt.baseInfo&&mt.baseInfo.snCode) info.extras.serial=String(mt.baseInfo.snCode);
-        var rec=pluginRecordFor(info.key);
-        if(!rec){ jobs.push(createPluginGrinder(info,here,mt)); return; }
-        if(info.brand&&grinderBrands[rec.id]!==info.brand){ grinderBrands[rec.id]=info.brand; saveGrinderBrands(); }
-        var body=pluginRecordDiff(rec,info);
-        if(body) jobs.push(api('PUT','/api/v1/grinders/'+rec.id,body).then(function(){
-          if(body.model&&context.grinderId===rec.id){
-            context.grinderModel=body.model;
-            return api('PUT','/api/v1/workflow',{context:{grinderModel:body.model}}).catch(function(){}); } })); }); });
-    _pluginKeys=keys; _pluginNames=names;
-    if(!jobs.length) return null;
-    return Promise.all(jobs).then(function(){ return api('GET','/api/v1/grinders'); })
-      .then(function(l){ if(Array.isArray(l)) grinders=l; });
-  }).then(null,function(){}).then(function(){
-    _ensuring=null;
-    syncGrinder();
-    var bp=document.getElementById('beanPage');
-    if(bp&&bp.classList.contains('show')) renderBgList(); });
-  return _ensuring; }
+function ensurePluginGrinders(){ return Promise.resolve(); }
 // The brand and the two speeds are this skin's own memory of a grinder, kept
 // beside the record rather than in it.
 function keepDeviceMemory(id,info){
@@ -9602,21 +9653,9 @@ function bindDoseGestures(){
 // such route and answers in plain text. The id matches neither a held scale nor
 // the primary one, so no scale is ever tared by asking.
 var _dosingSupport=null;
-function dosingSupported(){ return _dosingSupport===true; }
-function probeDosingSupport(){
-  return fetch(GATEWAY.http+'/api/v1/scales/__probe__/tare',{method:'PUT'})
-    .then(function(r){ return r.text(); })
-    .then(function(txt){ var j=null; try{ j=JSON.parse(txt); }catch(_){ }
-      return !!(j&&typeof j.error==='string'); })
-    .catch(function(){ return false; })
-    .then(function(ok){
-      var changed=(_dosingSupport!==ok); _dosingSupport=ok;
-      if(changed){ renderDosingRow(); if(ok) syncDosing(); }
-      return ok; }); }
-function dosingId(){
-  if(prefs.dosingScaleId) return prefs.dosingScaleId;
-  var held=scaleDevices().filter(function(d){ return d.connectionRole==='auxiliary'; })[0];
-  return held?held.id:''; }
+function dosingSupported(){ return false; }
+function probeDosingSupport(){ return Promise.resolve(false); }
+function dosingId(){ return ''; }
 // The native Bookoo scale driver takes any name with "bookoo" in it, so an
 // MT80 ("BOOKOO MT80 ...") turns up as a scale whenever its plugin did not
 // claim it first. A name an installed plugin claims is that plugin's device.
@@ -9656,10 +9695,7 @@ function deviceById(id){ var f=(state.devices||[]).filter(function(d){ return d.
 // A gateway that predates connection roles reports none at all, and a connected
 // scale there may well be the brewing one -- so an unlabelled connected scale is
 // not offered either, rather than risking the shot being weighed on the wrong one.
-function dosingCandidates(){
-  return scaleDevices().filter(function(d){
-    if(d.connectionRole==='auxiliary') return true;
-    return d.state!=='connected'; }); }
+function dosingCandidates(){ return []; }
 function closeWs(name){
   _wsParked[name]=true;
   try{ if(sockets[name]) sockets[name].close(); }catch(_){}
@@ -9716,10 +9752,7 @@ function connStagesSettled(){
 function dosingWaitingForBrew(){ return !connStagesSettled(); }
 // Asked for by hand, it gets the one retry; the watch loop that asks again by
 // itself does not search, or it would search every few seconds.
-function holdDosingScale(id,announce){
-  return connectDevice(id,{deviceId:id,connectionRole:'auxiliary'},45000,{retry:!!announce,late:!!announce})
-    .then(function(){ return confirmDosingHold(id,announce); })
-    .catch(function(e){ if(announce) toast(t('dosingHoldFailed')+' '+apiErrorText(e),'err'); }); }
+function holdDosingScale(id,announce){ return Promise.resolve(); }
 // A gateway old enough to ignore connectionRole answers the same 200 and makes
 // the scale the brewing one instead. Reading the list back is the only way to
 // tell, so the hold is confirmed before anything is built on it.
@@ -9739,18 +9772,7 @@ function releaseDosingScale(id){
   return api('PUT','/api/v1/devices/disconnect',{deviceId:id}).catch(function(){}); }
 // Called whenever the device list changes: take the hold when the chosen scale
 // turns up, and let the socket follow it.
-function syncDosing(){
-  letGoPluginOwnedScales();
-  renderDosingRow(); syncConnDosing();
-  if(_brewReconnectBusy) return;
-  if(!dosingSupported()) return;
-  var id=dosingId(); if(!id) return;
-  var d=deviceById(id);
-  if(!d){ if(sockets['dosing']) closeWs('dosing');
-    if(state.dosingConnected){ state.dosingConnected=false; state.dosingWeight=null; syncDoseTake(); syncRecipe(); }
-    return; }
-  if(d.connectionRole==='auxiliary'){ if(dosingSocketDead()) reopenDosingWs(); return; }
-  dosingMaybeHold(); }
+function syncDosing(){ renderDosingRow(); syncConnDosing(); }
 // Present but not held: it joins once the machine and the brewing scale have
 // settled, and a scale that refuses is not hammered every time the list twitches.
 function dosingMaybeHold(){
@@ -9762,16 +9784,7 @@ function dosingMaybeHold(){
   if(Date.now()-_dosingHoldAt<8000) return;
   _dosingHoldAt=Date.now();
   holdDosingScale(id,false); }
-function setDosingScale(id){
-  var prev=dosingId();
-  id=id||'';
-  if(id===prev) return;
-  if(id&&id===brewScaleId()){
-    var bd=deviceById(id);
-    return laConfirm({title:t('cfDosingTitle'),body:t('dosingTakeOver').replace('{n}',(bd&&bd.name)||id),ok:t('cfDosingOk')})
-      .then(function(yes){ if(!yes) return;
-        return releaseBrewScale(id).then(function(){ applyDosingScale(id,prev); }); }); }
-  applyDosingScale(id,prev); }
+function setDosingScale(id){ return Promise.resolve(); }
 // Clearing the preference matters as much as the disconnect: left in place the
 // gateway takes the scale straight back on its next scan.
 function releaseBrewScale(id){
@@ -9884,16 +9897,10 @@ function milkLogOn(id,when,milkG){
       {annotations:{espressoNotes:notes.join('\n'),extras:{lqMilk:milkG}}}); })
     .then(function(){ toast(t('milkLogged').replace('{w}',when),'ok'); loadLastShot(); },
       function(e){ toast(t('milkFailed')+' '+apiErrorText(e),'err'); }); }
-function tareDosingScale(){
-  var id=dosingId();
-  if(id&&!deviceById(id)) return dosingScan();
-  if(!id||!state.dosingConnected){ toast(t('doseNoScale'),'err'); return; }
-  api('PUT','/api/v1/scales/'+encodeURIComponent(id)+'/tare')
-    .then(function(){ toast(t('tared'),'ok'); })
-    .catch(function(e){ toast(apiErrorText(e),'err'); }); }
+function tareDosingScale(){ return Promise.resolve(); }
 
 // A dose is weighed on the dosing scale when there is one, and on the brewing scale when there is not -- which is what the skin did before a second scale was possible.
-function dosingHasReading(){ return !!state.dosingConnected&&state.dosingWeight!==null; }
+function dosingHasReading(){ return false; }
 function doseSourceWeight(){
   if(dosingId()) return dosingHasReading()?state.dosingWeight:null;
   return (state.scaleConnected&&state.scaleWeight!==null)?state.scaleWeight:null; }
@@ -10614,14 +10621,10 @@ function connMachineUp(){
   return connDevices('machine').filter(function(d){ return d.state==='connected'; })[0]||null; }
 var CONN_CELLS=[
   {key:'machine',   glyph:'\u2615\ufe0e'},
-  {key:'scaleBrew', glyph:'\u23f1\ufe0e'},
-  {key:'dosingScale',glyph:'\u2696\ufe0e'},
-  {key:'grinder',   glyph:'\u2699\ufe0e'}];
+  {key:'scaleBrew', glyph:'\u23f1\ufe0e'}];
 var THERMO_CELL={key:'thermo',glyph:'🌡︎',wide:true};
 var DOSER_CELL={key:'doser',glyph:'⛁︎',wide:true};
-function connCells(){
-  var cells=thermoOn()?CONN_CELLS.concat([THERMO_CELL]):CONN_CELLS;
-  return _doserOn?cells.concat([DOSER_CELL]):cells; }
+function connCells(){ return CONN_CELLS; }
 function connCellNow(kind){
   if(kind==='machine') return connMachineUp();
   if(kind==='scaleBrew') return connBrewScale();
@@ -10638,7 +10641,7 @@ function connCellPool(kind){
   return list.filter(function(d){ return !now||d.id!==now.id; }); }
 function scaleHeldElsewhere(kind,d){
   if(kind==='dosingScale') return d.id===brewScaleId()||d.connectionRole==='primary';
-  if(kind==='scaleBrew'){ var ds=dosingDevice(); return !!ds&&d.id===ds.id; }
+  if(kind==='scaleBrew') return d.connectionRole==='auxiliary';
   return false; }
 // What a device is already doing elsewhere, so a scale is never offered as
 // if it were idle when it is weighing the shot.
@@ -10708,29 +10711,21 @@ function connPoolBlock(kind){
       a,false,kind==='grinder'?connGrinderNote(d):''); }).join('')+'</div>'; }
 function connCell(c){
   var empty=c.key!=='doser'&&!connCellNow(c.key);
-  return '<div class="cn-cell'+(c.wide?' wide':'')+'" data-cell="'+c.key+'"><div class="cn-sec-h"><span class="cn-sec-g">'+c.glyph+'</span>'
+  return '<div class="cn-cell'+(c.wide?' wide':'')+'" data-cell="'+c.key+'"><div class="cn-sec-h"><span class="cn-sec-g"><img alt="" src="assets/devices/'+(c.key==='machine'?'decent-de1':brewDevicePhoto())+'.png"></span>'
     +escapeHtml(t(c.key))
     +(c.key==='doser'?'<span class="cn-sec-x">'+doserHeadExtra()+'</span>':'')
     +(empty?'<span class="cn-none">'+escapeHtml(t('connNoneHeld'))+'</span>':'')+'</div>'
     +(empty?'':connNowBlock(c.key))+connPoolBlock(c.key)+'</div>'; }
 function renderConnModal(){
   var box=document.getElementById('connList'); if(!box) return;
-  var other=connDevices('other').filter(function(d){ return !isThermo(d)&&!isDoser(d); });
-  var cells=connCells(), more=cells.length>CONN_CELLS.length;
-  var modal=box.closest('.modal'); if(modal) modal.classList.toggle('more',more);
-  var html=cells.map(connCell).join('');
-  box.innerHTML='<div class="cn-grid">'+html+'</div>'
-    +(other.length?'<div class="cn-owned">'+escapeHtml(t('connOwned'))+': '
-      +escapeHtml(other.map(function(d){ return d.name||d.id; }).join(' \u00b7 '))+'</div>':'');
+  var modal=box.closest('.modal'); if(modal) modal.classList.remove('more');
+  box.innerHTML='<div class="cn-grid brew-only">'+connCells().map(connCell).join('')+'</div>';
   var b=document.getElementById('connScanBtn');
-  if(b){ b.disabled=connLocked();
-    b.innerHTML=(_dosingScanning?'':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7L20 8"/><path d="M20 3v5h-5"/></svg>')
-      +escapeHtml(t(_dosingScanning?'dosingScanning':'connFind')); } }
+  if(b){ b.disabled=connLocked(); b.textContent=t(_dosingScanning?'dosingScanning':'connFind'); }
+ }
 function openConnModal(){
   renderConnModal();
   document.getElementById('connOverlay').classList.add('show');
-  probeDosingSupport().then(renderConnModal);
-  loadThermoPlugins();
   refreshConnDevices(); }
 function connOpen(){ var o=document.getElementById('connOverlay');
   return !!(o&&o.classList.contains('show')); }
@@ -10779,7 +10774,7 @@ var CONN_KINDS=['machine','scale','grinder','thermo','doser','connDevice'];
 function connScanSays(before,after){
   var had={}; (before||[]).forEach(function(d){ if(d) had[d.id]=1; });
   var n={};
-  (after||[]).forEach(function(d){ if(d&&!had[d.id]){ var k=connKindOf(d); n[k]=(n[k]||0)+1; } });
+  (after||[]).forEach(function(d){ if(d&&!had[d.id]&&(d.type==='machine'||(d.type==='scale'&&!pluginOwnedScale(d)))){ var k=connKindOf(d); n[k]=(n[k]||0)+1; } });
   var parts=CONN_KINDS.filter(function(k){ return n[k]; }).map(function(k){
     return t('connScanItem').replace('{k}',t(k)).replace('{n}',n[k]); });
   return parts.length?t('connScanFound').replace('{list}',parts.join(', ')):t('connScanNone'); }
@@ -12823,6 +12818,7 @@ function renderSpContent(){ var box=document.getElementById('spContent'); if(!bo
     var spm=gwSettings.scalePowerMode||'disabled';
     h+=row('scalePower','scalePowerDesc','<select class="set-select" onchange="setScalePowerMode(this.value)">'
       +opt('disabled',t('spmNothing'),spm)+opt('displayOff',t('spmDisplayOff'),spm)+opt('disconnect',t('spmDisconnect'),spm)+'</select>');
+    h+=row('brewReconnect','brewReconnectDesc',sw('setBrewReconnect',prefs.brewReconnect!==false,'setBrewReconnect(this.checked)'));
     h+='<div id="dosingBlock">'+dosingBlockHtml()+'</div>';
   } else if(spCat==='updates'){
     // Machine, app and skin are three things that go out of date, and asking
@@ -12861,9 +12857,7 @@ function renderSpContent(){ var box=document.getElementById('spContent'); if(!bo
     h+='<div class="sp-cat-title">'+t('plugins')+'</div>';
     h+='<div id="pluginsIntro">'+pluginsIntroHtml()+'</div>';
     h+='<div id="pluginList" class="plugin-list"><div class="ls-empty">'+t('loading')+'</div></div>';
-    h+='<div class="ep-section-title" style="margin-top:22px">'+escapeHtml(t('gpTitle'))+'</div>';
-    h+='<ol class="gp-steps" id="gpSteps">'+gpStepsHtml()+'</ol>';
-    h+='<div id="gpList" class="plugin-list">'+grinderPluginGuideHtml()+'</div>';
+
   }
   box.innerHTML=originNoticeHtml()+h;
   if(spCat==='plugins') loadPlugins();
@@ -12910,7 +12904,7 @@ function dosingStatusRow(){
 // no device to list, pick or let go of.
 function scaleFamilyId(id){ return /:any$/.test(String(id||'')); }
 function brewScaleId(){
-  var held=scaleDevices().filter(function(d){ return d.connectionRole==='primary'; })[0];
+  var held=scaleDevices().filter(function(d){ return d.connectionRole==='primary'; }).sort(function(a,b){ return (b.state==='connected')-(a.state==='connected')||(b.state==='connecting')-(a.state==='connecting'); })[0];
   if(held) return held.id;
   var pref=(gwSettings&&gwSettings.preferredScaleId)||'';
   return scaleFamilyId(pref)?'':pref; }
@@ -12921,7 +12915,7 @@ function scaleColDesc(side){
 function scaleColList(side){
   var mine=(side==='brew')?brewScaleId():dosingId();
   var theirs=(side==='brew')?dosingId():brewScaleId();
-  var list=scaleDevices().slice();
+  var list=scaleDevices().filter(function(d){ return d.connectionRole!=='auxiliary'; });
   // a chosen scale out of range keeps its place, so it need not be chosen again
   if(mine&&!list.some(function(d){ return d.id===mine; }))
     list.push({id:mine,name:t('dosingAway'),_away:true});
@@ -12995,7 +12989,7 @@ function setBrewScale(id){
   if(_brewReconnectBusy||_connBusy) return;
   var prev=brewScaleId();
   if(id===prev) return;
-  if(id&&id===dosingId()){
+  if(id&&(id===dosingId()||(deviceById(id)||{}).connectionRole==='auxiliary')){
     var dd=deviceById(id);
     return laConfirm({title:t('cfBrewTitle'),body:t('brewTakeOver').replace('{n}',(dd&&dd.name)||id),ok:t('cfBrewOk')})
       .then(function(yes){ if(yes) brewScaleTo(id,prev,releaseDosingForBrew(id)); }); }
@@ -13012,15 +13006,9 @@ function brewScaleTo(id,prev,pre){
       function(e){ toast(t('scaleBrewFailed')+' '+apiErrorText(e),'err'); })
     .then(function(){ loadDevicesForDosing(); }); }
 function dosingBlockHtml(){
-  if(!dosingSupported()) return '';
-  return '<div class="sc-cols">'
-      +scaleColHead('brew')+scaleColHead('dosing')
-      +scaleColDesc('brew')+scaleColDesc('dosing')
-      +scaleColList('brew')+scaleColList('dosing')+'</div>'
-    +row('dosingFind','dosingFindDesc','<button class="m-btn" id="dosingScanBtn"'
-      +((_dosingScanning||state.shotRunning)?' disabled':'')
-      +' onclick="dosingScan()">'+escapeHtml(t(_dosingScanning?'dosingScanning':'dosingFind'))+'</button>')
-    +'<div id="dosingRow">'+dosingStatusRow()+'</div>'; }
+  return '<div class="brew-scale-settings">'+scaleColHead('brew')+scaleColList('brew')+'</div>'
+    +'<button class="m-btn" onclick="openConnModal()">'+escapeHtml(t('connFind'))+'</button>';
+ }
 // The gateway stops hunting for scales once it has one, so a second scale
 // switched on later is never noticed. Asking it to look is a scan that connects
 // nothing -- otherwise the scale being looked for could be taken for the
@@ -13041,17 +13029,8 @@ function dosingWatchdog(){
   _dosingGreyAt=Date.now();
   reopenDosingWs(); }
 setInterval(function(){ reconnectBrewScale(); dosingWatchdog(); dosingMaybeHold(); },5000);
-function dosingPickable(){
-  var brew=brewScaleId(), pref=(gwSettings&&gwSettings.preferredScaleId)||'';
-  return scaleDevices().filter(function(d){
-    if(d.id===brew||(pref&&d.id===pref)) return false;
-    return d.connectionRole!=='primary'; }); }
-function autoPickDosing(){
-  var c=dosingPickable();
-  if(c.length!==1) return;
-  prefs.dosingScaleId=c[0].id; savePrefs();
-  _dosingHoldAt=0; _dosingWaitAt=0;
-  toast(t('dosingPicked').replace('{n}',c[0].name||c[0].id),'ok'); }
+function dosingPickable(){ return []; }
+function autoPickDosing(){ }
 function dosingScan(){
   if(_dosingScanning||state.shotRunning) return Promise.resolve();
   _dosingScanning=true; scanBegin(); renderDosingRow(); syncConnDosing();
@@ -14037,6 +14016,288 @@ function afcOpen(){ return openPluginFromSettings(AFC_ID,'Auto Flow Calibration'
 var AFC_WHY=['insufficient_history','shots_disagree','deadband','external_override','no_scale_data',
   'profile_mismatch','machine_busy','no_machine','non_de1_machine','insufficient_stable_region'];
 function afcWhy(r){ return AFC_WHY.indexOf(r)>=0?t('afcWhy_'+r):t('afcWhyOther').replace('{r}',r); }
+// ── Flow calibrator ─────────────────────────────────────────────────
+// A shot pulled with the scale on says how far the machine's flow estimate
+// was from what reached the cup. The shot records the multiplier it was
+// pulled at (workflow.machine.flowCalibration), so its flow divided by that
+// is the pump's raw estimate, and the multiplier that makes it match the
+// cup is worked out the way Auto Flow Calibration 2.x does it
+// (fixed_zero_lag_v2): one-second windows every half second over the last
+// extraction step, weighted down where the pressure moves, fitted with a
+// Huber regression. Only a prediction: nothing is written until asked.
+var FCAL_MIN=0.35, FCAL_MAX=2.0, FCAL_STEP=0.005, AFC_VIEW_MS=8000;
+var _fcal=null;
+function fcTs(v){
+  if(typeof v==='number'&&isFinite(v)) return Math.abs(v)>1e11?v/1000:v;
+  if(typeof v!=='string'||!v) return null;
+  var n=Date.parse(v); return isFinite(n)?n/1000:null; }
+function fcAt(rows,time,f,maxGap){
+  for(var i=0;i+1<rows.length;i++){ var a=rows[i], b=rows[i+1];
+    if(time<a.ts||time>b.ts) continue;
+    if(b.ts<=a.ts||b.ts-a.ts>maxGap) return null;
+    if(!isFinite(a[f])||!isFinite(b[f])) return null;
+    return a[f]+(time-a.ts)/(b.ts-a.ts)*(b[f]-a[f]); }
+  return null; }
+function fcMean(rows,start,end,f,maxGap){
+  var pts=[{ts:start,v:fcAt(rows,start,f,maxGap)}];
+  rows.forEach(function(r){ if(r.ts>start&&r.ts<end) pts.push({ts:r.ts,v:r[f]}); });
+  pts.push({ts:end,v:fcAt(rows,end,f,maxGap)});
+  var sum=0;
+  for(var i=0;i<pts.length;i++){
+    if(pts[i].v==null||!isFinite(pts[i].v)) return null;
+    if(i){ var dt=pts[i].ts-pts[i-1].ts; if(!(dt>0)||dt>maxGap) return null; sum+=dt*(pts[i].v+pts[i-1].v)/2; } }
+  return sum/(end-start); }
+function fcMedian(v){ var s=v.slice().sort(function(a,b){ return a-b; }); return s[Math.floor(s.length/2)]; }
+function fcRegress(rows){
+  var w=rows.map(function(r){ return r.w; }), m=1;
+  var delta=Math.max(0.2,fcMedian(rows.map(function(r){ return r.y; }))*0.1);
+  for(var it=0;it<12;it++){ var num=0, den=0;
+    rows.forEach(function(r,i){ num+=w[i]*r.x*r.y; den+=w[i]*r.x*r.x; });
+    m=num/den;
+    w=rows.map(function(r){ return r.w*Math.min(1,delta/Math.max(1e-9,Math.abs(r.y-m*r.x))); }); }
+  var loss=0, norm=0;
+  rows.forEach(function(r){ var e=Math.abs(r.y-m*r.x);
+    loss+=r.w*(e<=delta?e*e/2:delta*(e-delta/2)); norm+=r.w*r.y*r.y; });
+  return {multiplier:m, loss:norm>0?loss/norm:Infinity}; }
+function fcalRecorded(s){
+  var v=s&&s.workflow&&s.workflow.machine&&s.workflow.machine.flowCalibration;
+  return (typeof v==='number'&&isFinite(v)&&v>0)?v:null; }
+function flowFitShot(s){
+  function fail(r){ return {fitted:false, reason:r}; }
+  var rec=fcalRecorded(s); if(rec==null) return fail('missing_historical_multiplier');
+  var ms=(s&&Array.isArray(s.measurements))?s.measurements:[];
+  var scale=[], seen={};
+  ms.forEach(function(p){ var sc=p&&p.scale; if(!sc) return;
+    var ts=fcTs(sc.timestamp); if(ts==null||seen[ts]) return;
+    if(!isFinite(sc.weight)||!isFinite(sc.weightFlow)) return;
+    seen[ts]=1; scale.push({ts:ts,weight:+sc.weight,weightFlow:+sc.weightFlow}); });
+  scale.sort(function(a,b){ return a.ts-b.ts; });
+  if(scale.length<3) return fail('no_scale_data');
+  var mac=[];
+  for(var i=0;i<ms.length;i++){ var mm=ms[i]&&ms[i].machine; if(!mm) continue;
+    var ts=fcTs(mm.timestamp);
+    if(ts==null||(mac.length&&ts<=mac[mac.length-1].ts)) return fail('invalid_machine_timestamps');
+    mac.push({ts:ts,flow:mm.flow,pressure:mm.pressure,frame:mm.profileFrame,
+      esp:mm.state==='espresso'||!!(mm.state&&mm.state.state==='espresso')}); }
+  var last=mac.length-1; while(last>=0&&!mac[last].esp) last--;
+  if(last<0||mac[last].frame!==Math.floor(mac[last].frame)) return fail('last_step_unknown');
+  var frame=mac[last].frame, first=last;
+  while(first>0&&mac[first-1].esp&&mac[first-1].frame===frame) first--;
+  var step=mac.slice(first,last+1);
+  if(step.length<3||step.some(function(m){ return !isFinite(m.flow)||!isFinite(m.pressure); })) return fail('insufficient_last_step');
+  var t0=step[0].ts, tN=step[step.length-1].ts, blocks=[];
+  for(var a=t0;a+1<=tN;a+=0.5){ var b=a+1;
+    var flow=fcMean(step,a,b,'flow',0.5); if(!(flow>=0.3)) continue;
+    var pr=[fcAt(step,a,'pressure',0.5)];
+    step.forEach(function(m){ if(m.ts>a&&m.ts<b) pr.push(m.pressure); });
+    pr.push(fcAt(step,b,'pressure',0.5));
+    if(pr.some(function(p){ return p==null||!isFinite(p); })) continue;
+    var range=Math.max.apply(null,pr)-Math.min.apply(null,pr);
+    var w0=fcAt(scale,a,'weight',1), w1=fcAt(scale,b,'weight',1), y=fcMean(scale,a,b,'weightFlow',1);
+    if(!(w0>=5)||!(w1>w0)||!(y>=0.3)) continue;
+    blocks.push({start:a,end:b,x:flow/rec,y:y,w:1/(1+Math.pow(range/0.5,2))}); }
+  var cover=0; blocks.forEach(function(bk,i){ cover+=(i&&bk.start<blocks[i-1].end)?bk.end-blocks[i-1].end:1; });
+  if(blocks.length<3||cover<2) return fail('insufficient_last_step_evidence');
+  var fit=fcRegress(blocks);
+  if(!isFinite(fit.multiplier)||fit.multiplier<FCAL_MIN||fit.multiplier>FCAL_MAX) return fail('out_of_range');
+  var pw=blocks.reduce(function(sum,bk){ return sum+bk.w; },0)/blocks.length, warn=[];
+  if(fit.loss>0.02) warn.push('high_residual');
+  if(pw<0.5) warn.push('pressure_transitions_dominate');
+  return {fitted:true, multiplier:fit.multiplier, frame:frame, blocks:blocks.length,
+    windowStart:blocks[0].start-mac[0].ts, windowEnd:blocks[blocks.length-1].end-mac[0].ts, warnings:warn}; }
+function fcalPreviewFlow(flow,rec,value){ return (rec>0&&value>0)?flow*value/rec:flow; }
+function fcalRound(v){ return Math.round(v*1000)/1000; }
+function fcalX(v){ return (v==null||!isFinite(v))?'\u2014':'\u00d7'+(+v).toFixed(3); }
+// The shot log offers it under the chart, with the prediction on the button.
+function fcalEntryHtml(s){
+  if(!s||!s.measurements||!s.measurements.length) return '';
+  var f=flowFitShot(s);
+  return '<div class="fcal-entry"><button type="button" class="m-btn" onclick="openFlowCalFor(\''+escapeAttr(String(s.id))+'\')">'
+    +escapeHtml(t('fcalOpen'))+(f.fitted?' <b>'+escapeHtml(fcalX(f.multiplier))+'</b>':'')+'</button>'
+    +'<span>'+escapeHtml(f.fitted?t('fcalEntryFit'):t('fcalEntryNone'))+'</span></div>'; }
+function openFlowCalFor(id){ var s=slFull[id]||(slSel&&slSel.id===id?slSel:null); if(s) return openFlowCal(s); }
+function fcalAfcOn(){ return afcIsV2(_afc)&&_afc.enabled===true; }
+function fcalProfileTitle(s){ return String((s&&s.workflow&&s.workflow.profile&&s.workflow.profile.title)||''); }
+function fcalLoadCurrent(){
+  var F=_fcal; if(!F) return Promise.resolve();
+  if(fcalAfcOn()){
+    return api('GET','/api/v1/plugins/'+AFC_ID+'/view',null,AFC_VIEW_MS).then(function(v){
+      if(_fcal!==F) return; F.view=(v&&typeof v==='object')?v:null;
+      F.current=(F.view&&isFinite(F.view.value)&&F.view.value>0)?+F.view.value:null; },
+      function(){ if(_fcal===F){ F.view=null; F.current=null; } }); }
+  return api('GET','/api/v1/machine/calibration').then(function(r){
+    if(_fcal!==F) return;
+    F.current=(r&&isFinite(r.flowMultiplier)&&r.flowMultiplier>0)?+r.flowMultiplier:null;
+    if(F.current!=null){ _mcal.cur=F.current; _mcal.known=true; } },
+    function(){ if(_fcal===F) F.current=null; }); }
+function openFlowCal(s){
+  var keep=_fcal&&_fcal.value;
+  _fcal={shot:s, rec:fcalRecorded(s), fit:flowFitShot(s), current:null, view:null, value:null, busy:false, msg:''};
+  var F=_fcal;
+  document.getElementById('fcalOverlay').classList.add('show'); ovSync();
+  renderFlowCal();
+  return fcalLoadCurrent().then(function(){
+    if(_fcal!==F) return;
+    var start=keep||F.current||F.rec||1;
+    F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,start))); F.start=F.value;
+    renderFlowCal(); }); }
+function closeFlowCal(){ _fcal=null; var ov=document.getElementById('fcalOverlay'); if(ov){ ov.classList.remove('show','primed'); ovSync(); } }
+function fcalPickShot(id){
+  var F=_fcal; if(!F) return;
+  var hit=slFull[id];
+  var p=hit?Promise.resolve(hit):api('GET','/api/v1/shots/'+encodeURIComponent(id));
+  return p.then(function(s){ if(_fcal!==F||!s) return;
+    if(s.measurements&&s.measurements.length) slFull[s.id]=s;
+    F.shot=s; F.rec=fcalRecorded(s); F.fit=flowFitShot(s); F.msg=''; renderFlowCal(); }).catch(function(){}); }
+function fcalSetValue(v){
+  var F=_fcal; if(!F||!isFinite(v)) return;
+  F.value=fcalRound(Math.max(FCAL_MIN,Math.min(FCAL_MAX,+v))); F.msg='';
+  fcalRefresh(); }
+function fcalStep(d){ if(_fcal&&_fcal.value!=null) fcalSetValue(_fcal.value+d); }
+function fcalReset(){ var F=_fcal; if(F) fcalSetValue(F.current||F.rec||1); }
+function fcalUsePrediction(){ var F=_fcal; if(F&&F.fit&&F.fit.fitted) fcalSetValue(F.fit.multiplier); }
+function fcalKeypad(){
+  var F=_fcal; if(!F||F.value==null) return;
+  openKeypadFor({ value:F.value, dp:3, min:FCAL_MIN, max:FCAL_MAX, title:t('fcalValue'), unit:'',
+    onOk:function(x){ fcalSetValue(x); } }); }
+// The plugin keeps a Manual value per profile and writes it when that profile
+// is loaded, and it only takes one for the profile loaded now. Without the
+// plugin the value goes to the machine, where it applies to every profile.
+function fcalApplyInfo(){
+  var F=_fcal; if(!F||F.value==null) return {target:'machine',can:false,note:''};
+  if(fcalAfcOn()){
+    var v=F.view, pf=v&&v.profile, title=fcalProfileTitle(F.shot);
+    if(!v||!pf) return {target:'afc',can:false,note:t('fcalAfcNoView')};
+    if(pf.title!==title) return {target:'afc',can:false,note:t('fcalAfcOther').replace('{p}',title||'\u2014')};
+    if(pf.mode==='manual'&&isFinite(pf.manualValue)&&fcalRound(pf.manualValue)===F.value) return {target:'afc',can:false,note:t('fcalAfcSame')};
+    if(v.canSetMode!==true) return {target:'afc',can:false,note:t('fcalAfcBusy')};
+    return {target:'afc',can:true,note:t('fcalAfcNote').replace('{p}',title)}; }
+  if(F.current==null) return {target:'machine',can:false,note:t('fcalNoCurrent')};
+  if(fcalRound(F.current)===F.value) return {target:'machine',can:false,note:t('fcalMachineSame')};
+  return {target:'machine',can:true,note:t(afcWrites(_afc)?'fcalMachineAfc':'fcalMachineNote')}; }
+function fcalApply(){
+  var F=_fcal, info=fcalApplyInfo(); if(!F||!info.can||F.busy) return Promise.resolve();
+  var val=F.value, title=fcalProfileTitle(F.shot);
+  var q=info.target==='afc'?t('fcalAfcConfirm').replace('{p}',title).replace('{v}',fcalX(val))
+    :t('mcalConfirm').replace('{a}',F.current.toFixed(3)).replace('{b}',val.toFixed(3));
+  return laConfirm({title:q,ok:t(info.target==='afc'?'fcalApplyAfc':'mcalSave')}).then(function(yes){
+    if(!yes||_fcal!==F) return;
+    F.busy=true; fcalRefresh();
+    var w=info.target==='afc'
+      ?api('POST','/api/v1/plugins/'+AFC_ID+'/mode',{mode:'manual',value:val,profileKey:F.view.profile.key,context:F.view.context},30000)
+        .then(function(r){ if(!r||r.saved!==true) throw new Error(t('fcalAfcFailed'));
+          F.msg=t(r.waiting?'fcalAfcWaiting':'fcalAfcSaved').replace('{p}',title).replace('{v}',fcalX(val));
+          toast(F.msg,'ok'); afcLoad(); })
+      :api('POST','/api/v1/machine/calibration',{flowMultiplier:val}).then(function(){
+          _mcal.cur=val; _mcal.next=null; F.msg=t('mcalSaved'); toast(F.msg,'ok'); });
+    return w.catch(function(e){
+        F.msg=needsApp(e)?t('machineViaApp'):t('saveFailed')+' '+(e&&e.message&&!e.status?e.message:apiErrorText(e));
+        toast(F.msg,'err'); })
+      .then(function(){ if(_fcal!==F) return; return fcalLoadCurrent(); })
+      .then(function(){ if(_fcal!==F) return; F.busy=false; renderFlowCal(); }); }); }
+function fcalShotRows(){
+  var F=_fcal, title=fcalProfileTitle(F.shot);
+  var rows=(shotList||[]).filter(function(x){ return fcalProfileTitle(x)===title; });
+  if(!rows.some(function(x){ return x.id===F.shot.id; })) rows.unshift(F.shot);
+  return rows.slice(0,40).map(function(x){
+    var an=x.annotations||{}, c=(x.workflow&&x.workflow.context)||{};
+    var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight, yld=an.actualYield!=null?an.actualYield:c.targetYield;
+    var rec=fcalRecorded(x);
+    return '<button type="button" class="fcal-row'+(x.id===F.shot.id?' on':'')+'" onclick="fcalPickShot(\''+escapeAttr(String(x.id))+'\')">'
+      +'<span class="d">'+escapeHtml(fmtShotDate(x))+'</span>'
+      +'<span class="y">'+(dose!=null?escapeHtml((+dose).toFixed(1))+' g':'')+(yld!=null?' \u2192 '+escapeHtml((+yld).toFixed(1))+' g':'')+'</span>'
+      +'<span class="m">'+(rec!=null?escapeHtml(fcalX(rec)):'')+'</span></button>'; }).join(''); }
+function fcalModeTag(){
+  if(!fcalAfcOn()) return '';
+  var pf=_fcal.view&&_fcal.view.profile;
+  return '<span class="fcal-tag">AutoCal'+(pf?' \u00b7 '+escapeHtml(t(pf.mode==='manual'?'afcTagManual':'afcTagAuto')):'')+'</span>'; }
+function renderFlowCal(){
+  var F=_fcal, body=document.getElementById('fcalBody'); if(!F||!body) return;
+  var s=F.shot, st=splitTitle(fcalProfileTitle(s)||'Shot'), stats=shotStats(s), an=s.annotations||{}, c=(s.workflow&&s.workflow.context)||{};
+  var dose=an.actualDoseWeight!=null?an.actualDoseWeight:c.targetDoseWeight;
+  var yld=an.actualYield!=null?an.actualYield:(stats.weight!=null?stats.weight:c.targetYield);
+  var sub=[fmtShotDate(s), stats.seconds?stats.seconds.toFixed(1)+' s':'',
+    (dose!=null?(+dose).toFixed(1)+' g':'')+(yld!=null?' \u2192 '+(+yld).toFixed(1)+' g':'')].filter(Boolean).join(' \u00b7 ');
+  var fit=F.fit;
+  body.innerHTML='<div class="fcal">'
+    +'<div class="fcal-list"><div class="fcal-list-h">'+escapeHtml(t('fcalHistory'))+'</div>'+fcalShotRows()+'</div>'
+    +'<div class="fcal-main">'
+      +'<div class="fcal-head"><div><div class="fcal-title">'+escapeHtml(st.name)+'</div><div class="fcal-sub">'+escapeHtml(sub)+'</div></div>'
+        +'<div class="fcal-vals"><div><small>'+escapeHtml(t('fcalRecorded'))+'</small><b>'+escapeHtml(fcalX(F.rec))+'</b></div>'
+        +'<div><small>'+escapeHtml(t('fcalCurrent'))+'</small><b>'+escapeHtml(fcalX(F.current))+'</b></div></div></div>'
+      +'<div class="fcal-chart"><canvas id="fcalCurve"></canvas></div>'
+      +'<div class="fcal-legend"><span class="lf">'+escapeHtml(t('fcalMachineFlow'))+' <small>ml/s</small></span>'
+        +'<span class="lw">'+escapeHtml(t('fcalWeightFlow'))+' <small>g/s</small></span>'
+        +'<span class="lo">'+escapeHtml(t('fcalOriginal'))+'</span>'
+        +(fit.fitted?'<span class="lz">'+escapeHtml(t('fcalWindow'))+'</span>':'')+'</div>'
+      +'<div class="fcal-pred">'+(fit.fitted
+        ?'<span>'+escapeHtml(t('fcalPredicted'))+' <b>'+escapeHtml(fcalX(fit.multiplier))+'</b>'
+          +(fit.warnings.length?' <em>'+escapeHtml(t('fcalRough'))+'</em>':'')+'</span>'
+          +'<button type="button" class="m-btn" onclick="fcalUsePrediction()">'+escapeHtml(t('fcalUsePred'))+'</button>'
+        :'<span>'+escapeHtml(t('fcalNoFit_'+fit.reason)!=='fcalNoFit_'+fit.reason?t('fcalNoFit_'+fit.reason):t('fcalNoFit'))+'</span>')+'</div>'
+      +'<div class="fcal-mult"><span class="k">'+escapeHtml(t('fcalValue'))+'</span>'
+        +'<button type="button" class="fcal-big" id="fcalVal" onclick="fcalKeypad()"></button><span class="fcal-pct" id="fcalPct"></span>'
+        +'<button type="button" class="m-btn fcal-reset" onclick="fcalReset()">'+escapeHtml(t('fcalReset'))+'</button></div>'
+      +'<div class="ep-slider-row fcal-slider"><button type="button" class="ms-btn" onclick="fcalStep(-'+FCAL_STEP+')">\u2212</button>'
+        +'<input type="range" id="fcalRange" min="'+FCAL_MIN+'" max="'+FCAL_MAX+'" step="0.001" oninput="fcalSetValue(+this.value)" aria-label="'+escapeAttr(t('fcalValue'))+'">'
+        +'<button type="button" class="ms-btn" onclick="fcalStep('+FCAL_STEP+')">+</button></div>'
+      +'<div class="fcal-scale"><span>'+FCAL_MIN.toFixed(3)+'</span><span>'+FCAL_MAX.toFixed(3)+'</span></div>'
+      +'<div class="fcal-foot"><span id="fcalNote"></span><button type="button" class="m-btn primary" id="fcalApply" onclick="fcalApply()"></button></div>'
+    +'</div></div>';
+  var tag=document.getElementById('fcalTag'); if(tag) tag.innerHTML=fcalModeTag();
+  fcalRefresh(); }
+function fcalRefresh(){
+  var F=_fcal; if(!F) return;
+  var v=F.value, el=document.getElementById('fcalVal'); if(el) el.textContent=fcalX(v);
+  var pct=document.getElementById('fcalPct');
+  if(pct){ var base=F.rec||F.current; pct.textContent=(v!=null&&base)?((v>=base?'+':'')+((v/base-1)*100).toFixed(1)+'%'):''; }
+  var rg=document.getElementById('fcalRange'); if(rg&&v!=null) rg.value=v;
+  var info=fcalApplyInfo(), btn=document.getElementById('fcalApply'), note=document.getElementById('fcalNote');
+  if(btn){ btn.textContent=t(info.target==='afc'?'fcalApplyAfc':'mcalSave'); btn.disabled=!info.can||F.busy; }
+  if(note) note.textContent=F.msg||info.note;
+  var cv=document.getElementById('fcalCurve'); if(cv) fcalDraw(cv); }
+function fcalDraw(canvas){
+  var F=_fcal; if(!F) return;
+  var dpr=window.devicePixelRatio||1, r=canvas.getBoundingClientRect();
+  if(!r.width) r={width:canvas.width||600,height:canvas.height||260};
+  canvas.width=r.width*dpr; canvas.height=r.height*dpr;
+  var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0);
+  var W=r.width, H=r.height; ctx.clearRect(0,0,W,H);
+  var m=shotSlice(F.shot); if(m.length<2) return;
+  var night=document.body.classList.contains('night');
+  var t0=fcTs((m[0].machine||{}).timestamp)||0, rec=F.rec, val=F.value||rec;
+  var pts=m.map(function(p){ var mc=p.machine||{}, sc=p.scale||{};
+    return {x:(fcTs(mc.timestamp)||t0)-t0, f:isFinite(mc.flow)?+mc.flow:null,
+      w:isFinite(sc.weightFlow)?+sc.weightFlow:null}; });
+  var span=Math.max(1,pts[pts.length-1].x), top=4;
+  pts.forEach(function(p){
+    if(p.f!=null) top=Math.max(top,p.f,fcalPreviewFlow(p.f,rec,val));
+    if(p.w!=null) top=Math.max(top,Math.min(p.w,12)); });
+  top=Math.ceil(top);
+  var L=30, R=10, T=10, B=22, PW=W-L-R, PH=H-T-B;
+  function X(x){ return L+x/span*PW; }
+  function Y(y){ return T+PH-Math.max(0,Math.min(y,top))/top*PH; }
+  ctx.font='11px Inter,system-ui,sans-serif'; ctx.fillStyle=night?'rgba(255,255,255,.55)':'rgba(40,30,70,.55)';
+  ctx.strokeStyle=night?'rgba(255,255,255,.07)':'rgba(139,92,246,.10)'; ctx.lineWidth=1;
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  var yStep=top>8?2:1;
+  for(var gy=0;gy<=top;gy+=yStep){ ctx.beginPath(); ctx.moveTo(L,Y(gy)); ctx.lineTo(L+PW,Y(gy)); ctx.stroke(); ctx.fillText(String(gy),L-6,Y(gy)); }
+  ctx.textAlign='center'; ctx.textBaseline='top';
+  var xStep=span>40?10:5;
+  for(var gx=0;gx<=span;gx+=xStep){ ctx.beginPath(); ctx.moveTo(X(gx),T); ctx.lineTo(X(gx),T+PH); ctx.stroke(); ctx.fillText(gx+'s',X(gx),T+PH+5); }
+  if(F.fit&&F.fit.fitted){
+    var mt0=null; (F.shot.measurements||[]).some(function(p){ if(p&&p.machine){ mt0=fcTs(p.machine.timestamp); return true; } return false; });
+    var off=(mt0!=null?mt0:t0)-t0;
+    ctx.fillStyle=hexA(SERIES.flow,night?0.10:0.08);
+    ctx.fillRect(X(F.fit.windowStart+off),T,Math.max(0,X(F.fit.windowEnd+off)-X(F.fit.windowStart+off)),PH); }
+  function line(get,color,dash,width){
+    ctx.beginPath(); var on=false;
+    pts.forEach(function(p){ var y=get(p); if(y==null){ on=false; return; }
+      if(on) ctx.lineTo(X(p.x),Y(y)); else { ctx.moveTo(X(p.x),Y(y)); on=true; } });
+    ctx.setLineDash(dash||[]); ctx.strokeStyle=color; ctx.lineWidth=width||2; ctx.stroke(); ctx.setLineDash([]); }
+  line(function(p){ return p.f; },night?'rgba(255,255,255,.45)':'rgba(60,50,90,.45)',[5,4],1.5);
+  line(function(p){ return p.w; },SERIES.wflow,null,2);
+  line(function(p){ return p.f==null?null:fcalPreviewFlow(p.f,rec,val); },SERIES.flow,null,2.2); }
 // ── Plugin surfaces ─────────────────────────────────────────────────
 // A plugin that declares an http `skin` endpoint answers it with small fixed
 // kinds of UI, the contract Streamline defines (docs/plugin-surfaces.md in
@@ -14075,7 +14336,7 @@ function psDeclares(p,id,type){
 function loadPluginSurfaces(){
   _ps.last=Date.now();
   return api('GET','/api/v1/plugins',null,PS_READ_MS).then(function(list){
-    var ps=(Array.isArray(list)?list:[]).filter(function(p){ return p&&p.loaded&&typeof p.id==='string'&&psDeclares(p,'skin','http'); });
+    var ps=(Array.isArray(list)?list:[]).filter(function(p){ return p&&p.loaded&&!grinderPluginHidden(p)&&typeof p.id==='string'&&psDeclares(p,'skin','http'); });
     _ps.order=ps.map(function(p){ return p.id; });
     var meta={}; ps.forEach(function(p){ meta[p.id]={name:p.name||p.id,api:p.api}; }); _ps.meta=meta;
     Object.keys(_ps.by).forEach(function(id){ if(!meta[id]) delete _ps.by[id]; });
@@ -14166,9 +14427,11 @@ function startPluginSurfaces(){
   document.addEventListener('visibilitychange',function(){
     if(!document.hidden&&Date.now()-_ps.last>2000) loadPluginSurfaces(); }); }
 function pluginHasUI(p){ var a=p.api; if(!a) return false; a=Array.isArray(a)?a:[a]; return a.some(function(e){ return e&&e.id==='ui'&&e.type==='http'; }); }
+function grinderPluginHidden(p){ return !!p&&(/^(bookoo-mt80|xbloom-grinder|mahlkoenig-e64)\.reaplugin$/.test(p.id||'')||(p.drivers||[]).some(function(d){ return d.type==='grinder'; })); }
 function renderPluginList(){ var box=document.getElementById('pluginList'); if(!box) return; box.innerHTML='';
-  if(!pluginsCache.length){ box.innerHTML='<div class="ls-empty">'+t('noPlugins')+'</div>'; return; }
-  pluginsCache.forEach(function(p){ var row=document.createElement('div'); row.className='plugin-item';
+  var visible=pluginsCache.filter(function(p){ return !grinderPluginHidden(p); });
+  if(!visible.length){ box.innerHTML='<div class="ls-empty">'+t('noPlugins')+'</div>'; return; }
+  visible.forEach(function(p){ var row=document.createElement('div'); row.className='plugin-item';
     var info=document.createElement('div'); info.className='plugin-info';
     info.innerHTML='<div class="plugin-name">'+escapeHtml(p.name||p.id)+' <span class="plugin-ver">v'+escapeHtml(p.version||'')+'</span></div>'+(p.author?'<div class="plugin-author">'+escapeHtml(p.author)+'</div>':'');
     var actions=document.createElement('div'); actions.className='plugin-actions';
@@ -14178,10 +14441,7 @@ function renderPluginList(){ var box=document.getElementById('pluginList'); if(!
     else { var lbl=document.createElement('label'); lbl.className='switch'; var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!p.loaded;
     cb.onchange=function(){ togglePlugin(p.id,cb.checked,cb); }; var tr=document.createElement('span'); tr.className='track'; lbl.appendChild(cb); lbl.appendChild(tr); actions.appendChild(lbl); }
     row.appendChild(info); row.appendChild(actions); box.appendChild(row); }); }
-var GRINDER_PLUGINS=[
-  { id:'bookoo-mt80.reaplugin', repo:'Sofronio/decaid-bookoo-mt80', name:'Bookoo MT80', note:'gpNoteMt80' },
-  { id:'xbloom-grinder.reaplugin', repo:'tadelv/decaid-xbloom-grinder', name:'xBloom Studio', note:'gpNoteXbloom' },
-  { id:'mahlkoenig-e64.reaplugin', repo:'MaxRink/decaid-e64ws-plugin', name:'Mahlk\u00f6nig E64 WS', note:'gpNoteE64' } ];
+var GRINDER_PLUGINS=[];
 var _gpBusy={};
 function grinderPluginGuideHtml(){
   return GRINDER_PLUGINS.map(function(g){
@@ -14289,7 +14549,7 @@ function pluginCfgHeadHtml(p){
       +escapeHtml(t('plOpenPage'))+'</button>':'')+'</div>';
   h+='<div class="pcf-ver">v'+escapeHtml(p.version||'')+(p.author?' \u00b7 '+escapeHtml(p.author):'')+'</div>';
   return h; }
-function openPluginCfg(id){ var p=pluginsCache.find(function(x){return x.id===id;}); if(!p) return;
+function openPluginCfg(id){ var p=pluginsCache.find(function(x){return x.id===id;}); if(!p||grinderPluginHidden(p)) return;
   pluginCfgId=id; pluginCfgSchema=p.settings||{};
   document.getElementById('pluginCfgTitle').textContent=p.name||id;
   document.getElementById('pluginCfgStatus').textContent='';
@@ -17434,6 +17694,7 @@ function findShotFor(items,test){
   if(exact.length) return {shot:exact[0],matched:true};
   return items.length?{shot:items[0],matched:false}:null; }
 function usRowsFor(shot,skip){
+  skip=(skip||[]).concat(['grind','grinder']);
   var ctx=(shot.workflow&&shot.workflow.context)||{}, an=shot.annotations||{};
   var pr=(shot.workflow&&shot.workflow.profile)||null;
   var rows=[];
@@ -17763,8 +18024,9 @@ function setBgTab(k){ bgPane=k;
     if(el) el.style.display=(x===k)?'':'none'; });
   renderBgTabs(); }
 // Tapping the grinder in the recipe opens Beans & Grinders on that grinder.
-function openGrinderPage(){ bgOpenCards('grinder'); }
+function openGrinderPage(){ }
 function bgOpenCards(tab){
+  if(tab!=='bean') return;
   document.getElementById('beanPage').classList.add('show'); afterPageChange();
   bgTab=tab; bgSel=null; _bgFromMain=true; bgSetView('list');
   loadBeansGrinders().then(function(){
@@ -18349,7 +18611,7 @@ function loadBeansGrinders(){
       ensurePluginGrinders(); syncDoser(); });
 }
 var bgTab='bean'; // which section is shown: 'bean' | 'grinder'
-function bgSetTab(t){ bgTab=t; renderBgList(); }
+function bgSetTab(t){ if(t!=='bean') return; bgTab='bean'; renderBgList(); }
 // One query for both tabs: switching between beans and grinders while looking
 // for something keeps what you typed.
 var bgQuery='';
@@ -18371,7 +18633,7 @@ function bgMatches(o,kind){
 // they took over the cards goes back to the cards.
 function renderBgHead(){
   var tabs=document.getElementById('bgHeadTabs');
-  if(tabs) tabs.innerHTML=[['bean','beans'],['grinder','grinders']].map(function(o){
+  if(tabs) tabs.innerHTML=[['bean','beans']].map(function(o){
     return '<button type="button" role="tab" aria-selected="'+(bgTab===o[0])+'"'
       +' onclick="bgSetTab(\''+o[0]+'\')">'+escapeHtml(t(o[1]))+'</button>'; }).join('');
   var add=document.getElementById('bgAddBtn');
@@ -18542,6 +18804,7 @@ function bgFillCover(c){
     .then(function(l){ if(l&&l.length&&l[0].d){ c.style.backgroundImage='url('+l[0].d+')'; c.classList.add('has-pic'); } })
     .catch(function(){}); }
 function bgEditItem(kind,id){
+  if(kind!=='bean') return;
   var src=(kind==='bean'?beans:grinders).filter(function(x){ return x.id===id; })[0]; if(!src) return;
   bgTab=kind; bgSel={type:kind,obj:JSON.parse(JSON.stringify(src))};
   renderBgEditor(); }
@@ -18557,7 +18820,7 @@ function bgAfterPick(prev,label,offer,grind){
   bgRefreshUse();
   if(_bgFromMain) closeBeanPage();
   var undo={label:t('undo'),fn:function(){ bgApplyCtx(prev).catch(function(){}); bgRefreshUse(); }};
-  var lead=grind!=null?[{label:t('grindOffer').replace('{s}',grind),fn:function(){ setGrind(grind); }}]:[];
+  var lead=[];
   toastActs(label,lead.concat([undo]));
   findLastShotOffer(offer).then(function(o){
     if(!o) return;
@@ -18579,18 +18842,8 @@ function bgPickBean(id){
       bgAfterPick(prev,t('beanPicked').replace('{n}',(b.name||'')+(bag?' \u00b7 '+batchLabel(bag):'')),
         {name:b.name||'',skip:['bean'],test:function(sh){ var c=(sh.workflow&&sh.workflow.context)||{}; return !!b.name&&c.coffeeName===b.name; }},r.grind); }); })
     .catch(function(){ toast(t('tFailed'),'err'); }); }
-function bgPickGrinder(id){
-  var g=(grinders||[]).filter(function(x){ return x.id===id; })[0]; if(!g) return Promise.resolve();
-  var prev=bgCtxSnap(GRINDER_KEYS);
-  var bean=currentBean(), v=grindRestoreFor(g,bean);
-  // the grinder's own grind, or none: never the last grinder's number
-  var ctx={grinderId:g.id,grinderModel:g.model||null,grinderSetting:(v==null?null:v)};
-  var grind=null;
-  return bgApplyCtx(ctx).then(function(){
-    bgAfterPick(prev,t('grinderPicked').replace('{n}',g.model||''),
-      {name:g.model||'',skip:['grinder'],test:function(sh){ var c=(sh.workflow&&sh.workflow.context)||{}; return !!g.model&&c.grinderModel===g.model; }},grind); })
-    .catch(function(){ toast(t('tFailed'),'err'); }); }
-function bgSelectNew(type){ bgTab=type; aiImages=[]; bgBatchId=null; bgNewBatch=false; bgSel={type:type,obj:type==='bean'?{roaster:'',name:'',country:'',region:'',producer:'',processing:'',species:'',decaf:false,decafProcess:'',variety:[],altitude:null}:{model:'',burrs:'',burrType:'conical',burrSize:null,settingType:'numeric',settingSmallStep:0.1,settingBigStep:1.0,settingValues:[],grinderSetting:'',grindSpeed:null}}; renderBgList(); renderBgEditor(); }
+function bgPickGrinder(id){ }
+function bgSelectNew(type){ if(type!=='bean') return; bgTab=type; aiImages=[]; bgBatchId=null; bgNewBatch=false; bgSel={type:type,obj:type==='bean'?{roaster:'',name:'',country:'',region:'',producer:'',processing:'',species:'',decaf:false,decafProcess:'',variety:[],altitude:null}:{model:'',burrs:'',burrType:'conical',burrSize:null,settingType:'numeric',settingSmallStep:0.1,settingBigStep:1.0,settingValues:[],grinderSetting:'',grindSpeed:null}}; renderBgList(); renderBgEditor(); }
 var _recFor=null;
 // The right half stood empty with an arrow pointing at the list. What goes in
 // a bean or a grinder is not obvious -- which fields earn their keep, which are
@@ -18604,7 +18857,6 @@ function bgGuideHtml(){
   return '<div class="bg-guide">'
     +'<div class="bg-guide-lead">'+escapeHtml(t('bgGuideLead'))+'</div>'
     +sec('',t('bgGuideBean'),[[t('bgGBeanA'),t('bgGBeanAd')],[t('bgGBeanB'),t('bgGBeanBd')],[t('bgGBeanC'),t('bgGBeanCd')]])
-    +sec('',t('bgGuideGrinder'),[[t('bgGGrA'),t('bgGGrAd')],[t('bgGGrB'),t('bgGGrBd')],[t('bgGGrC'),t('bgGGrCd')]])
     +'<div class="bg-guide-foot">'+escapeHtml(t('bgGuideFoot'))+'</div></div>'; }
 // Leaving the form without saving. Nothing has been written on the way in --
 // the fields are read when Save is pressed -- so this only has to put the
@@ -22473,25 +22725,7 @@ function drawQR(canvas,text,px){
   }catch(e){ var cx=canvas.getContext('2d'); canvas.width=px;canvas.height=px; cx.fillStyle='#000'; cx.font='12px sans-serif'; cx.fillText('QR error',10,20); }
 }
 
-function saveGrinder(){ bgReadGrinderForm(); var o=bgSel.obj;
-  if(!o.model){ toast(t('tModelRequired'),'err'); return; }
-  // grinderSetting is a per-shot workflow value, not a Grinder entity field — excluded here.
-  var parts=o._burr||burrPartsOf(o);
-  // the gateway keeps one string, so it gets the parts written out in full
-  var body={ model:o.model, burrs:joinBurrs(parts,o.burrSize)||null, burrType:o.burrType||null, burrSize:(o.burrSize!=null?o.burrSize:null), notes:o.notes||null,
-    settingType:o.settingType||'numeric' };
-  if(body.settingType==='preset'){ body.settingValues=o.settingValues&&o.settingValues.length?o.settingValues:null; }
-  else { body.settingSmallStep=(o.settingSmallStep!=null?o.settingSmallStep:null); body.settingBigStep=(o.settingBigStep!=null?o.settingBigStep:null); }
-  var brand=String(o._brand||'').trim();
-  var req=o.id?api('PUT','/api/v1/grinders/'+o.id,body):api('POST','/api/v1/grinders',body);
-  req.then(function(saved){
-    var id=o.id||(saved&&saved.id);
-    if(id){ if(brand) grinderBrands[id]=brand; else delete grinderBrands[id]; saveGrinderBrands();
-      if(o.grindSpeed!=null) grinderSpeeds[id]=o.grindSpeed; else delete grinderSpeeds[id]; saveGrinderSpeeds();
-      if(o.feedRpm!=null) grinderFeeds[id]=o.feedRpm; else delete grinderFeeds[id]; saveGrinderFeeds();
-      if(o._manual!==undefined){ if(o._manual) grinderManual[id]=true; else delete grinderManual[id]; saveGrinderManual(); syncGrinder(); }
-      if(parts.brand||parts.model||parts.coating||parts.notes) grinderBurrs[id]=parts; else delete grinderBurrs[id]; saveGrinderBurrs(); }
-    toast(t('tGrinderSaved'),'ok'); bgSel=null; loadBeansGrinders(); bgShowGuide(); }).catch(function(){ toast(t('saveFailed'),'err'); }); }
+function saveGrinder(){ }
 function deleteGrinder(){ var o=bgSel.obj; if(!o.id) return;
   return laConfirm({title:t('confirmDeleteGrinder'),ok:t('delete'),danger:true})
     .then(function(yes){ if(yes) deleteGrinderNow(o); }); }
@@ -23224,15 +23458,8 @@ function gRpm(){
   var v=(grinderSnap.rpm!=null)?grinderSnap.rpm:grinderSnap.observedRpm;
   return (v==null)?null:v; }
 function gCommands(){ return gCan('grindSetting')||gCan('rpmControl')||gCan('startStop'); }
-function loadGrinderInfo(){
-  return api('GET','/api/v1/grinder/info').then(function(x){
-    grinderInfo=x||null; syncGrinder();
-  }).catch(function(){ grinderInfo=null; grinderSnap=null; syncGrinder(); }); }
-function syncGrinder(){
-  var rv=document.getElementById('rpmVal');
-  if(rv){ var r=gRpm(); rv.textContent=(r==null)?'\u2014':String(Math.round(r)); }
-  syncFeedRow();
-  updateGrindRow(); }
+function loadGrinderInfo(){ return Promise.resolve(); }
+function syncGrinder(){ var c=document.getElementById('grinderCard'); if(c) c.hidden=true; }
 // A step the grinder named beats one guessed from a persisted record.
 function gStep(k,big){
   var d=gDesc(k); if(!d||d.kind!=='numeric') return null;
@@ -23302,18 +23529,7 @@ function mt80PanelUrl(){
 // page instead, with returnTo, which its own Back honours -- the protocol's
 // fallback, so a page that cannot be framed still has a way home.
 var _plgReady=false, _plgFallback=null;
-function openMt80Panel(){
-  var url=mt80PanelUrl(); if(!url) return;
-  var box=document.getElementById('plgBox');
-  box.style.width=''; box.style.height='';
-  _plgReady=false; clearTimeout(_plgFallback);
-  document.getElementById('plgFrame').src=url;
-  document.getElementById('plgOverlay').classList.add('show');
-  _plgFallback=setTimeout(function(){
-    if(_plgReady||!document.getElementById('plgOverlay').classList.contains('show')) return;
-    closePluginPanel();
-    location.href=url.replace(/([?&])embed=1&?/,'$1').replace(/[?&]$/,'')
-      +'&returnTo='+encodeURIComponent(location.href); },3000); }
+function openMt80Panel(){ }
 function closePluginPanel(){
   clearTimeout(_plgFallback);
   var o=document.getElementById('plgOverlay'); if(o) o.classList.remove('show');
@@ -23403,9 +23619,7 @@ function openFeedKeypad(){
 function gSurfaces(){
   var list=(grinderInfo&&grinderInfo.surfaces)||[];
   return list.filter(function(x){ return x&&x.href; }); }
-function loadGrinderState(){
-  return api('GET','/api/v1/grinder/state').then(function(x){ grinderSnap=x?gHeld(x):null; syncGrinder(); })
-    .catch(function(){ grinderSnap=null; syncGrinder(); }); }
+function loadGrinderState(){ return Promise.resolve(); }
 function grinderFrame(m){
   if(!m||typeof m!=='object') return;
   grinderSnap=gHeld(m); syncGrinder(); }
@@ -23454,38 +23668,7 @@ function syncGrindCol(){
   var live=grinderLive(), card=document.getElementById('grinderCard');
   if(card){ card.hidden=!(live||context.grinderModel); card.classList.toggle('linked',live); }
   var head=document.getElementById('grindHead'); if(head) head.hidden=!live; }
-function updateGrindRow(){ syncGrinderGlyph(); var row=document.getElementById('grindRow'); if(!row) return;
-  row.style.display='';
-  syncGrindCol();
-  var live=grinderLive(), dev=grinderDevice();
-  document.getElementById('grindModel').textContent=
-    (live&&dev&&dev.name)?dev.name:(context.grinderModel||t('grinder'));
-  var cmd=live&&gCommands();
-  var dot=document.getElementById('grindDot');
-  if(dot) dot.className='rd-dot'+(cmd?' up':live?' ing':'');
-  // A grinder that is not linked heads the column by its name alone, and
-  // opens the grinders.
-  var gb=document.getElementById('grindModelBtn'); if(gb) gb.hidden=!live;
-  var panel=live&&!!mt80Surface(), cfg=document.getElementById('grindCfgBtn'), gcard=document.getElementById('grinderCard');
-  if(cfg) cfg.hidden=!panel; if(gcard) gcard.classList.toggle('has-cfg',panel);
-  var hand=document.getElementById('grindHand');
-  if(hand){ hand.hidden=live||!context.grinderModel; setText(hand,live?'':(context.grinderModel||'')); }
-  var obs=gObserved(), shows=(obs!=null&&obs!==gSetting())?obs:'';
-  var rd=live&&grinderSnap?(grinderSnap.observedSetting!=null?String(grinderSnap.observedSetting)
-    :(grindByHand(context.grinderId)&&grinderSnap.setting!=null&&grinderSnap.setting!=='')?String(grinderSnap.setting):null):null;
-  if(rd!=null){ var ru=grindUnitFor(context.grinderId); if(ru) rd+=' '+ru; }
-  setText(document.getElementById('grindSt'),rd?' \u00b7 '+t('grDevVal').replace('{v}',rd):'');
-  var btn=document.getElementById('grindModelBtn');
-  if(btn){ btn.classList.toggle('unlinked',!cmd);
-    btn.title=t(cmd?'grSrcLiveHint':live?'grSrcWatchHint':'grSrcManualHint')
-      +(shows?('\n'+t('grReads').replace('{v}',shows)):''); }
-  // The connected grinder's own number wins while it is connected; the
-  // workflow's is what is left when nothing is reporting.
-  var shown=gSetting();
-  var v=(shown!=null)?shown:((context.grinderSetting!=null&&context.grinderSetting!=='')?context.grinderSetting:null);
-  document.getElementById('grindVal').textContent=(v==null)?'\u2014':v;
-  grindFit();
-  adoptGrindSetting(shown); adoptGrinderSpeeds(); }
+function updateGrindRow(){ var c=document.getElementById('grinderCard'); if(c) c.hidden=true; }
 function grindFit(){
   var el=document.getElementById('grindVal'), st=el&&el.closest('.dose-stack'); if(!st) return;
   el.classList.remove('tight');
@@ -23533,25 +23716,8 @@ function adjustGrind(dir){ if(lockedSay()) return; var gr=currentGrinder();
     var i=vals.indexOf(cur); i=(i<0?0:i)+dir; i=Math.max(0,Math.min(vals.length-1,i)); setGrind(vals[i]); }
   else { var step=(gr&&gr.settingSmallStep)?gr.settingSmallStep:0.1; var n=parseFloat(cur); if(isNaN(n)) n=0;
     n=Math.max(0,parseFloat((n+dir*step).toFixed(2))); setGrind(String(n)); } }
-function setGrind(v){
-  context.grinderSetting=String(v);
-  var live=gCan('grindSetting');
-  if(live&&grinderSnap) grinderSnap.setting=String(v);
-  if(live) gHold('setting',String(v));
-  updateGrindRow();
-  _grindTyped=String(v); laneEdited(grindLane); noteGrind(v);
-  clearTimeout(setGrind._t); setGrind._t=setTimeout(function(){
-    laneSend(grindLane);
-    if(live)
-      api('PUT','/api/v1/grinder/setting',{setting:String(v)})
-        .then(function(){ gLanded('setting',String(v)); },
-          function(e){ gDrop('setting'); toast(apiErrorText(e),'err'); loadGrinderState(); }); },500); }
-function openGrindKeypad(){ if(lockedSay()) return; var gr=currentGrinder();
-  if(gr&&gr.settingType==='preset'){ adjustGrind(1); return; } // preset: tapping cycles forward
-  var cur=parseFloat(context.grinderSetting); KP.field='grind'; KP.unit=grindUnitFor(context.grinderId); KP.fresh=true; KP.str=isNaN(cur)?'0':String(cur);
-  document.getElementById('kpTitle').textContent=t('kpGrind'); document.getElementById('kpUnit').textContent=KP.unit;
-  kpSetSeg(null); kpSetRange(null);
-  kpRender(); document.getElementById('keypadOverlay').classList.add('show'); }
+function setGrind(v){ }
+function openGrindKeypad(){ }
 
 // ── DYE (post-shot log) ─────────────────────────────────────────────
 // The tablet asks about the shot it just pulled. The phone asks about one it
@@ -23913,6 +24079,7 @@ function renderShotDetail(s){ var wrap=document.getElementById('slDetail'); if(s
       +metric(stats.peakPressure?stats.peakPressure.toFixed(1):null,t('peak')+' bar')
       +metric(stats.volume!=null?stats.volume.toFixed(1):null,t('volume')+' ml')
     +'</div>'
+    +fcalEntryHtml(s)
     +'</div>'
     +'<div class="sl-edit">'
     +shotReadLogHtml(s)
@@ -25000,7 +25167,7 @@ function aiFbListHtml(){
     +'</div><div style="margin-top:12px"><button class="m-btn" onclick="aiFbClear()">'
     +escapeHtml(t('aiMemoryClear'))+'</button></div>'; }
 function renderAiFbBox(){ var box=document.getElementById('aiFbBox'); if(box) box.innerHTML=aiFbListHtml(); }
-var AI_FIELDS={grind:1,dose:1,yield:1,ratio:1,temp:1};
+var AI_FIELDS={dose:1,yield:1,ratio:1,temp:1};
 var AI_LIM={dose:[5,30],yield:[1,200],ratio:[1,5],temp:[TH_ABS_MIN,TH_ABS_MAX]};
 // Whatever the model put in "apply" is a claim, not an instruction: it is kept
 // only if it names one of the five fields and a value the card could hold.
@@ -25096,7 +25263,7 @@ function renderAiGuide(){
     +'<div class="ag-sugs">'+pin.suggestions.map(function(x,i){
       var foot='';
       if(x.apply&&x.done) foot='<span class="ag-done">\u2713 '+escapeHtml(t('aiApplied'))+'</span>';
-      else if(x.apply) foot='<button class="m-btn ag-apply" onclick="applyAiSug('+i+')"'
+      else if(x.apply&&x.apply.field!=='grind') foot='<button class="m-btn ag-apply" onclick="applyAiSug('+i+')"'
         +' aria-label="'+escapeAttr(aiFieldLabel(x.apply.field)+' \u2192 '+aiTargetText(x.apply)+' '+t('aiApply'))+'">'
         +escapeHtml(t('aiApply'))+'</button>';
       return '<div class="ag-sug'+(x.done?' done':'')+'"><b class="ag-n">'+(i+1)+'</b>'
@@ -25123,7 +25290,7 @@ function clearAiGuide(){ agSave(null); closeModal(null,'aiGuideOverlay'); toast(
 // and a value dialled by hand reach the machine by the same road.
 function aiApplyOne(a){
   if(!a) return false;
-  if(a.field==='grind'){ setGrind(String(a.to)); return true; }
+  if(a.field==='grind') return false;
   if(a.field==='temp'){
     if(brewTempC()==null){ toast(t('aiApplyNoProfile'),'err'); return false; }
     setBrewTempC(+a.to); return true; }
@@ -25317,7 +25484,7 @@ function rememberRanOut(r){
 function forgetRanOut(title){
   var all=lsGet(RANOUT_KEY)||{}; if(!title||!all[title]) return;
   delete all[title]; lsSet(RANOUT_KEY,all); storeSave('ranout',all); }
-function rsSug(change,why,apply){ return {change:change,why:why,apply:apply||null}; }
+function rsSug(change,why,apply){ return {change:change,why:why,apply:apply&&apply.field!=='grind'?apply:null}; }
 function readShot(sh){
   var pts=rsPoints(sh);
   if(pts.length<6) return null;
@@ -25849,7 +26016,7 @@ var WF_KINDS={
 };
 var _wf=null;
 function wfDef(){ return _wf&&_wf.kind?WF_KINDS[_wf.kind]:null; }
-function wfSteps(){ var d=wfDef(); return d?d.steps:[]; }
+function wfSteps(){ var d=wfDef(); return d?d.steps.filter(function(k){ return k!=='grinder'; }):[]; }
 function wfStep(){ var st=wfSteps(); return st.length?st[Math.min(_wf.i,st.length-1)]:'kind'; }
 function openWorkflow(){
   _wf={kind:null,i:0};
@@ -26003,9 +26170,7 @@ function wfHistApply(i){
   var ctx={};
   if(h.bean&&h.bean.name){ ctx.coffeeName=h.bean.name;
     ctx.coffeeRoaster=h.bean.roaster||null; ctx.beanBatchId=h.bean.batchId||null; }
-  if(h.grinder&&h.grinder.model){ ctx.grinderId=h.grinder.id||null;
-    ctx.grinderModel=h.grinder.model;
-    if(h.grinder.setting) ctx.grinderSetting=String(h.grinder.setting); }
+  // Saved grinder metadata remains historical; recalling a drink does not configure it.
   if(Object.keys(ctx).length){
     for(var k in ctx) context[k]=ctx[k];
     api('PUT','/api/v1/workflow',{context:ctx}).catch(function(){});
@@ -26073,13 +26238,7 @@ function wfGrindHtml(){
   return h+'<div class="wf-rows">'
     +wfStepper(t('grind'),'',cur,'adjustGrind(-1);renderWf()','adjustGrind(1);renderWf()',
        'openGrindKeypad()')+'</div>'; }
-function wfSetGrinder(i){
-  var g=(grinders||[])[i]; if(!g) return;
-  context.grinderId=g.id||null; context.grinderModel=g.model;
-  var ctx={grinderId:g.id||null,grinderModel:g.model};
-  if(g.grinderSetting){ context.grinderSetting=String(g.grinderSetting); ctx.grinderSetting=String(g.grinderSetting); }
-  api('PUT','/api/v1/workflow',{context:ctx}).catch(function(){});
-  syncGrinder(); renderWf(); }
+function wfSetGrinder(i){ }
 function wfRecipeHtml(){
   return '<div class="wf-rows">'
     +wfStepper(t('doseG'),'g',settings.doseIn.toFixed(1),
@@ -26130,9 +26289,6 @@ function wfReadyHtml(){
     +line(t('wfBean'),context.coffeeName
       ?[context.coffeeRoaster,context.coffeeName].filter(Boolean).join(' \u00b7 '):'\u2014')
     +line(t('profile'),pr?(splitTitle(pr.title||'').name||'\u2014'):'\u2014')
-    +line(t('grind'),[context.grinderModel||'',
-      (context.grinderSetting!=null&&context.grinderSetting!=='')?('@'+context.grinderSetting):'']
-      .filter(Boolean).join(' ')||'\u2014')
     +line(t('recipe'),settings.doseIn.toFixed(1)+'g \u2192 '+settings.doseOut.toFixed(1)
       +'g \u00b7 1:'+recipeRatioText());
   if(_wf.kind==='americano') h+=line(t('water'),Math.round(settings.waterVol)+'ml \u00b7 '

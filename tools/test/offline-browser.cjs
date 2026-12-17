@@ -7,7 +7,7 @@ const root=path.resolve(__dirname,'../..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const harness=fs.readFileSync(path.join(__dirname,'harness.js'),'utf8');
 const base=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4179';
-const args=process.argv.slice(2),suites=args.length?args:['pluginsurf','pluginscale','gw095','listicons','grinder','mainscreen','card','thermo','doser','scales','devices','connretry','esp'];
+const args=process.argv.slice(2),suites=args.length?args:['pluginsurf','pluginscale','gw095','listicons','connretry','esp','brewingdevices','flowfit'];
 const langs=(process.env.TEST_LANGS||'en,zh').split(',');
 const profile={title:'Offline test',target_weight:40,steps:[{name:'Extract',pump:'pressure',pressure:6,flow:2,temperature:92,seconds:30,sensor:'coffee',transition:'fast'}]};
 (async()=>{
@@ -48,6 +48,25 @@ const profile={title:'Offline test',target_weight:40,steps:[{name:'Extract',pump
     if(!report.includes('\nGREEN\n')){failures++;console.log('FAIL '+lang+'/'+name+'\n'+report);}
     else console.log('PASS '+lang+'/'+name+' '+(count?count[0]:''));
     if(errors.length){failures++;console.log('PAGE ERRORS '+lang+'/'+name,errors);}
+    if(process.env.DEVICE_PREVIEWS&&lang==='zh'&&name==='brewingdevices'){
+     const out=path.join(root,'output/playwright');fs.mkdirSync(out,{recursive:true});
+     await page.evaluate(()=>{
+      document.querySelectorAll('.overlay.show,.editpage.show').forEach(e=>e.classList.remove('show'));
+      state.machine={state:'idle',substate:'ready'};state.shotRunning=false;_asleep=false;afterPageChange();
+     });
+     for(const kind of ['esp','bookoo']){
+      await page.evaluate(kind=>{bdFixture(kind,true);syncHdrState();},kind);
+      await page.locator('#cgScale img').evaluate(img=>img.decode());
+      await page.locator('#btnConnect').screenshot({path:path.join(out,'devices-'+kind+'.png')});
+     }
+     await page.evaluate(()=>{bdFixture('esp',false);});
+     await page.locator('#cgScale img').evaluate(img=>img.decode());
+     await page.locator('#btnConnect').screenshot({path:path.join(out,'devices-offline.png')});
+     await page.evaluate(()=>{bdFixture('esp',true);renderConnModal();document.getElementById('connOverlay').classList.add('show');ovSync();});
+     await page.waitForTimeout(400);
+     await page.locator('#connOverlay .modal').screenshot({path:path.join(out,'devices-sheet.png')});
+    }
+
    } catch(e){failures++;console.log('FAIL '+lang+'/'+name+' '+e.message);}
    await context.close();
   }

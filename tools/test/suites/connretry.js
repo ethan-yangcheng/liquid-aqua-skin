@@ -98,45 +98,31 @@ test('a connect that vanishes from the list while connecting has failed', functi
   });
 });
 
-test('the waits: 45 s for sensors and grinders, 40 s for the brewing scale, 45 s for the dosing scale', function (T) {
-  return crWorld({ devices: [crDev('th'), { id: 'sc', name: 'S', type: 'scale', state: 'discovered' }] }, function () {
-    _thermoPlugins = [];
-    return Promise.resolve(connSet('thermo', 'th', true)).then(function () {
-      T.eq(CR.puts[0].ms, 45000, 'sensor');
-      gwSettings = Object.assign({}, gwSettings || {}, { preferredScaleId: null });
-      brewScaleTo('sc', '', Promise.resolve());
-      return new Promise(function (r) { setTimeout(r, 60); });
-    }).then(function () {
-      var br = CR.puts.filter(function (x) { return x.b.connectionRole === 'primary'; })[0];
-      T.ok(!!br && br.ms === 40000, 'brewing scale: ' + (br && br.ms));
-      return holdDosingScale('sc', false);
-    }).then(function () {
-      var ax = CR.puts.filter(function (x) { return x.b.connectionRole === 'auxiliary'; })[0];
-      T.ok(!!ax && ax.ms === 45000, 'dosing scale: ' + (ax && ax.ms));
-    });
-  });
+test('machine waits 45 seconds and the brewing scale waits 40 seconds', function (T) {
+ return crWorld({devices:[crDev('de1','discovered',{type:'machine'}),crDev('sc','discovered',{type:'scale'})]},function(){
+  return Promise.resolve(connSet('machine','de1',true)).then(function(){
+   T.eq(CR.puts[0].ms,45000,'machine');
+   gwSettings=Object.assign({},gwSettings||{},{preferredScaleId:null});
+   brewScaleTo('sc','',Promise.resolve());return new Promise(function(r){setTimeout(r,60);});
+  }).then(function(){var br=CR.puts.filter(function(x){return x.b.connectionRole==='primary';})[0];T.ok(br&&br.ms===40000,'primary brewing scale');});
+ });
 });
-
-test('the dosing scale’s own watch neither searches again nor stacks connects', function (T) {
-  return crWorld({ devices: [{ id: 'dz', name: 'D', type: 'scale', state: 'discovered' }],
-    connect: [function () { return new Promise(function (res, rej) { setTimeout(function () { rej(Object.assign(new Error('HTTP 503'), { status: 503 })); }, 40); }); }] }, function () {
-    var a = holdDosingScale('dz', false), b = holdDosingScale('dz', false);
-    return Promise.all([a, b]).then(function () {
-      T.eq(crPuts('dz'), 1, 'one connect in flight at a time');
-      T.eq(CR.scans, 0, 'no search from the background');
-    });
-  });
+test('removed dosing-scale background watch never starts connections',function(T){
+ return crWorld({devices:[crDev('old','discovered',{type:'scale'})]},function(){
+  prefs.dosingScaleId='old';syncDosing();dosingMaybeHold();
+  T.eq(crPuts('old'),0,'old preference cannot reconnect auxiliary scale');T.eq(CR.scans,0,'no auxiliary discovery');
+ });
 });
 
 test('a wait that runs out, then the device connects: shown as connected', function (T) {
-  return crWorld({ devices: [crDev('plugin:lebrew-temp.reaplugin:t1')], connect: [function () { return crAbort(); }] }, function () {
+  return crWorld({ devices: [crDev('de1','discovered',{type:'machine'})], connect: [function () { return crAbort(); }] }, function () {
     _thermoPlugins = ['lebrew-temp.reaplugin'];
     openConnModal();
-    return Promise.resolve(connSet('thermo', 'plugin:lebrew-temp.reaplugin:t1', true)).then(function () {
+    return Promise.resolve(connSet('machine','de1',true)).then(function () {
       T.ok(CR.toasts.some(function (m) { return m !== t('connJoined'); }), 'the wait running out is said');
-      devicesFrame({ devices: [crDev('plugin:lebrew-temp.reaplugin:t1', 'connected')], connectionStatus: { phase: 'ready' } });
-      var cell = T.el('#connList [data-cell="thermo"] .cn-line.up');
-      T.ok(!!cell && cell.textContent.indexOf('PLUGIN:LEBREW') >= 0, 'the sheet shows it held');
+      devicesFrame({ devices: [crDev('de1','connected',{type:'machine'})], connectionStatus: { phase: 'ready' } });
+      var cell = T.el('#connList [data-cell="machine"] .cn-line.up');
+      T.ok(!!cell && cell.textContent.indexOf('DE1') >= 0, 'the sheet shows it held');
       T.ok(CR.toasts.indexOf(t('connJoined')) >= 0, 'and says it joined after all');
     });
   });
@@ -153,7 +139,8 @@ test('a device the gateway is connecting reads "connecting" in the sheet and on 
     T.ok(!!sc && sc.querySelector('button') && sc.querySelector('button').disabled, 'its join is not offered twice');
     devicesFrame({ devices: state.devices, connectionStatus: { phase: 'ready' } });
     T.ok(T.el('#cgScale').classList.contains('ing'), 'the scale glyph says connecting');
-    T.ok(T.el('#cgThermo').classList.contains('ing'), 'and the thermometer’s');
+    T.eq(T.el('#cgThermo'),null,'no thermometer status in brewing-only header');
+    T.ok(!T.el('#cgScale').classList.contains('up'),'connecting is not a green connected light');
     T.eq(I18N.ko.connStConnecting, '연결 중', 'ko');
     T.eq(I18N.en.connStConnecting, 'Connecting', 'en');
   });
