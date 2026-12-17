@@ -4,6 +4,9 @@ This repository is an independently maintained fork of SongPaul/liquid-aqua-skin
 Before changing runtime code or syncing upstream, read `CUSTOMIZATIONS.zh-CN.md`
 and `README.zh-CN.md`. The customization register is the durable source of the
 user's requirements and records known limitations; keep it current.
+Read its pending next-release requirements too: C10 removes the three fixed
+grinder-plugin recommendations (MT80, xBloom Studio, E64 WS) on the next upstream
+sync. This is recorded work, not an already implemented or released feature.
 
 - Maintain `feat/simplified-chinese` in `ethan-yangcheng/liquid-aqua-skin`.
   Do not switch the installation/update source back to upstream or open/reopen
