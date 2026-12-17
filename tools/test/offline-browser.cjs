@@ -62,6 +62,10 @@ const profile={title:'Offline test',target_weight:40,steps:[{name:'Extract',pump
      await page.evaluate(()=>{bdFixture('esp',false);});
      await page.locator('#cgScale img').evaluate(img=>img.decode());
      await page.locator('#btnConnect').screenshot({path:path.join(out,'devices-offline.png')});
+     await page.locator('#btnSettings').screenshot({path:path.join(out,'settings-gear.png')});
+     await page.evaluate(()=>document.body.classList.add('night'));
+     await page.locator('#btnSettings').screenshot({path:path.join(out,'settings-gear-night.png')});
+     await page.evaluate(()=>document.body.classList.remove('night'));
      await page.evaluate(()=>{bdFixture('esp',true);renderConnModal();document.getElementById('connOverlay').classList.add('show');ovSync();});
      await page.waitForTimeout(400);
      await page.locator('#connOverlay .modal').screenshot({path:path.join(out,'devices-sheet.png')});

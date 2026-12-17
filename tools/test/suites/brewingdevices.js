@@ -120,3 +120,13 @@ test('a connected primary beats an old disconnected primary when selecting the s
  T.ok(T.el('#cgScale img').src.indexOf('timemore-esp.png')>=0,'actual ESP photo wins');
  prefs.dosingScaleId=BD_ESP;T.eq(brewScaleOf(state.devices).id,BD_ESP,'obsolete dosing preference cannot exclude a primary scale');
 });});
+
+test('settings uses the large local gear image and still opens the settings page',function(T){
+ var b=T.el('#btnSettings'),img=b.querySelector('img');
+ T.ok(!!img,'real image instead of text glyph');T.eq(b.getAttribute('aria-label'),t('settings'),'localized accessible name');
+ T.eq(T.css(img,'width'),'36px','larger image');T.eq(T.css(img,'height'),'36px','square icon');
+ return img.decode().then(function(){
+  T.ok(img.naturalWidth>0&&img.naturalWidth<=128,'small local asset loaded');
+  b.click();T.ok(T.el('#settingsPage').classList.contains('show'),'settings opens normally');closeSettingsPage();
+ });
+});

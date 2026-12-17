@@ -17,3 +17,7 @@
 @media(max-width:600px){#connOverlay .cn-grid.brew-only{grid-template-columns:minmax(0,1fr)}}
 
 #connOverlay .cn-modal{width:min(800px,calc(100vw - 48px))}
+
+/* A larger satin-metal settings icon, within the existing touch target. */
+#btnSettings img{width:36px;height:36px;display:block;object-fit:contain;pointer-events:none}
+body.night #btnSettings img{filter:brightness(1.18)}
