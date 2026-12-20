@@ -13995,7 +13995,7 @@ function syncAfcRow(){
   var h=afcLineHtml(_afc,editing&&editing.profile&&editing.profile.title);
   el.hidden=!h; el.innerHTML=h; }
 function afcWrites(s){ return !!s&&(afcIsV2(s)?s.calibrationWritesAllowed===true:!!(s.plugin&&s.plugin.enabled&&!s.plugin.dryRun)); }
-function afcV2Machine(s){ var m=s.machines['s:'+(s.expectedSerial||'')]; return (m&&typeof m==='object')?m:null; }
+function afcV2Machine(s){ var serial=(s.target&&s.target.serial)||s.expectedSerial||''; var m=s.machines['s:'+serial]; return (m&&typeof m==='object')?m:null; }
 function afcV2Learned(m,title){
   var v=null;
   Object.keys(m.programs||{}).forEach(function(k){
@@ -14009,8 +14009,13 @@ function afcV2Line(s,title){
   var isManual=typeof manual==='number'&&manual>0;
   var cur=isManual?manual:(m?afcV2Learned(m,title):null);
   var note, tag=isManual?t('afcTagManual'):t('afcTagAuto');
+  if(s.profile&&s.profile.title===title){
+    isManual=s.profile.mode==='manual'; tag=t(isManual?'afcTagManual':'afcTagAuto');
+    var record=m&&m.programs&&m.programs[s.profile.key];
+    cur=isManual?s.profile.manualValue:(record&&record.applied>0?record.applied:null);
+  }
   if(!s.enabled){ note=t('afcOff'); tag=t('afcTagOff'); }
-  else if(!s.expectedSerial){ note=t('afcNoSerial'); tag=t('afcTagOff'); }
+  else if(!((s.target&&s.target.serial)||s.expectedSerial)){ note=t('afcNoSerial'); tag=t('afcTagOff'); }
   else if(!s.calibrationWritesAllowed){ note=t('afcPaused'); tag=t('afcTagPaused'); }
   else note=isManual?t('afcManualNote'):cur?t('afcAutoNote'):t('afcAutoNone');
   return {cur:cur,tag:tag,note:note}; }
@@ -14021,7 +14026,7 @@ function afcCurrentFor(s,title){
   var m=s.machine||{}, active=s.profile&&s.profile.activeTitle===title;
   return active&&isFinite(m.currentMultiplier)&&m.currentMultiplier>0?+m.currentMultiplier:null; }
 function afcChangedNumber(v){ return isFinite(v)?'×'+(+v).toFixed(3):'—'; }
-function closeAfcChangeNotice(){ var o=document.getElementById('afcChangeOverlay'); if(o) o.classList.remove('show'); }
+function closeAfcChangeNotice(){ var o=document.getElementById('afcChangeOverlay'); if(o) o.classList.remove('show'); ovSync(); }
 function openAfcChangeNotice(title,before,after){
   var o=document.getElementById('afcChangeOverlay'); if(!o) return;
   var set=function(id,key){ var e=document.getElementById(id); if(e) e.textContent=t(key); };
@@ -14030,20 +14035,34 @@ function openAfcChangeNotice(title,before,after){
   var a=document.getElementById('afcChangeOld'); if(a) a.textContent=afcChangedNumber(before);
   var b=document.getElementById('afcChangeNew'); if(b) b.textContent=afcChangedNumber(after);
   var d=document.getElementById('afcChangeDesc'); if(d) d.textContent=t('afcChangedDesc');
-  o.classList.add('show');
+  o.classList.add('show'); ovSync();
+}
+var _afcNoticeToken=0, _afcNoticeSeen={};
+function afcVerifiedShotChange(s,id){
+  if(!afcIsV2(s)||!Array.isArray(s.decisions)) return null;
+  return s.decisions.filter(function(d){return d&&d.reason==='applied_verified'&&d.kind==='learning'&&d.shotId===id
+    &&typeof d.previous==='number'&&isFinite(d.previous)&&d.previous>0
+    &&typeof d.applied==='number'&&isFinite(d.applied)&&d.applied>0
+    &&Math.abs(d.applied-d.previous)>=0.0005;})[0]||null;
 }
 function afcCheckShotChange(shot){
-  if(!shot||!fcalAfcOn||!fcalAfcOn()) return;
-  var title=fcalProfileTitle(shot), before=fcalRecorded(shot), tries=0;
-  if(!title||before==null) return;
+  if(!shot||!shot.id||_afcNoticeSeen[shot.id]) return Promise.resolve();
+  var title=fcalProfileTitle(shot), token=++_afcNoticeToken, start=state.shotStart, deadline=Date.now()+30000;
+  if(!title) return Promise.resolve();
+  function valid(){return token===_afcNoticeToken&&state.shotStart===start&&!state.shotRunning&&!_asleep;}
+  function again(){if(valid()&&Date.now()<deadline) return new Promise(function(r){setTimeout(r,1000);}).then(read);}
   function read(){
+    if(!valid()) return Promise.resolve();
     return api('GET','/api/v1/plugins/'+AFC_ID+'/status',null,4000).then(function(s){
-      var after=afcCurrentFor(s,title);
-      if(after!=null&&Math.abs(after-before)>=0.0005){ openAfcChangeNotice(title,before,after); afcLoad(); return; }
-      if(++tries<3) return new Promise(function(r){setTimeout(r,900);}).then(read);
-    }).catch(function(){});
+      if(!valid()) return;
+      _afc=(s&&s.plugin&&(s.schemaVersion===1||afcIsV2(s)))?s:null; syncAfcRow();
+      var change=afcVerifiedShotChange(s,shot.id);
+      if(change){_afcNoticeSeen[shot.id]=true; openAfcChangeNotice(title,change.previous,change.applied); return;}
+      if(!s||!s.enabled||s.held||s.stopped) return;
+      return again();
+    },function(e){if(e&&e.status===404) return; return again();});
   }
-  setTimeout(read,700);
+  return read();
 }
 function afcLineHtml(s,title){
   if(!s||!s.plugin) return '';

@@ -10,7 +10,7 @@
 | 自己的仓库 | `ethan-yangcheng/liquid-aqua-skin`，本地 remote：`origin` |
 | 长期维护分支 | `feat/simplified-chinese` |
 | 已合入上游基线 | v1.261.1，`4914793` |
-| 当前定制版本 | `1.261.1-zh.3`（仅小状态灯，36px 金属质感设置齿轮） |
+| 当前定制版本 | `1.261.1-zh.5`（兼容 AFC 2.1.1 的已验证校准变更提示） |
 | 上次同步与步进修复 | `e383b5c` |
 | 安装方式 | GitHub Branch，自己的仓库 + `feat/simplified-chinese` |
 
@@ -147,6 +147,15 @@
 - 验证：`brewingdevices` 浏览器套件覆盖图片选择、实际 WebSocket 状态、暗灯/绿灯、旧偏好、设置移除、辅助秤避让和新旧 primary 记录；`connretry`、`pluginscale` 按新设备范围更新，不再断言已被用户取消的辅助秤功能。
 
 ## 尚未解决的目标与验证边界
+
+### C12：自动校准实际变更提示（2026-12-20）
+
+- Auto Flow Calibration 独立安装；皮肤仅查询状态，不能自动开启或代替插件写入机器。
+- 兼容 2.1.1 的 `target.serial` 与当前 `profile.key/mode/manualValue`，保留旧 `expectedSerial` 读取。
+- 冷启动无需先打开编辑页；萃取结束主动查询，最多等待 30 秒，临时错误重试，插件关闭/暂停则停止。
+- 仅针对当前 shotId 的 `applied_verified`、`kind:learning`、有效且实际变化的 previous/applied 值弹窗，每杯最多一次。不把 target 预测值当作已写入；不提示手动调整、其他杯或仅按同名曲线匹配的结果。
+- 新一杯或休眠后不弹出过期提示。皮肤不发送额外校准写入或更改 Auto/Manual 模式。
+- 验证：`tools/test/afc-notice.cjs` 覆盖冷启动、延迟成功、无变化、其他杯、手动、重复通知、新杯取消、临时错误与关闭。浏览器 `afcnotice` 验证本地化、值显示和关闭。Android 实机尚待验证。
 
 用户希望长时间休眠后直接回到皮肤，不出现 Decaid 完整初始化和重新连接设备。目前 C03 只改皮肤控制流程，没有修改 Decaid 的 Android 生命周期、10 分钟后台页面卸载策略或系统内存管理，不能宣称整应用重启已修复。
 

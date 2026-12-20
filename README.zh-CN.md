@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.4**。
+本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.5**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -20,6 +20,8 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 沿用 `liquid-aqua` 皮肤 ID，更新现有 Liquid Aqua，不额外创建一份皮肤。之后的中文更新与修复统一维护在 `feat/simplified-chinese` 分支；更新需要先由维护者同步并测试，不会自动跟随上游。
 
 ## 本次更新
+
+- **1.261.1-zh.5**：兼容 Auto Flow Calibration 2.1.1 的 `target.serial`、当前曲线 key 和模式字段。结束萃取主动查询状态，最多等待 30 秒并重试临时错误；只根据本杯 `applied_verified` 的 learning 记录显示实际写入前后值，每杯最多一次。新萃取或休眠取消检查。插件须单独安装、开启并使用 Auto 模式；皮肤不执行或代替自动校准。
 
 - **1.261.1-zh.4**：萃取结束后仅在 Auto Flow Calibration 实际改变当前曲线校准值时弹窗显示调整前后的倍数；无变化时不打扰。
 - **1.261.1-zh.3**：设置按钮改用 36px 金属质感齿轮透明图片，兼容浅色/深色背景；继续保留设备区仅显示小状态灯的修订。
