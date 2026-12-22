@@ -1,0 +1,16 @@
+/* Original lightweight material study; no third-party component code. */
+body{background:radial-gradient(ellipse at 12% 0%,#fcfcf9 0,transparent 50%),#e9ece5}
+.panel{background:linear-gradient(145deg,#fefefa,#f6f8f1);border-color:#d4dbcc;box-shadow:inset 0 1px 0 #fff,0 3px 6px #30431c04,0 14px 32px -24px #293b2440}
+.telemetry{background:linear-gradient(120deg,#ffffffb0,#f3f5ed),repeating-linear-gradient(0deg,#d4d9cf15 0 1px,#fff0 1px 3px);box-shadow:inset 0 1px #fff,0 2px 5px #26342108}
+.telemetry .value{background:linear-gradient(125deg,#e8ede280,#f8faf2);padding:15px 12px 12px;margin:12px -5px 14px;border-radius:10px;border:1px solid #dfe5d6;box-shadow:inset 0 1px 3px #374b2310,0 1px 0 #fff}
+.value b{text-shadow:0 1px 0 #fff}.metric+.metric{border-left-color:#d8dfce}
+.stepper{gap:12px}.stepper button{width:44px;height:38px;background:linear-gradient(#fff,#e8eddf);box-shadow:inset 0 1px #fff,0 2px 2px #27351c0a;transition:box-shadow .15s,transform .15s,border-color .15s}
+.stepper button:hover{border-color:#a0b38d;box-shadow:inset 0 1px #fff,0 3px 7px #34491d12}.stepper button:active{box-shadow:inset 0 2px 3px #243e231c;transform:translateY(1px)}
+.start{position:relative;overflow:hidden;background:linear-gradient(115deg,#617053,#354a2e);border-color:#45583a;box-shadow:inset 0 1px #b0c09b88,inset 0 -1px #14280e70,0 3px 6px #263d2824;transition:box-shadow .2s,background .2s}
+.start:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 3px);pointer-events:none}.start:hover{box-shadow:inset 0 1px #c0d2ad,0 5px 12px #263d2830}
+.device,.icon{border-color:#cfd8c6;background:linear-gradient(145deg,#fff,#e2e8da);box-shadow:inset 0 1px #fff,0 2px 3px #293c200a}
+.seg{box-shadow:inset 0 1px 2px #2137110c}.seg button{transition:background .2s,box-shadow .2s}.seg button.active{background:linear-gradient(#fff,#f5f8ee);box-shadow:0 1px 2px #34462b16,inset 0 1px white}
+.profile-nav{background:linear-gradient(#fff,#edf2e4);box-shadow:inset 0 1px white,0 2px 2px #293d1b08}
+.chart{touch-action:pan-y}.chart .curve{transition:opacity .2s}.chart .cursor{stroke:#8c9d7e;stroke-width:1;stroke-dasharray:3 3;pointer-events:none}.chart .readout{fill:#3d5033;font-size:11px}.chart .readout-bg{fill:#f9fcf2;stroke:#d4deca;rx:7;filter:drop-shadow(0 3px 4px #24331912)}
+.sheet{animation:sheet-in .2s ease-out}@keyframes sheet-in{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
