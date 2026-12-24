@@ -2,6 +2,7 @@
 // static skin server (SKIN_PREVIEW_URL, default http://127.0.0.1:4179).
 'use strict';
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+const previewBase=process.env.SKIN_PREVIEW_URL||'http://127.0.0.1:4179';
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{})});
  try{
@@ -10,7 +11,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',route=>{
    const u=new URL(route.request().url());
-   if(u.port==='4179') return route.continue();
+   if(u.origin===previewBase&&!u.pathname.startsWith('/api/')&&!u.pathname.startsWith('/ws/')) return route.continue();
    // No request ever reaches a coffee machine or an external API.
    const p=u.pathname;
    let body={};
@@ -62,7 +63,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
    return result;
   });
   assert.ok(dotCheck.loaded&&dotCheck.large.includes('Liquid Dot Numbers'));
-  assert.ok(!dotCheck.small.includes('Liquid Dot Numbers')&&!dotCheck.unit.includes('Liquid Dot Numbers'));
+  assert.ok(dotCheck.small.includes('Liquid Dot Numbers Heavy')&&!dotCheck.unit.includes('Liquid Dot Numbers'));
+  assert.equal(metrics['.brand .hdr-clock'].size,'30px');
   assert.ok(!dotCheck.smallDynamic&&dotCheck.largeDynamic&&!dotCheck.shrunk);
   assert.ok(dotCheck.equalDigits&&dotCheck.dotsHaveInk,'valid visible font with stable digit widths');
   const exceptions=await page.evaluate(()=>{
@@ -104,15 +106,17 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   await page.screenshot({path:'output/playwright/zh-restored-main.png'});
   await page.locator('#recipeNormal').screenshot({path:'output/playwright/dot-recipe-preview.png'});
   await page.locator('#btnShot').screenshot({path:'output/playwright/dot-header-preview.png'});
+  await page.waitForTimeout(350);
   const profiles=await page.evaluate(async()=>{
    function profile(id,title){return {id,profile:{title,steps:[{name:'萃取',pump:'pressure',pressure:6,flow:2,temperature:92,seconds:30,transition:'fast'}]}};}
    const out=[];
    for(const p of [profile('a','A'),profile('b','B'),profile('new','New')]){
-    curProfileObj=p;await refreshSelectedProfileGraph();_drawChartNow();drawTempChart();
+    curProfileObj=p;await refreshSelectedProfileGraph(true);_drawChartNow();drawTempChart();
     out.push({title:p.profile.title,mode:_profileGraphMode,p:chart.pressure.slice(),max:extractionYMax(),label:document.getElementById('chartTitle').textContent});
    }
    return out;
   });
+  console.log('Profile history fixtures:',JSON.stringify(profiles));
   assert.equal(profiles[0].mode,'recorded');assert.equal(profiles[0].p[1],6);
   assert.equal(profiles[1].mode,'recorded');assert.equal(profiles[1].p[1],11);assert.equal(profiles[1].max,12);
   assert.equal(profiles[2].mode,'preview');assert.equal(profiles[2].max,10);
@@ -163,7 +167,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   const inline=fs.readFileSync(path.join(__dirname,'harness.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'suites/chartfx.js'),'utf8');
   const html=fs.readFileSync(path.join(root,'index.html'),'utf8').replace('</body>','<script>'+inline+'</script></body>');
   await page.route('**/chart-regression.html',route=>route.fulfill({status:200,contentType:'text/html',body:html}));
-  await page.goto('http://127.0.0.1:4179/chart-regression.html');
+  await page.goto(previewBase+'/chart-regression.html');
   await page.waitForSelector('#__test',{state:'attached',timeout:20000});
   const report=await page.locator('#__test').textContent();
   console.log(report);

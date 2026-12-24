@@ -136,3 +136,21 @@ suites remain reference material for the upstream feature scope.
 than expecting auxiliary holds or thermometer sections in the device sheet.
 Set `DEVICE_PREVIEWS=1` to capture ESP/Bookoo/offline header states and the
 connection sheet under `output/playwright/` using synthetic devices.
+
+### Hi-Fi release audit (1.261.1-zh.6)
+
+`TEST_THEMES=light,dark` runs each offline suite in both themes; the default
+remains light. For a visual audit, run `hifi-audit.cjs` with Playwright available,
+`CHROME_PATH` if needed, and a local server selected by `SKIN_PREVIEW_URL`
+(default port 4186). It captures 98 populated page states across light/dark,
+1280px landscape, 820px portrait and 390px phone layouts, checking overflow,
+navigation and page exceptions. All API requests and WebSockets are synthetic.
+Screenshots and report are saved to `output/playwright/hifi-audit/`.
+
+`component-preview.cjs` (local port 4186) checks actual computed key shadows,
+compact/static versus equal-width/live numerals, unit sizes, label containment,
+tag shape, matching favourite/list key dimensions and flat clock SVG. It captures
+the final main screens and selected supporting pages. `zh-chart-browser.cjs`
+additionally checks the 15px numeric-font threshold, profile history fallback
+and live 10/12 axes. These browser checks do not validate Android lifecycle or
+physical BLE/flow calibration.

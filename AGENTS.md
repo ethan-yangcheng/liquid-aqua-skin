@@ -48,4 +48,9 @@ registration/sync when merging upstream. Preserve historical data. Run the
   Chinese README consistent. Documentation-only commits need no version bump.
 - Distinguish offline tests from Android/Bookoo/ESP hardware validation. Do not claim
   the skin prevents Android process eviction or fixes whole-app Decaid restarts.
+- Preserve C13: the approved Hi-Fi light/dark finish, recessed enclosures, raised
+  controls, flat gear/clock SVGs, confirmed-state sleep toggle and segmented battery.
+  Bundle component-finish.css, hifi-finish.css and dot-numbers-compact.woff in the
+  offline cache. Static numerals use compact 1; live readings retain equal-width
+  heavy dots. Run hifi-audit.cjs and component-preview.cjs for visual changes.
 - Preserve user edits and credentials; do not print API keys or device secrets.

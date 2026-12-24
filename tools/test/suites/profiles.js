@@ -322,6 +322,9 @@ test('each profile restores its own default or remembered yield', function (T) {
   var real = api, was = { i: settings.doseIn, o: settings.doseOut, py: prefs.profileYields }, shots = 0, puts = [];
   api = function (m, path, body) {
     if (m === 'GET' && path.indexOf('/api/v1/shots') === 0) {
+      // C08 may read this profile's graph; it must not restore recipe values
+      // from an unfiltered/global last-shot lookup.
+      if(path.indexOf('profileTitle=')>=0) return Promise.resolve({items:[]});
       shots++;
       return Promise.resolve({ items: [{ id: 's1', timestamp: new Date().toISOString(),
         workflow: { profile: { title: 'Ratio Test' }, context: { targetDoseWeight: 20, targetYield: 50 } } }] });
@@ -355,6 +358,7 @@ test('using a profile from the editor asks nothing about its last shot', functio
   var real = api, shots = 0, p = anotherProfile();
   api = function (m, path) {
     if (m === 'GET' && path.indexOf('/api/v1/shots') === 0) {
+      if(path.indexOf('profileTitle=')>=0) return Promise.resolve({items:[]});
       shots++;
       return Promise.resolve({ items: [{ id: 's1', timestamp: new Date().toISOString(),
         workflow: { profile: { title: p.profile.title }, context: { targetDoseWeight: 20, targetYield: 50 } } }] });

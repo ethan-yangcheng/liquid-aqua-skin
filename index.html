@@ -11605,7 +11605,12 @@ function setDoseIn(v){
 function adjust(key,delta){
   if(key!=='doseOut'&&lockedSay()) return;
   if(key==='doseIn'){ setDoseIn(settings.doseIn+delta); rememberProfileYield(); syncRecipe(); pushRecipe(); return; }
-  settings[key]=parseFloat((settings[key]+delta).toFixed(1)); if(key==='doseOut') settings.doseOut=clampYield(settings.doseOut); rememberProfileYield(); syncRecipe(); pushRecipe(); }
+  var next=settings[key]+delta;
+  if(key==='doseOut'&&Math.abs(delta)===0.5){
+    var ticks=settings[key]*2;
+    next=(delta>0?Math.floor(ticks+1e-7)+1:Math.ceil(ticks-1e-7)-1)/2;
+  }
+  settings[key]=parseFloat(next.toFixed(1)); if(key==='doseOut') settings.doseOut=clampYield(settings.doseOut); rememberProfileYield(); syncRecipe(); pushRecipe(); }
 // Adjust the ratio directly -> recompute yield from current dose.
 // Stepping the ratio lands on a ratio worth stepping to: a yield set by hand
 // leaves 2.01, and one press of + should give 2.1, not 2.11.
@@ -14070,10 +14075,13 @@ function afcCheckShotChange(shot){
   if(!shot||!shot.id||_afcNoticeSeen[shot.id]) return Promise.resolve();
   var title=fcalProfileTitle(shot), token=++_afcNoticeToken, start=state.shotStart, deadline=Date.now()+30000;
   if(!title) return Promise.resolve();
-  function valid(){return token===_afcNoticeToken&&state.shotStart===start&&!state.shotRunning&&!_asleep;}
+  function valid(){return token===_afcNoticeToken&&state.shotStart===start&&!_asleep;}
   function again(){if(valid()&&Date.now()<deadline) return new Promise(function(r){setTimeout(r,1000);}).then(read);}
   function read(){
     if(!valid()) return Promise.resolve();
+    // The shot feed can finish before the last machine snapshot arrives.
+    // Wait for this same pull to become idle; a new pull cancels via shotStart.
+    if(state.shotRunning) return again();
     return api('GET','/api/v1/plugins/'+AFC_ID+'/status',null,4000).then(function(s){
       if(!valid()) return;
       _afc=(s&&s.plugin&&(s.schemaVersion===1||afcIsV2(s)))?s:null; syncAfcRow();
@@ -17717,7 +17725,8 @@ function epScrollRowIntoView(i){
   var wb=w.getBoundingClientRect(), rb=tr.getBoundingClientRect();
   if(rb.top<wb.top) w.scrollTop-=(wb.top-rb.top)+4;
   else if(rb.bottom>wb.bottom) w.scrollTop+=(rb.bottom-wb.bottom)+4; }
-function drawEditCurve(){ var canvas=document.getElementById('epCurve'); if(!canvas) return;
+function drawEditCurve(){ var canvas=document.getElementById('epCurve'); if(!canvas||!editing||!editing.profile) return;
+  var face=getComputedStyle(document.body), editAccent=face.getPropertyValue('--accent').trim(), editMuted=face.getPropertyValue('--ink-mute').trim();
   var dpr=window.devicePixelRatio||1; var r=canvas.getBoundingClientRect(); if(r.width===0){ r={width:canvas.width||400,height:200}; }
   canvas.width=r.width*dpr; canvas.height=r.height*dpr; var ctx=canvas.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); var W=r.width,H=r.height; ctx.clearRect(0,0,W,H);
   var steps=editing.profile.steps||[]; var total=0; steps.forEach(function(s){ total+=Math.max(s.seconds||0,0.5); }); if(total<=0) return;
@@ -17732,9 +17741,9 @@ function drawEditCurve(){ var canvas=document.getElementById('epCurve'); if(!can
   var tAcc=0;
   steps.forEach(function(s,i){ var dur=Math.max(s.seconds||0,0.5);
     var x0=PADL+(tAcc/total)*PW, x1=PADL+((tAcc+dur)/total)*PW;
-    if(i===epStepIdx){ ctx.fillStyle='rgba(99,102,241,.1)'; ctx.fillRect(x0,0,x1-x0,H); }
-    ctx.strokeStyle='rgba(139,92,246,.22)'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle=i===epStepIdx?'#6366f1':'#a8a5c4'; ctx.font='600 11px Inter,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(String(i+1),(x0+x1)/2,4);
+    if(i===epStepIdx){ ctx.fillStyle=face.getPropertyValue('--la-accent-soft').trim(); ctx.fillRect(x0,0,x1-x0,H); }
+    ctx.strokeStyle=face.getPropertyValue('--la-accent-line').trim(); ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle=i===epStepIdx?editAccent:editMuted; ctx.font='600 11px Inter,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(String(i+1),(x0+x1)/2,4);
     tAcc+=dur; });
   // curve
   var sim=simulateProfile(editing.profile); if(sim.pts.length<2) return;
@@ -17749,7 +17758,7 @@ function drawEditCurve(){ var canvas=document.getElementById('epCurve'); if(!can
   // time scale, and what is there now steps back a little
   if(epGhost) ctx.globalAlpha=.55;
   draw('temp','#f97316',TMAX,null,[4,4]);
-  draw('p','#6366f1',PMAX,'rgba(99,102,241,.15)'); draw('f','#38bdf8',PMAX,null);
+  draw('p',editAccent,PMAX,face.getPropertyValue('--la-accent-soft').trim()); draw('f','#38bdf8',PMAX,null);
   ctx.globalAlpha=1;
   if(epGhost){ var gs=simulateProfile(epGhost.profile);
     function ghost(field,color,w){ ctx.save(); ctx.setLineDash([6,5]); ctx.lineCap='round'; ctx.beginPath();
@@ -17760,7 +17769,7 @@ function drawEditCurve(){ var canvas=document.getElementById('epCurve'); if(!can
   epCurveKey();
   ctx.font='600 10px Inter,sans-serif'; ctx.textBaseline='middle';
   // left: bar and ml/s, which the profile is drawn in
-  ctx.fillStyle=night?'#9b98bb':'#6b6890'; ctx.textAlign='right';
+  ctx.fillStyle=editMuted; ctx.textAlign='right';
   for(var li=0;li<=3;li++){ var ly=6+(li/3)*(H-12); ctx.fillText(String(Math.round(PMAX-(li/3)*PMAX)),PADL-4,ly); }
   // right: the temperature the steps are held at
   ctx.fillStyle='#c2620b'; ctx.textAlign='left';

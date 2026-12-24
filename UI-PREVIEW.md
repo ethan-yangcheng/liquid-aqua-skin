@@ -13,7 +13,8 @@ reproduction added. The supplied images are visual references only.
 
 Both theme captures: `output/playwright/hifi-light-main.png` and
 `output/playwright/hifi-dark-main.png`, using synthetic data and intercepted
-gateway traffic. This experimental branch is not a published skin release.
+gateway traffic. The user approved this direction for release 1.261.1-zh.6;
+the maintained installation branch remains feat/simplified-chinese.
 
 Latest component refinement: all main enclosures and device photo holder use
 the same recessed shadow. Device word label is hidden while accessible device
@@ -25,7 +26,7 @@ indicator; the older metal PNG is kept as an unused asset for history.
 Browser device suite follows these new user requirements, testing the flat
 gear's actual settings entry and the toggle's awake/sleep/disconnect states.
 
-Header refinement: 23px local dot clock; device enclosure and workflow group
+Earlier header refinement (superseded by sizing correction below): 23px local dot clock; device enclosure and workflow group
 both 60px high. Battery is a horizontal silhouette with charge-proportional
 fill: <=20% red, 21–50% yellow, >50% green, including while charging. Charging
 bolt remains, numeric percentage is available through accessible label/title.
@@ -81,7 +82,8 @@ it is not the current direction and its styles are not loaded by `index.html`.
 
 Open `ui-preview.html` via a local static server. Independent interactive prototype,
 using synthetic readings, no gateway requests or machine commands. The released
-skin entry `index.html` and runtime assets are unchanged.
+skin uses the separate Hi-Fi runtime layer described above; this archived
+prototype is not included in the installation ZIP.
 
 Direction: cold aluminium, graphite recipe panel, restrained ice-blue accents,
 fine surface lines, inset and raised controls. Retains machine/scale photographs,
