@@ -35,7 +35,7 @@ def dot(pen, x, y, radius=39):
                      (x+radius*cos(b), y+radius*sin(b)))
     pen.closePath()
 
-def build(heavy=False):
+def build(heavy=False, compact=False):
     names={c: 'uni%04X' % ord(c) for c in GRIDS}
     order=['.notdef']+list(names.values())
     glyphs={'.notdef': TTGlyphPen(None).glyph()}
@@ -47,13 +47,15 @@ def build(heavy=False):
                 if on=='1': dot(pen,60+col*100,100+(6-row)*105,46 if heavy else 39)
         glyphs[names[c]]=pen.glyph()
         metrics[names[c]]=(200 if c=='.' else 240 if c==':' else 560,14 if heavy else 21)
+        if compact and c == '1':
+            metrics[names[c]] = (300, 21)
     fb=FontBuilder(1000,isTTF=True)
     fb.setupGlyphOrder(order)
     fb.setupCharacterMap({**{ord(c):n for c,n in names.items()},0x2212:names['-']})
     fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics(metrics)
     fb.setupHorizontalHeader(ascent=850,descent=-150)
-    family='Liquid Dot Numbers Heavy' if heavy else 'Liquid Dot Numbers'
+    family='Liquid Dot Numbers Compact' if compact else 'Liquid Dot Numbers Heavy' if heavy else 'Liquid Dot Numbers'
     fb.setupNameTable({'familyName':family,'styleName':'Regular',
         'uniqueFontIdentifier':family.replace(' ','')+'-1.0','fullName':family+' Regular',
         'psName':family.replace(' ','')+'-Regular','version':'Version 1.0',
@@ -67,10 +69,11 @@ def build(heavy=False):
     fb.font['head'].created=fb.font['head'].modified=3868732800
     fb.font.recalcTimestamp=False
     fb.font.flavor='woff'
-    out=Path(__file__).resolve().parents[1]/('dot-numbers-heavy.woff' if heavy else 'dot-numbers.woff')
+    out=Path(__file__).resolve().parents[1]/('dot-numbers-compact.woff' if compact else 'dot-numbers-heavy.woff' if heavy else 'dot-numbers.woff')
     fb.save(out)
     print(f'Built {out.name}: {out.stat().st_size} bytes')
 
 if __name__=='__main__':
     build()
     build(heavy=True)
+    build(compact=True)

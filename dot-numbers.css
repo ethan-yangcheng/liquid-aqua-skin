@@ -5,7 +5,12 @@
   font-display:swap;src:url('dot-numbers.woff') format('woff');
   unicode-range:U+002D-002E,U+0030-003A,U+2212;
 }
-.dot-number{font-family:'Liquid Dot Numbers',var(--dot-base-font,var(--font))!important;font-synthesis:none}
+@font-face{
+  font-family:'Liquid Dot Numbers Compact';font-style:normal;font-weight:100 900;
+  font-display:swap;src:url('dot-numbers-compact.woff') format('woff');
+  unicode-range:U+002D-002E,U+0030-003A,U+2212;
+}
+.dot-number{font-family:'Liquid Dot Numbers Compact',var(--dot-base-font,var(--font))!important;font-synthesis:none}
 .dot-number-small{font-family:var(--dot-base-font,var(--font))!important}
 @font-face{
   font-family:'Liquid Dot Numbers Heavy';font-style:normal;font-weight:100 900;

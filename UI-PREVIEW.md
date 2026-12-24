@@ -41,6 +41,16 @@ italic rendering. Battery increased to 56×30px, with five separate vertical bar
 unchanged. Removed header charging bolt from DOM and label. Recipe square keys
 are now 30×32px with the same raised finish; pressed state still sinks inward.
 
+Static dot numerals now use a separate compact face: only the advance of `1`
+changes (560→300 units); all other glyphs are identical. Existing heavy face
+for clock and main/monitor live readings retains equal advances. New font is
+in the core cache. Raised treatment now covers last-shot graph/log icons,
+profile list/favourite/filter controls and bean selection; profile cover has
+an explicit cast shadow. Shared page styles expanded to settings, beans,
+profile library, workflow and history panels, tabs, toggles and dialogs.
+Synthetic light/dark captures inspect settings, beans, profiles and history;
+this does not claim every populated state or external plugin iframe is themed.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer

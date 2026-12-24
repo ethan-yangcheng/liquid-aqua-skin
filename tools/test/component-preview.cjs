@@ -37,6 +37,20 @@ await p.evaluate(()=>{document.body.classList.add('night');drawChart();});
 await p.waitForTimeout(300);
 await p.screenshot({path:path.join(out,'hifi-dark-main.png'),fullPage:true});
 await p.locator('#recipeNormal').screenshot({path:path.join(out,'hifi-dark-controls.png')});
+for(const theme of ['light','dark']){
+ await p.evaluate(theme=>{document.body.classList.toggle('night',theme==='dark');},theme);
+ for(const [name,open] of [['settings','openSettingsPage'],['beans','openBeanModal'],['profiles','openEditPage'],['history','openShotLog']]){
+  await p.evaluate(open=>window[open](),open);await p.waitForTimeout(350);
+  await p.screenshot({path:path.join(out,'hifi-'+theme+'-'+name+'.png'),fullPage:true});
+  await p.evaluate(()=>{document.querySelectorAll('.editpage.show,.overlay.show').forEach(e=>e.classList.remove('show'));afterPageChange();});
+ }
+}
+await p.evaluate(async()=>{
+ await document.fonts.load('26px "Liquid Dot Numbers Compact"');
+ const c=document.createElement('canvas').getContext('2d');c.font='26px "Liquid Dot Numbers Compact"';
+ if(!(c.measureText('1').width<c.measureText('8').width))throw Error('Compact 1 spacing not applied');
+ c.font='30px "Liquid Dot Numbers Heavy"';if(Math.abs(c.measureText('1').width-c.measureText('8').width)>.01)throw Error('Live readings no longer fixed width');
+});
 await p.evaluate(()=>{document.body.classList.remove('night');document.querySelector('link[href="hifi-finish.css"]').disabled=true;drawChart();});
 await p.evaluate(()=>{document.querySelector('link[href="component-finish.css"]').disabled=true});
 await p.screenshot({path:path.join(out,'original-before-main.png'),fullPage:true});

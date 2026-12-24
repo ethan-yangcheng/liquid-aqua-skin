@@ -10,7 +10,7 @@
   function font(el){
     if(!numeric(el)){if(el.classList.contains('dot-number')||el.classList.contains('dot-number-small'))el.classList.remove('dot-number','dot-number-small');return;}
     var cs=getComputedStyle(el),use=parseFloat(cs.fontSize)>=MIN;
-    var base=cs.fontFamily.replace(/['"]?Liquid Dot Numbers(?: Heavy)?['"]?\s*,?\s*/g,'').trim()||'sans-serif';
+    var base=cs.fontFamily.replace(/['"]?Liquid Dot Numbers(?: Heavy| Compact)?['"]?\s*,?\s*/g,'').trim()||'sans-serif';
     if(el.style.getPropertyValue('--dot-base-font')!==base)el.style.setProperty('--dot-base-font',base);
     if(el.classList.contains('dot-number')!==use)el.classList.toggle('dot-number',use);
     if(el.classList.contains('dot-number-small')===use)el.classList.toggle('dot-number-small',!use);

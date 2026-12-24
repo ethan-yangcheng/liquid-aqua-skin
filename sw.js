@@ -10,6 +10,7 @@ var CORE = ['assets/ui/settings-gear.png', 'device-photos.css', 'assets/devices/
 
 CORE.push('component-finish.css');
 CORE.push('hifi-finish.css');
+CORE.push('dot-numbers-compact.woff');
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // One at a time: several adds at once on the same cache fall over each

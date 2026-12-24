@@ -145,3 +145,26 @@ html body .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn{backgroun
 html body .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn:active{transform:translateY(1px);box-shadow:inset 2px 2px 4px var(--hifi-shade),inset -2px -2px 4px var(--hifi-lit)}
 html body.no-fx .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn{box-shadow:none;transform:none}
 html body .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn{width:30px;min-width:30px;height:32px;min-height:32px;justify-self:center;align-self:center;border-radius:10px;font-size:18px}
+/* Remaining action surfaces, including last-shot tools and profile filters. */
+html body .app .list-btn,html body .app .cur-fav,html body .app .cc-tags button,html body .app #beanPick{
+ background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));
+ border:1px solid var(--hifi-lit);box-shadow:var(--hifi-raise),inset 0 1px var(--hifi-lit);
+}
+html body .app .cc-tags button.on,html body .app #beanPick{background-color:var(--la-primary);background-image:linear-gradient(155deg,#ffffff25,transparent);color:#fff5e7;box-shadow:4px 4px 9px var(--hifi-shade),-3px -3px 7px var(--hifi-lit),inset 0 1px #ffffff45}
+html body .app .list-btn:active,html body .app .cur-fav:active,html body .app .cc-tags button:active,html body .app #beanPick:active{transform:translateY(1px);box-shadow:var(--hifi-inset)}
+html body .app .album.loaded.center{box-shadow:0 0 0 2px var(--accent),7px 9px 15px var(--hifi-shade),-3px -3px 9px var(--hifi-lit)}
+/* Shared page surfaces: settings, beans, profiles, workflow and shot history. */
+html body .editpage{background:var(--la-page)}
+html body .editpage .glass,html body .editpage .sl-view,html body .editpage .sl-edit{background:var(--hifi-face);border-color:var(--finish-edge);border-radius:18px;box-shadow:var(--hifi-inset)}
+html body .editpage .ep-head{background:var(--hifi-face);border-color:var(--finish-edge)}
+html body .editpage :is(.ep-close,.sp-nav-item,.sp-tab,.bg-tab2,.bc-btn,.ep-tab,.bh-filter){background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));border-color:var(--finish-edge);color:var(--ink-soft);box-shadow:var(--hifi-raise)}
+html body .editpage :is(.sp-nav-item,.sp-tab,.bg-tab2,.ep-tab,.bh-filter).on{color:var(--accent);box-shadow:var(--hifi-inset);background:var(--hifi-face)}
+html body .editpage :is(.browse-card,.bg-card,.sl-ai,.ai-sug){background:var(--hifi-face);border-color:var(--finish-edge);box-shadow:inset 0 1px var(--hifi-lit),3px 4px 9px var(--finish-shadow)}
+html body .modal{border-color:var(--finish-edge);box-shadow:var(--hifi-raise),0 20px 60px var(--finish-shadow)}
+html body .modal-head{background:var(--hifi-face)}
+html body.no-fx .app :is(.list-btn,.cur-fav,.cc-tags button,#beanPick),html body.no-fx .editpage .glass{box-shadow:none!important}
+:root,body.night{--la-thumb:var(--hifi-top);--la-thumb-ink:var(--accent);--la-thumb-shadow:var(--hifi-raise)}
+html body .set-seg button[aria-checked="true"],html body .ep-pump-toggle button.on{background:var(--hifi-top);color:var(--accent);box-shadow:var(--hifi-raise)}
+html body .switch .track{background:var(--hifi-face);box-shadow:var(--hifi-inset)}
+html body .switch .track:before{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));box-shadow:2px 2px 5px var(--hifi-shade),-2px -2px 4px var(--hifi-lit);border:1px solid var(--hifi-lit);box-sizing:border-box}
+html body .switch input:checked+.track{background:var(--la-primary);box-shadow:inset 0 2px 4px var(--hifi-shade)}
