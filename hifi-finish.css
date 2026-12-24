@@ -1,0 +1,86 @@
+/* Hi-Fi material study from the user's light/dark radio references.
+   Same DOM, controls, type metrics and circular gauge geometry. */
+:root{
+ --accent:#b85636;--accent2:#a7663e;--accent3:#da7b42;
+ --ink:#302e2a;--ink-soft:#5b5750;--ink-mute:#787269;
+ --la-page:#e8e4dd;--la-surface:#eae6df;--la-well:#ded8ce;
+ --la-line:rgba(71,59,43,.12);--la-line-2:rgba(71,59,43,.2);
+ --la-accent-soft:rgba(192,87,45,.1);--la-accent-ink:#a94c2b;--la-accent-line:#bb7454;
+ --la-primary:#b65331;--la-focus:rgba(192,87,45,.3);
+ --sheet:#eae6df;--edge:rgba(75,63,48,.18);--field:#dfdad1;
+ --pane-line:rgba(75,63,48,.14);--ctl-face:#e6e1d9;--ctl-edge:rgba(75,63,48,.15);
+ --ctl-tint:#b65331;--ctl-on-face:#efeae2;--pane-face:#e0dacf;
+ --glass:#eae6df;--glass-hi:#f4f0e9;--glass-line:rgba(255,255,255,.5);
+ --finish-hi:rgba(255,255,255,.8);--finish-lo:rgba(102,88,67,.07);
+ --finish-edge:rgba(87,72,51,.12);--finish-shadow:rgba(91,76,54,.18);
+ --hifi-face:#e9e5de;--hifi-top:#f0ece5;--hifi-low:#dfd9cf;
+ --hifi-lit:rgba(255,255,255,.82);--hifi-shade:rgba(91,77,55,.24);
+ --hifi-raise:5px 5px 12px rgba(91,77,55,.2),-4px -4px 10px rgba(255,255,255,.75);
+ --hifi-inset:inset 4px 4px 9px rgba(91,77,55,.2),inset -4px -4px 9px rgba(255,255,255,.72);
+}
+body.night{
+ --accent:#ee8d43;--accent2:#f5b965;--accent3:#ef713f;
+ --ink:#eee6d7;--ink-soft:#c8c1b4;--ink-mute:#a7a196;
+ --la-page:#202126;--la-surface:#2b2c31;--la-well:#202126;
+ --la-line:rgba(255,241,213,.07);--la-line-2:rgba(255,241,213,.15);
+ --la-accent-soft:rgba(233,144,66,.13);--la-accent-ink:#f4b96e;--la-accent-line:#b77e42;
+ --la-primary:#b8642c;--la-focus:rgba(240,161,68,.35);
+ --sheet:#2b2c31;--edge:rgba(255,241,213,.15);--field:#232429;
+ --pane-line:rgba(255,241,213,.09);--ctl-face:#2e2f34;--ctl-edge:rgba(255,241,213,.12);
+ --ctl-tint:#bb652e;--ctl-on-face:#333439;--pane-face:#222328;
+ --glass:#2b2c31;--glass-hi:#34353a;--glass-line:rgba(255,255,255,.07);
+ --finish-hi:rgba(255,255,255,.055);--finish-lo:rgba(0,0,0,.13);
+ --finish-edge:rgba(255,240,219,.08);--finish-shadow:rgba(0,0,0,.35);
+ --hifi-face:#2b2c31;--hifi-top:#303137;--hifi-low:#25262b;
+ --hifi-lit:rgba(255,255,255,.055);--hifi-shade:rgba(0,0,0,.5);
+ --hifi-raise:5px 5px 12px rgba(0,0,0,.4),-3px -3px 9px rgba(255,255,255,.035);
+ --hifi-inset:inset 4px 4px 9px rgba(0,0,0,.5),inset -3px -3px 8px rgba(255,255,255,.045);
+}
+html body,html body.night{background:var(--la-page)}
+body::before,body.night::before{background:radial-gradient(ellipse at 30% 0,var(--hifi-lit),transparent 65%),var(--la-page)}
+body .app{--pane-gap:8px;padding:12px;background:var(--hifi-face);border-radius:28px;box-shadow:inset 1px 1px 2px var(--hifi-lit),inset -1px -1px 2px var(--hifi-shade),0 20px 45px var(--finish-shadow)}
+body .app .glass,body.night .app .glass{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face) 65%,var(--hifi-low));border-radius:18px;border:1px solid var(--finish-edge);box-shadow:inset 0 1px var(--hifi-lit)}
+body .app>header.glass{border:0;box-shadow:none;background:transparent}
+body .app .live-row{gap:8px}
+body .app .chart-card{background:var(--hifi-face);box-shadow:var(--hifi-inset);border:0;border-radius:18px}
+body .app .chart-canvas-wrap{border-radius:12px}
+body .app .tank-card{box-shadow:var(--hifi-inset);border:0}
+body .app .tank-card .water-bg{border-radius:18px;opacity:.35}
+body .app .recipe{box-shadow:var(--hifi-inset);border:0}
+body .app .recipe .dose-stack{background:none;box-shadow:none}
+body .app .recipe .ms-btn,body .ms-btn,body .icon-btn,body .m-btn:not(.primary),body .car-nav,body .preset-chip,body .browse-tab{
+ color:var(--ink-soft);background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face) 70%,var(--hifi-low));border:1px solid var(--finish-edge);box-shadow:var(--hifi-raise),inset 0 1px var(--hifi-lit);
+}
+body .app .recipe .ms-btn:active,body .ms-btn:active,body .icon-btn:active,body .m-btn:not(.primary):active,body .car-nav:active{box-shadow:var(--hifi-inset);transform:translateY(1px);color:var(--accent)}
+body .m-btn.primary,body .act-btn.start{background-color:var(--la-primary);background-image:linear-gradient(160deg,rgba(255,255,255,.2),transparent 70%);box-shadow:0 3px 8px var(--finish-shadow),inset 0 1px rgba(255,255,255,.25);color:#fff9f0}
+body .app #btnConnect{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));border:1px solid var(--finish-edge);box-shadow:var(--hifi-raise);border-radius:14px}
+body .hdr-group,body .hdr-aux,body .ep-pump-toggle,body .set-seg{background:var(--hifi-face);box-shadow:var(--hifi-inset);border-radius:18px}
+body .hdr-aux .act-btn{color:var(--ink-soft)}
+body .hdr-aux .act-btn .ab-sum{color:var(--ink-mute)}
+body .hdr-aux .act-btn.on{color:var(--accent)}
+body .hdr-aux .act-btn.active{color:#fff6e8;background-color:var(--la-primary)}
+body .set-seg button.on,body .browse-tab.on,body .preset-chip.on{color:var(--accent);background:var(--hifi-top);box-shadow:var(--hifi-raise)}
+body .app .live>.gauges{border-color:var(--pane-line)}
+body .app .gauge{background:radial-gradient(ellipse at 50% 70%,var(--hifi-top),var(--hifi-face) 60%,var(--hifi-low));box-shadow:inset 0 1px 3px var(--hifi-lit);border-radius:50% 50% 16px 16px}
+body.night .app .gauge{background:radial-gradient(ellipse at 50% 75%,#9d682e,#755025 60%,#493b2c);box-shadow:inset 3px 4px 10px #0007,inset -1px -1px 3px #e5b57426}
+body .app .gauge-val,body .app .gauge-val .u{color:var(--ink)}
+body.night .app .gauge-val,body.night .app .gauge-val .u{color:#fff0ce;text-shadow:0 0 12px #e4a34030}
+body .app .weight-row,body .app .timer-row{background:none}
+body .album.loaded.center,body.night .album.loaded.center{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent),var(--hifi-raise)}
+body .album{filter:saturate(.28) sepia(.3)}
+body .album .album-art{background:var(--hifi-face)}
+body .battery-pill{background:var(--hifi-low);box-shadow:var(--hifi-inset);color:var(--ink)}
+body .modal,body.night .editpage,body.night .ep-head{background:var(--la-surface)}
+body input:not([type="checkbox"]):not([type="range"]),body select,body textarea{background:var(--la-well);color:var(--ink);box-shadow:var(--hifi-inset)}
+body .slider-thumb,body input[type="range"]::-webkit-slider-thumb{background:var(--hifi-top);box-shadow:var(--hifi-raise)}
+body.no-fx .app,body.no-fx .app .glass,body.no-fx .app #btnConnect,body.no-fx .app .ms-btn,body.no-fx .hdr-group{box-shadow:none!important}
+/* Match the original flat-pane selectors in both themes. */
+html body .app .center>.glass,html body .app .live-row>.glass,html body .app .right>.glass{
+ border-radius:18px;border:1px solid var(--finish-edge);box-shadow:inset 0 1px var(--hifi-lit);
+}
+html body .app .center>.chart-card,html body .app .live-row>.tank-card,html body .app .right>.recipe{box-shadow:var(--hifi-inset);border:0}
+html body .app .recipe .ms-btn{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));box-shadow:var(--hifi-raise),inset 0 1px var(--hifi-lit);border-color:var(--finish-edge)}
+html body .app .recipe .ms-btn:active{box-shadow:var(--hifi-inset)}
+html body .hdr-aux .act-btn.start:not(.active){background:var(--hifi-top);color:var(--accent);box-shadow:var(--hifi-raise);border:1px solid var(--finish-edge)}
+html body .hdr-aux .act-btn.start:not(.active) .ab-sum{color:var(--ink-soft)}
+html body .batt{background:var(--hifi-low);box-shadow:var(--hifi-inset);border-color:var(--finish-edge)}

@@ -1,0 +1,31 @@
+/* Subtle component finish. Keep Liquid Aqua's layout, palette and type metrics. */
+:root{--finish-hi:rgba(255,255,255,.92);--finish-lo:rgba(82,72,140,.055);--finish-edge:rgba(75,65,140,.2);--finish-shadow:rgba(52,38,110,.09)}
+body.night{--finish-hi:rgba(255,255,255,.1);--finish-lo:rgba(0,0,0,.13);--finish-edge:rgba(195,184,255,.22);--finish-shadow:rgba(0,0,0,.25)}
+/* Raised satin keys: existing dimensions and native handlers stay intact. */
+body .app .recipe .ms-btn,body .ms-btn,body .icon-btn,body .m-btn:not(.primary),body .carousel-arrow{
+ background-color:var(--la-surface);background-image:linear-gradient(165deg,var(--finish-hi),transparent 52%,var(--finish-lo));
+ border-color:var(--finish-edge);box-shadow:inset 0 1px 0 var(--finish-hi),inset 0 -1px 0 var(--finish-lo),0 2px 3px var(--finish-shadow);
+ transition:box-shadow .14s ease,background-color .14s ease,transform .1s ease;
+}
+body .app .recipe .ms-btn:active,body .ms-btn:active,body .icon-btn:active,body .m-btn:not(.primary):active{
+ transform:translateY(1px);background-color:var(--la-well);box-shadow:inset 0 2px 4px var(--finish-shadow),0 1px 0 var(--finish-hi);
+}
+body .m-btn.primary{background-image:linear-gradient(170deg,rgba(255,255,255,.17),transparent 50%,rgba(0,0,0,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.12),0 3px 6px var(--finish-shadow)}
+body .m-btn.primary:active{box-shadow:inset 0 2px 4px rgba(0,0,0,.17);transform:translateY(1px)}
+/* A soft lavender device enclosure, with only the original small LEDs. */
+body .app #btnConnect{background-color:var(--la-accent-soft);background-image:linear-gradient(155deg,var(--finish-hi),transparent 48%,var(--finish-lo));border-color:var(--finish-edge);box-shadow:inset 0 1px 0 var(--finish-hi),0 2px 4px var(--finish-shadow)}
+body .app #btnConnect:active{transform:translateY(1px);box-shadow:inset 0 1px 3px var(--finish-shadow)}
+/* Stable selected tabs, inspired by fixed-width segmented controls. */
+body .set-seg,body .ep-pump-toggle{box-shadow:inset 0 1px 3px var(--finish-shadow);background-image:linear-gradient(var(--finish-lo),transparent)}
+body .set-seg button.on,body .set-seg button[aria-selected="true"],body .ep-pump-toggle button.on{
+ box-shadow:inset 0 1px 0 var(--finish-hi),0 2px 4px var(--finish-shadow);background-image:linear-gradient(var(--finish-hi),transparent);
+}
+body .hdr-group{box-shadow:inset 0 1px 2px var(--finish-shadow);background-image:linear-gradient(var(--finish-lo),transparent)}
+body .hdr-group .act-btn.active{box-shadow:inset 0 1px var(--finish-hi),0 2px 4px var(--finish-shadow)}
+/* Existing reading cells get a recessed surface, without moving labels/figures. */
+body .app .recipe .dose-stack{background-image:linear-gradient(180deg,var(--finish-lo),transparent 75%);box-shadow:inset 0 1px 0 var(--finish-lo);border-radius:8px}
+body input:not([type="checkbox"]):not([type="range"]),body select,body textarea{box-shadow:inset 0 1px 2px var(--finish-shadow),0 1px 0 var(--finish-hi)}
+body button:disabled{box-shadow:none!important;background-image:none!important}
+@media(hover:hover){body .ms-btn:not(:disabled):hover,body .icon-btn:not(:disabled):hover{border-color:var(--la-accent-line);box-shadow:inset 0 1px 0 var(--finish-hi),0 3px 7px var(--finish-shadow)}}
+@media(prefers-reduced-motion:reduce){body .ms-btn,body .icon-btn,body .m-btn{transition:none}}
+body.no-fx .ms-btn,body.no-fx .icon-btn,body.no-fx .m-btn,body.no-fx #btnConnect{background-image:none!important;box-shadow:none!important}

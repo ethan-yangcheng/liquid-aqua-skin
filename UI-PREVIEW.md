@@ -1,5 +1,37 @@
 # UI exploration — feat/ui-refinement
 
+## Current direction (user correction, 2026-12-22)
+
+Latest steering: user supplied two TONE 88.5 radio screenshots (light and dark).
+The active visual layer is now `hifi-finish.css`, after `component-finish.css`:
+warm ivory moulded surfaces, inset panels, raised keys; charcoal night mode
+with amber backlit circular gauges and warm white readings. Preserves original
+layout and gauge geometry, local photos/small LEDs, dot numerals and handlers.
+An 8px pane gap and 12px shell padding distinguish the moulded component edges.
+No frontend-design skill used for this revision. No audio or reference-image
+reproduction added. The supplied images are visual references only.
+
+Both theme captures: `output/playwright/hifi-light-main.png` and
+`output/playwright/hifi-dark-main.png`, using synthetic data and intercepted
+gateway traffic. This experimental branch is not a published skin release.
+
+The active experiment now uses the original `index.html` with only
+`component-finish.css` added. Preserve the original lavender palette, layout,
+Chinese typography, numeric sizes and round gauge geometry. The component layer
+adds subtle satin highlights, raised button edges, pressed states, selected-tab
+shadows and recessed recipe reading cells. Supports night and reduced motion;
+No Effects removes these additional finishes. No new framework or third-party
+component source. Included in service-worker core cache, no release published.
+
+References: Bencho filter chips (stable width and selection feedback), Jelly
+Tabs (selection treatment, without wobble), BoardUI component hierarchy and
+Transitions modal examples. `tools/test/component-preview.cjs` captures the
+original interface with fully intercepted synthetic gateway data, with and
+without the finish stylesheet. Screenshots are in `output/playwright`.
+
+The earlier separate cold-metal concept below is retained as an archived study;
+it is not the current direction and its styles are not loaded by `index.html`.
+
 Open `ui-preview.html` via a local static server. Independent interactive prototype,
 using synthetic readings, no gateway requests or machine commands. The released
 skin entry `index.html` and runtime assets are unchanged.
