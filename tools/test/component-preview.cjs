@@ -31,6 +31,9 @@ await p.evaluate(()=>{
  const tank=document.getElementById('tankCard').getBoundingClientRect();
  document.querySelectorAll('#tankCard .ht-l').forEach(e=>{if(e.getBoundingClientRect().right>tank.right-4)throw Error('Tank label clipped');});
  const tag=document.querySelector('.cc-tags .car-tag');if(tag&&getComputedStyle(tag).borderRadius!=='10px')throw Error('Tag radius');
+ const fav=document.querySelector('.cc-actions .cur-fav').getBoundingClientRect(),list=document.querySelector('.cc-actions .list-btn').getBoundingClientRect();
+ if(Math.abs(fav.width-list.width)>.1||Math.abs(fav.height-list.height)>.1)throw Error('Favourite/list size mismatch');
+ if(!document.querySelector('.timer-row svg.flat-clock'))throw Error('Flat clock icon missing');
 });
 const out=path.resolve('output/playwright');fs.mkdirSync(out,{recursive:true});
 await p.screenshot({path:path.join(out,'original-finish-main.png'),fullPage:true});

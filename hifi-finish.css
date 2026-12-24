@@ -178,3 +178,7 @@ html body .app .hdr-aux .ab-sum .header-unit{font-family:var(--font);font-size:1
 html body .app #tempBlock .th-wrap{align-items:flex-start;overflow:visible}
 html:lang(zh-Hans) body .app #tempBlock #brewTempUnit{align-self:flex-start;position:relative;top:1px;font-size:11px;line-height:1;margin-left:1px}
 html body .app .cc-tags .car-tag{border-radius:10px;min-height:32px;font-size:13px;padding:0 10px}
+html body .app .cc-actions{gap:7px}
+html body .app .cc-actions :is(.cur-fav,.list-btn){width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;box-sizing:border-box;padding:0;border-radius:12px;flex:none}
+html body .app .timer-row .lt-ico{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-soft)}
+html body .app .timer-row .flat-clock{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}

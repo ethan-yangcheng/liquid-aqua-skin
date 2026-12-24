@@ -57,6 +57,11 @@ units with a consistent 11px style; recipe temperature mark aligns to the top
 of its number; profile filter tags now 13px text, 10px radius and 32px minimum
 height. Synthetic preview checks unit sizing, label containment and tag radius.
 
+Favourite and profile-list keys now share the same 40×40px box, 12px radius
+and 7px gap. Timer emoji replaced by an original flat stroked SVG clock with
+the settings gear's 1.7px stroke and current theme ink. Preview verifies actual
+button box sizes and the clock SVG.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer
