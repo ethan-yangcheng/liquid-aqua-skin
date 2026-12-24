@@ -121,12 +121,21 @@ test('a connected primary beats an old disconnected primary when selecting the s
  prefs.dosingScaleId=BD_ESP;T.eq(brewScaleOf(state.devices).id,BD_ESP,'obsolete dosing preference cannot exclude a primary scale');
 });});
 
-test('settings uses the large local gear image and still opens the settings page',function(T){
- var b=T.el('#btnSettings'),img=b.querySelector('img');
- T.ok(!!img,'real image instead of text glyph');T.eq(b.getAttribute('aria-label'),t('settings'),'localized accessible name');
- T.eq(T.css(img,'width'),'36px','larger image');T.eq(T.css(img,'height'),'36px','square icon');
- return img.decode().then(function(){
-  T.ok(img.naturalWidth>0&&img.naturalWidth<=128,'small local asset loaded');
-  b.click();T.ok(T.el('#settingsPage').classList.contains('show'),'settings opens normally');closeSettingsPage();
- });
+test('settings uses a flat gear in a round tactile key and still opens settings',function(T){
+ var b=T.el('#btnSettings'),gear=b.querySelector('svg.flat-gear');
+ T.ok(!!gear,'flat vector gear');T.eq(b.querySelector('img'),null,'no dimensional image');
+ T.eq(b.getAttribute('aria-label'),t('settings'),'localized accessible name');
+ T.eq(T.css(b,'width'),'50px','touch target');T.eq(T.css(b,'borderRadius'),'50%','round key');
+ b.click();T.ok(T.el('#settingsPage').classList.contains('show'),'settings opens normally');closeSettingsPage();
+});
+test('sleep switch follows confirmed machine state and disconnect; device label is hidden',function(T){
+ var old={connected:state.connected,machine:state.machine};var b=T.el('#btnSleep');
+ try{state.connected=true;state.machine={state:'idle'};updateShotBtn();
+ T.ok(b.classList.contains('machine-awake'),'awake green');T.eq(b.getAttribute('aria-pressed'),'true','accessible state');
+ T.eq(getComputedStyle(b,'::after').width,'32px','physical switch thumb');
+ state.machine={state:'sleeping'};updateShotBtn();T.ok(!b.classList.contains('machine-awake'),'sleep off');
+ T.eq(b.getAttribute('aria-pressed'),'false','sleep accessible');
+ state.connected=false;state.machine={state:'idle'};updateShotBtn();T.ok(!b.classList.contains('machine-awake'),'disconnected off');T.ok(b.disabled,'disconnected disabled');
+ T.eq(T.css(T.el('#connLbl'),'display'),'none','no device word');
+ }finally{state.connected=old.connected;state.machine=old.machine;updateShotBtn();}
 });

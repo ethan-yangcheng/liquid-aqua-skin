@@ -15,7 +15,7 @@ await p.goto('http://127.0.0.1:4186/index.html');await p.waitForTimeout(1500);
 await p.evaluate(()=>{
 state.machine={state:'idle',substate:'ready'};state.connected=true;state.scaleConnected=true;state.scaleName='BM-ESP';state.groupTemp=93;state.mixTemp=92.8;state.targetGroupTemp=93;
 state.devices=[{id:'de1',type:'machine',name:'Decent DE1',state:'connected'},{id:'plugin:timemore-esp.reaplugin:esp:AA:BB',type:'scale',name:'BM-ESP',state:'connected',connectionRole:'primary'}];
-updateConnUI('on');updateMachineUI();updateScaleUI();syncHdrState();
+updateConnUI('on');updateMachineUI();updateScaleUI();syncHdrState();updateShotBtn();
 settings.doseIn=18;settings.doseOut=100;syncRecipe();
 chartReviewing=true;chartReviewLabel='本曲线上次实际萃取';const start=Date.now()-43000;
 ['t','wt','pressure','flow','wflow','weight','frame','groupTemp','mixTemp','targetGroup','targetMix','targetPressure','targetFlow'].forEach(k=>chart[k]=[]);
@@ -27,6 +27,10 @@ await p.screenshot({path:path.join(out,'original-finish-main.png'),fullPage:true
 await p.locator('#btnConnect').screenshot({path:path.join(out,'original-finish-devices.png')});
 await p.locator('#recipeNormal').screenshot({path:path.join(out,'original-finish-controls.png')});
 await p.screenshot({path:path.join(out,'hifi-light-main.png'),fullPage:true});
+await p.locator('header').screenshot({path:path.join(out,'hifi-light-header.png')});
+await p.evaluate(()=>{state.machine.state='sleeping';updateShotBtn();});
+await p.locator('#btnSleep').screenshot({path:path.join(out,'hifi-switch-asleep.png')});
+await p.evaluate(()=>{state.machine.state='idle';updateShotBtn();});
 await p.evaluate(()=>{document.body.classList.add('night');drawChart();});
 await p.waitForTimeout(300);
 await p.screenshot({path:path.join(out,'hifi-dark-main.png'),fullPage:true});

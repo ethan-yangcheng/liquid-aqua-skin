@@ -3659,10 +3659,10 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
     </div>
 
     <div class="hdr-group">
-      <button class="act-btn sleep" id="btnSleep" disabled>
+      <button class="act-btn sleep" id="btnSleep" aria-label="Sleep" data-i18n-aria="sleep" aria-pressed="false" disabled>
         <span class="ico">🌙</span><span data-i18n="sleep">Sleep</span>
       </button>
-      <button class="icon-btn" id="btnSettings" onclick="openSettingsPage()" title="Settings" aria-label="Settings" data-i18n-title="settings" data-i18n-aria="settings"><img src="assets/ui/settings-gear.png" alt="" draggable="false"></button>
+      <button class="icon-btn" id="btnSettings" onclick="openSettingsPage()" title="Settings" aria-label="Settings" data-i18n-title="settings" data-i18n-aria="settings"><svg class="flat-gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3.7 10 2h4l.6 1.7 1.5.9 1.8-.3 2 3.4-1.2 1.4v1.8l1.2 1.4-2 3.4-1.8-.3-1.5.9L14 18h-4l-.6-1.7-1.5-.9-1.8.3-2-3.4 1.2-1.4V9.1L4.1 7.7l2-3.4 1.8.3z" transform="translate(0 2)"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
   </header>
 
@@ -8756,7 +8756,9 @@ function updateShotBtn(){ var st=state.machine.state;
   steam.classList.toggle('active', st==='steam');
   flush.classList.toggle('active', st==='flush');
   water.classList.toggle('active', st==='hotWater');
-  sleep.classList.toggle('active', st==='sleeping'); }
+  sleep.classList.toggle('active', st==='sleeping');
+  sleep.classList.toggle('machine-awake',state.connected&&st!=='sleeping'&&st!=='disconnected');
+  sleep.setAttribute('aria-pressed',String(state.connected&&st!=='sleeping'&&st!=='disconnected')); }
 // Line drawings for the devices, at the size the header and the card row ask
 // for. The stroke is the element's colour, so a state can tint one.
 var DEV_ICO={

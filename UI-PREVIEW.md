@@ -15,6 +15,16 @@ Both theme captures: `output/playwright/hifi-light-main.png` and
 `output/playwright/hifi-dark-main.png`, using synthetic data and intercepted
 gateway traffic. This experimental branch is not a published skin release.
 
+Latest component refinement: all main enclosures and device photo holder use
+the same recessed shadow. Device word label is hidden while accessible device
+status is retained. Sleep is a physical-style toggle, green/right only for a
+connected awake machine, dim/left for confirmed sleeping or disconnected state.
+The original bindHold and confirmed-state sleep command flow remain in place.
+Settings is now a 50px raised round key with a flat inline SVG gear and accent
+indicator; the older metal PNG is kept as an unused asset for history.
+Browser device suite follows these new user requirements, testing the flat
+gear's actual settings entry and the toggle's awake/sleep/disconnect states.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer
