@@ -11270,8 +11270,19 @@ function shotSummary(){
 // the card and the profile's name on its cover.
 function shotSumShort(){
   return convWeight(settings.doseIn).toFixed(1)+' \u2192 '+convWeight(settings.doseOut).toFixed(1)+' '+weightUnitLabel(); }
+function setHeaderSummary(el,text){
+  if(!el) return;
+  text=String(text);
+  if(el.textContent===text&&el.querySelector('.header-unit')) return;
+  el.textContent=''; var re=/(ml|oz|g|s|°[CF]?)(?=$|[\s·])/g, match, at=0;
+  while((match=re.exec(text))){
+    el.appendChild(document.createTextNode(text.slice(at,match.index)));
+    var unit=document.createElement('span');unit.className='header-unit';unit.textContent=match[0];el.appendChild(unit);at=re.lastIndex;
+  }
+  el.appendChild(document.createTextNode(text.slice(at)));
+}
 function syncShotSum(){
-  var el=document.getElementById('shotSum'); if(el) el.textContent=shotSumShort();
+  var el=document.getElementById('shotSum'); if(el) setHeaderSummary(el,shotSumShort());
   var pr=document.getElementById('shotPreset');
   if(pr){ var p=curProfileObj&&curProfileObj.profile;
     pr.textContent=p?splitTitle(p.title||'').name:''; } }
@@ -11280,7 +11291,7 @@ function syncAux(){
     var cap=kind.charAt(0).toUpperCase()+kind.slice(1);
     var pr=document.getElementById('auxPreset'+cap), el=document.getElementById('auxSum'+cap);
     setText(pr,auxLabel(kind));
-    setText(el,kind==='water'?auxSummary(kind):auxHeat(kind)); });
+    setHeaderSummary(el,kind==='water'?auxSummary(kind):auxHeat(kind)); });
   if(_monOpen) syncMonitorHead();
   if(_auxLiveKind){ var def=AUX_KINDS[_auxLiveKind];
     def.fields.forEach(function(f){

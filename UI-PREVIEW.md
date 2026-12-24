@@ -51,6 +51,12 @@ profile library, workflow and history panels, tabs, toggles and dialogs.
 Synthetic light/dark captures inspect settings, beans, profiles and history;
 this does not claim every populated state or external plugin iframe is themed.
 
+Four typography corrections: Chinese tank status 18px and labels 12px (readings
+15px) to fit both columns; header summaries preserve original text but wrap all
+units with a consistent 11px style; recipe temperature mark aligns to the top
+of its number; profile filter tags now 13px text, 10px radius and 32px minimum
+height. Synthetic preview checks unit sizing, label containment and tag radius.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer

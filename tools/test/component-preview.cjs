@@ -24,6 +24,14 @@ for(let i=0;i<=86;i++){let s=i/2;chart.t.push(start+s*1000);chart.wt.push(start+
 });
 await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
 if(await p.locator('#recipeNormal .ms-btn').first().evaluate(e=>getComputedStyle(e).boxShadow==='none'))throw Error('Raised recipe keys missing');
+await p.evaluate(()=>{
+ syncShotSum();syncAux();
+ const units=[...document.querySelectorAll('.hdr-aux .header-unit')];
+ if(units.length<3||units.some(e=>getComputedStyle(e).fontSize!=='11px'))throw Error('Header units inconsistent');
+ const tank=document.getElementById('tankCard').getBoundingClientRect();
+ document.querySelectorAll('#tankCard .ht-l').forEach(e=>{if(e.getBoundingClientRect().right>tank.right-4)throw Error('Tank label clipped');});
+ const tag=document.querySelector('.cc-tags .car-tag');if(tag&&getComputedStyle(tag).borderRadius!=='10px')throw Error('Tag radius');
+});
 const out=path.resolve('output/playwright');fs.mkdirSync(out,{recursive:true});
 await p.screenshot({path:path.join(out,'original-finish-main.png'),fullPage:true});
 await p.locator('#btnConnect').screenshot({path:path.join(out,'original-finish-devices.png')});

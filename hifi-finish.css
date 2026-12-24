@@ -168,3 +168,13 @@ html body .set-seg button[aria-checked="true"],html body .ep-pump-toggle button.
 html body .switch .track{background:var(--hifi-face);box-shadow:var(--hifi-inset)}
 html body .switch .track:before{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));box-shadow:2px 2px 5px var(--hifi-shade),-2px -2px 4px var(--hifi-lit);border:1px solid var(--hifi-lit);box-sizing:border-box}
 html body .switch input:checked+.track{background:var(--la-primary);box-shadow:inset 0 2px 4px var(--hifi-shade)}
+/* Compact panel labels, coherent header units and aligned temperature mark. */
+html:lang(zh-Hans) body .app .tank-card .hs-name{font-size:18px;line-height:23px}
+html:lang(zh-Hans) body .app .tank-card .htemp .ht-l{font-size:12px;line-height:18px;letter-spacing:0}
+html:lang(zh-Hans) body .app .tank-card .htemp .ht-v{font-size:15px;line-height:18px}
+html body .app .tank-card .tk-pair{gap:8px}
+html body .app .tank-card .htemp{gap:3px;white-space:nowrap}
+html body .app .hdr-aux .ab-sum .header-unit{font-family:var(--font);font-size:11px;font-weight:500;line-height:1;letter-spacing:0}
+html body .app #tempBlock .th-wrap{align-items:flex-start;overflow:visible}
+html:lang(zh-Hans) body .app #tempBlock #brewTempUnit{align-self:flex-start;position:relative;top:1px;font-size:11px;line-height:1;margin-left:1px}
+html body .app .cc-tags .car-tag{border-radius:10px;min-height:32px;font-size:13px;padding:0 10px}
