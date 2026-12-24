@@ -25,6 +25,16 @@ indicator; the older metal PNG is kept as an unused asset for history.
 Browser device suite follows these new user requirements, testing the flat
 gear's actual settings entry and the toggle's awake/sleep/disconnect states.
 
+Header refinement: 23px local dot clock; device enclosure and workflow group
+both 60px high. Battery is a horizontal silhouette with charge-proportional
+fill: <=20% red, 21–50% yellow, >50% green, including while charging. Charging
+bolt remains, numeric percentage is available through accessible label/title.
+Sleep-screen battery retains its existing display. Recipe +/- keys use raised
+highlights/shadows with selectors that override the original ID-level flat
+button rule; active state presses inward. Synthetic preview checks actual
+computed shadow, not just presence of a CSS rule. Header browser test covers
+charge boundaries, charging, clock size/font and equal enclosure heights.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer

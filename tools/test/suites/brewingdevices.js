@@ -139,3 +139,19 @@ test('sleep switch follows confirmed machine state and disconnect; device label 
  T.eq(T.css(T.el('#connLbl'),'display'),'none','no device word');
  }finally{state.connected=old.connected;state.machine=old.machine;updateShotBtn();}
 });
+test('header clock, matched device enclosure and charge-coloured battery',function(T){
+ var old=state.battery;
+ try{
+ T.eq(T.css(T.el('#hdrClock'),'fontSize'),'23px','enlarged clock');
+ T.ok(T.css(T.el('#hdrClock'),'fontFamily').indexOf('Liquid Dot Numbers')>=0,'dot numerals');
+ T.eq(Math.round(T.box(T.el('#btnConnect')).height),Math.round(T.box(T.el('.hdr-aux')).height),'matching header heights');
+ [[0,'red'],[20,'red'],[21,'yellow'],[50,'yellow'],[51,'green'],[100,'green']].forEach(function(x){
+  [false,true].forEach(function(charging){setBattery(x[0],charging,'gw');var p=T.el('#battPill');
+   T.ok(p.classList.contains('charge-'+x[1]),x[0]+'% colour independent of charging');
+   T.eq(p.style.getPropertyValue('--battery-level'),x[0]+'%','fill tracks charge');
+   T.ok(p.getAttribute('aria-label').indexOf(x[0]+'%')>=0,'accessible charge');
+  });
+ });
+ T.eq(T.css(T.el('#battPct'),'display'),'none','battery silhouette replaces numeric pill');
+ }finally{state.battery=old;updateBatteryUI();}
+});

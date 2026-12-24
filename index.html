@@ -3613,6 +3613,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
         <div class="brand-meta">
           <span class="hdr-clock" id="hdrClock"></span>
           <span class="batt" id="battPill" style="display:none">
+            <span class="hifi-battery-icon" aria-hidden="true"><span class="hifi-battery-fill"></span></span>
             <span class="batt-fluid" id="battFluid" style="height:0"></span>
             <i class="batt-bolt"></i><span class="batt-pct" id="battPct"></span>
           </span>
@@ -7771,6 +7772,10 @@ function updateBatteryUI(){
   var low=b.percent<=20&&!b.charging, mods=(low?' low':'')+(b.charging?' charging':'');
   var label=b.percent+'%';
   pill.style.display=''; pill.className='batt'+mods;
+  pill.classList.add(b.percent<=20?'charge-red':b.percent<=50?'charge-yellow':'charge-green');
+  pill.style.setProperty('--battery-level',b.percent+'%');
+  pill.setAttribute('role','img'); pill.setAttribute('aria-label',label+(b.charging?' ⚡':''));
+  pill.title=label+(b.charging?' ⚡':'');
   // In pixels off the pill's own inner height: a percentage here resolves
   // against a containing block whose height is set in CSS, and the two did
   // not always agree on the frame the pill first became visible.

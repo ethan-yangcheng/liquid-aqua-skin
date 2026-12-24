@@ -123,3 +123,23 @@ html body .app #btnSettings::after{content:'';position:absolute;bottom:8px;left:
 html body .app #btnSettings .flat-gear{width:23px;height:23px;margin-top:-4px;fill:none;stroke:var(--ink-soft);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 html body .app #btnSettings:active{box-shadow:var(--hifi-inset);transform:translateY(1px)}
 @media(prefers-reduced-motion:reduce){html body .app #btnSleep::before,html body .app #btnSleep::after{transition:none}}
+/* Enlarged clock and matched header enclosures. */
+html body .app .brand .hdr-clock{font-family:'Liquid Dot Numbers',var(--font)!important;font-size:23px;font-weight:600;line-height:1;letter-spacing:0}
+html body .app .hdr-aux{height:60px;min-height:60px;box-sizing:border-box}
+html body .app #btnConnect{height:60px;min-height:60px;padding:0 15px}
+html body .app #btnConnect .cglyph{width:58px;height:46px}
+html body .app #btnConnect .cglyph::after{bottom:2px}
+/* An actual battery silhouette; colour follows charge, even while charging. */
+html body .app .brand .batt{--battery-colour:#38966b;position:relative;width:43px;height:24px;padding:3px;margin-right:5px;overflow:visible;border-radius:5px;border:1px solid var(--finish-edge);background:var(--hifi-face);box-shadow:var(--hifi-inset)}
+html body .app .brand .batt::after{content:'';position:absolute;right:-5px;top:7px;width:4px;height:8px;background:var(--ink-mute);border-radius:0 2px 2px 0}
+html body .app .brand .batt.charge-red{--battery-colour:#d34d3f}
+html body .app .brand .batt.charge-yellow{--battery-colour:#d8a32d}
+html body .app .brand .batt.charge-green{--battery-colour:#38966b}
+html body .app .brand .batt .batt-fluid,html body .app .brand .batt .batt-pct{display:none}
+.hifi-battery-icon{position:absolute;inset:3px;border-radius:2px;overflow:hidden}
+.hifi-battery-fill{display:block;width:var(--battery-level,0%);height:100%;border-radius:2px;background:var(--battery-colour);box-shadow:inset 0 1px 2px #ffffff50,inset 0 -1px 2px #0002;transition:width .2s,background .2s}
+html body .app .brand .batt .batt-bolt{position:absolute;left:18px;top:6px;width:6px;height:11px;color:var(--ink);z-index:2;filter:drop-shadow(0 1px 0 var(--hifi-lit))}
+/* Raised keycaps, like the round settings key; no recessed edge at rest. */
+html body .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn{background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face) 75%);border:1px solid var(--hifi-lit);box-shadow:4px 4px 7px var(--hifi-shade),-3px -3px 6px var(--hifi-lit),inset 0 1px 0 var(--hifi-lit);border-radius:13px;position:relative;transform:translateY(-1px)}
+html body .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn:active{transform:translateY(1px);box-shadow:inset 2px 2px 4px var(--hifi-shade),inset -2px -2px 4px var(--hifi-lit)}
+html body.no-fx .app .recipe :is(#recipeNormal,#recipeLive,.rc-mode) .ms-btn{box-shadow:none;transform:none}
