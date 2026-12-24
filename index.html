@@ -3613,9 +3613,9 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
         <div class="brand-meta">
           <span class="hdr-clock" id="hdrClock"></span>
           <span class="batt" id="battPill" style="display:none">
-            <span class="hifi-battery-icon" aria-hidden="true"><span class="hifi-battery-fill"></span></span>
+            <span class="hifi-battery-icon" aria-hidden="true"><span class="hifi-battery-fill"><i></i><i></i><i></i><i></i><i></i></span></span>
             <span class="batt-fluid" id="battFluid" style="height:0"></span>
-            <i class="batt-bolt"></i><span class="batt-pct" id="battPct"></span>
+            <span class="batt-pct" id="battPct"></span>
           </span>
         </div>
       </div>
@@ -7774,8 +7774,9 @@ function updateBatteryUI(){
   pill.style.display=''; pill.className='batt'+mods;
   pill.classList.add(b.percent<=20?'charge-red':b.percent<=50?'charge-yellow':'charge-green');
   pill.style.setProperty('--battery-level',b.percent+'%');
-  pill.setAttribute('role','img'); pill.setAttribute('aria-label',label+(b.charging?' ⚡':''));
-  pill.title=label+(b.charging?' ⚡':'');
+  pill.setAttribute('role','img'); pill.setAttribute('aria-label',label);
+  pill.title=label;
+  Array.prototype.forEach.call(pill.querySelectorAll('.hifi-battery-fill i'),function(bar,i){bar.classList.toggle('lit',i<Math.ceil(b.percent/20));});
   // In pixels off the pill's own inner height: a percentage here resolves
   // against a containing block whose height is set in CSS, and the two did
   // not always agree on the frame the pill first became visible.

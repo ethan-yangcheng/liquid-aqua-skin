@@ -35,6 +35,12 @@ button rule; active state presses inward. Synthetic preview checks actual
 computed shadow, not just presence of a CSS rule. Header browser test covers
 charge boundaries, charging, clock size/font and equal enclosure heights.
 
+Latest sizing correction: clock is now 30px, uses the true heavy dot face with
+italic rendering. Battery increased to 56×30px, with five separate vertical bars
+(20% per bar, rounded up; zero means none lit), red/yellow/green thresholds
+unchanged. Removed header charging bolt from DOM and label. Recipe square keys
+are now 30×32px with the same raised finish; pressed state still sinks inward.
+
 The active experiment now uses the original `index.html` with only
 `component-finish.css` added. Preserve the original lavender palette, layout,
 Chinese typography, numeric sizes and round gauge geometry. The component layer
