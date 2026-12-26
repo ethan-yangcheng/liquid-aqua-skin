@@ -8,7 +8,7 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 
 ## 安装与更新
 
-本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.7**。
+本分支由 `ethan-yangcheng` 独立维护，基于 [SongPaul/liquid-aqua-skin](https://github.com/SongPaul/liquid-aqua-skin)。当前同步上游 **v1.261.1（4914793）**，中文版本为 **1.261.1-zh.8**。
 
 在 Decaid 主页的皮肤管理中选择 **Install from GitHub Branch**：
 
@@ -20,6 +20,8 @@ Liquid Aqua 是 [Decaid](https://github.com/decentespresso/decaid) 的 WebUI 皮
 沿用 `liquid-aqua` 皮肤 ID，更新现有 Liquid Aqua，不额外创建一份皮肤。之后的中文更新与修复统一维护在 `feat/simplified-chinese` 分支；更新需要先由维护者同步并测试，不会自动跟随上游。
 
 ## 本次更新
+
+- **1.261.1-zh.8**：顶部流程按钮以同色凹凸表达状态，选中凸起、运行内凹，移除整块彩色填充及运行扫光。秤连接开关缩至 46×26px、滑块 20px，保留外扩触摸范围。浅／深色横竖屏 44 项浏览器检查通过，覆盖四种流程选中／运行外观及原 ESP 双计时、其他秤单计时。只需更新皮肤，ESP 插件继续使用 0.2.1。
 
 - **1.261.1-zh.7**：当前萃取秤为 ESP 时保留重量，下方并排显示“穿透／总时间”；Bookoo 等其他秤保持单计时。总时间从机器实际开泵到萃取结束，穿透读数取 ESP 确认值并在落液后保留。全屏萃取页也显示穿透值。需 ESP 插件 >=0.2.1，设置 `timerControl=penetration` 后重载、重连；稳定落液阈值沿用插件配置，不是光学首滴检测。
 - 秤区连接文字改为凹槽滑动开关：真实连接为绿色；关闭时清除首选连接，防止自动重连立即接回，并记住上次设备供再次开启。萃取／蒸汽／热水等运行期间不能通过该开关断秤。没有已选设备时打开设备面板选择。
