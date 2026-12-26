@@ -4,13 +4,14 @@
  * stale shot or a stale water level would be worse than an honest failure, and
  * the page already knows how to say it cannot reach the machine.
  */
-var VER = '1.261.1-zh.6';
+var VER = '1.261.1-zh.7';
 var CACHE = 'liquid-aqua-' + VER;
 var CORE = ['assets/ui/settings-gear.png', 'device-photos.css', 'assets/devices/decent-de1.png', 'assets/devices/bookoo-mini.png', 'assets/devices/timemore-esp.png', 'index.html', 'zh-typography.css', 'dot-numbers.css', 'dot-numbers.js', 'dot-numbers.woff', 'dot-numbers-heavy.woff', 'skin-manifest.json', 'inter-latin.woff2', 'inter-latin-ext.woff2'];
 
 CORE.push('component-finish.css');
 CORE.push('hifi-finish.css');
 CORE.push('dot-numbers-compact.woff');
+CORE.push('esp-timing.js');
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     // One at a time: several adds at once on the same cache fall over each

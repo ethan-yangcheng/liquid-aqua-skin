@@ -3600,6 +3600,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 <link rel="stylesheet" href="component-finish.css">
 <link rel="stylesheet" href="hifi-finish.css">
 <script src="dot-numbers.js" defer></script>
+<script src="esp-timing.js" defer></script>
 </head>
 <body>
 <div class="origin-banner" id="originBanner" role="alert" hidden></div>
@@ -3661,7 +3662,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
 
     <div class="hdr-group">
       <button class="act-btn sleep" id="btnSleep" aria-label="Sleep" data-i18n-aria="sleep" aria-pressed="false" disabled>
-        <span class="ico">🌙</span><span data-i18n="sleep">Sleep</span>
+        <svg class="flat-power" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.3 6.3a8 8 0 1 0 11.4 0"/></svg>
       </button>
       <button class="icon-btn" id="btnSettings" onclick="openSettingsPage()" title="Settings" aria-label="Settings" data-i18n-title="settings" data-i18n-aria="settings"><svg class="flat-gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3.7 10 2h4l.6 1.7 1.5.9 1.8-.3 2 3.4-1.2 1.4v1.8l1.2 1.4-2 3.4-1.8-.3-1.5.9L14 18h-4l-.6-1.7-1.5-.9-1.8.3-2-3.4 1.2-1.4V9.1L4.1 7.7l2-3.4 1.8.3z" transform="translate(0 2)"/><circle cx="12" cy="12" r="3"/></svg></button>
     </div>
@@ -3696,14 +3697,15 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
     <div class="live glass">
       <div class="live-main">
       <div class="live-top">
-        <div class="weight-row tap" id="weightTap" onclick="weightTap()" role="button" tabindex="0">
+        <div class="weight-row tap" id="weightTap" onclick="if(!event.target.closest('#wsConnect'))weightTap()" role="button" tabindex="0">
           <span class="ws-name" id="wsName"><i class="rd-dot" id="wsDot"></i><span class="ws-t" id="wsNameT"></span></span>
-          <button class="ws-connect" id="wsConnect" onclick="event.stopPropagation();openConnModal()" data-i18n="rdConnect" hidden>Connect</button>
+          <button class="ws-connect scale-switch" id="wsConnect" onclick="event.stopPropagation();toggleBrewScale()" role="switch" aria-checked="false" aria-label="Connect scale"><span aria-hidden="true"></span></button>
           <span class="lt-val"><i class="dc-dot ws-wob" id="wsWob" aria-hidden="true" hidden></i><span class="weight-num zero" id="weightNum">0.0</span><span class="weight-unit">g</span></span>
         </div>
-        <div class="timer-row">
+        <div class="timer-row" id="dualTimerRow">
           <span class="lt-ico" aria-hidden="true"><svg class="flat-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2"/></svg></span>
-          <span class="lt-val"><span class="timer-big" id="timerBig">0:00</span></span>
+          <span class="esp-pen-box" id="espPenBox" hidden><span class="esp-time-label" data-i18n="espPenetration">Penetration</span><span class="timer-big" id="espPenTime">—</span></span>
+          <span class="lt-val esp-total-box"><span class="esp-time-label" id="espTotalLabel" data-i18n="espTotal" hidden>Total</span><span class="timer-big" id="timerBig">0:00</span></span>
         </div>
       </div>
 
@@ -3992,7 +3994,7 @@ body.night .app .ls-stat.lo .v,body.night .app .ls-stat.hi .v,body.night .ls-sta
         <div class="mon-big" id="monWeight">0.0<span class="mon-u" id="monWeightU">g</span></div></div>
       <div class="mon-cell"><div class="mon-lbl" id="monTimerLbl" data-i18n="monElapsed">Elapsed</div>
         <div class="mon-big" id="monTimer">0:00</div>
-        <div class="mon-sub" id="monTimerSub"></div></div>
+        <div class="mon-sub" id="monTimerSub"></div><div class="mon-esp-pen" id="monEspPen" hidden><span data-i18n="espPenetration">Penetration</span> <span id="monPenTime">—</span></div></div>
       <div class="gauge mon-gauge">
         <div class="mon-lbl mon-glbl" data-i18n="pressure">Pressure</div>
         <svg class="gs" id="monPressureScene" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -5057,6 +5059,7 @@ var I18N={
     monClose:'Close it when the action ends',
     monCloseDesc:'Which actions take the monitor away again the moment they finish. The rest leave it up to be read, and it goes when it is closed.',
     stopped:'Stopped', stopFailed:'Stop failed', espresso:'Espresso', tempGraph:'Temperature', monitor:'Monitor', monWeight:'Weight', monElapsed:'Elapsed', monRemain:'Remaining', monRecipe:'Recipe', monNoProfile:'No profile',
+    espPenetration:'Penetration',espTotal:'Total time',espTimingWait:'Waiting for scale confirmation',espTimingEnable:'Enable penetration in ESP plugin settings',espTimingUpgrade:'Update the ESP plugin to 0.2.1 or later',espTimingOffline:'Scale timing unavailable',espTimingHeld:'Penetration time held',espTimingRunning:'Penetration timer running',espScaleConnect:'Connect brewing scale',espScaleDisconnect:'Disconnect brewing scale',
     flushGraph:'Flush Graph',
     rating:'Rating', cmpAll:'All', cmpAdd:'Add to comparison', cmpMax:'Compare up to {n} shots', cmpHead:'Comparing shots', cmpSub:'{n} shots overlaid', cmpClear:'Clear',
     tuneTitle:'Tune this profile', tuneRun:'Tune from these shots', tuneWorking:'Reading the shots\u2026',
@@ -6874,6 +6877,7 @@ var I18N={
     espresso:"浓缩咖啡",
     tempGraph:"温度",
     monitor:"监控",
+    espPenetration:"穿透",espTotal:"总时间",espTimingWait:"等待秤确认",espTimingEnable:"请在 ESP 插件设置中启用 penetration",espTimingUpgrade:"请更新 ESP 插件至 0.2.1 或更新版本",espTimingOffline:"秤计时暂不可用",espTimingHeld:"穿透时间已保留",espTimingRunning:"穿透计时中",espScaleConnect:"连接萃取秤",espScaleDisconnect:"断开萃取秤",
     monWeight:"重量",
     monElapsed:"已用时间",
     monRemain:"剩余时间",
@@ -8403,14 +8407,28 @@ function syncWeightBlock(){
   nm.classList.toggle('warn',warn&&mode==='off');
   setText(tx,mode==='none'?t('rdNoScale'):(warn?t('noWeightStop'):name));
   if(dot) dot.className='rd-dot'+(on?' up':'');
-  if(cn) cn.hidden=(mode!=='none');
+  if(cn){cn.hidden=false;cn.classList.toggle('scale-on',on);cn.setAttribute('aria-checked',String(on));cn.setAttribute('aria-label',t(on?'espScaleDisconnect':'espScaleConnect'));cn.title=name||t('rdNoScale');cn.disabled=!!_connBusy||pouring();}
   if(row) row.classList.toggle('ws-none',mode==='none');
   return mode; }
 function weightTap(){
   if(!state.scaleConnected){ openConnModal(); return; }
   doTare(); }
+function toggleBrewScale(){
+  if(connLocked()||pouring())return Promise.resolve(false);
+  var d=brewScaleOf(state.devices),on=!!state.scaleConnected,id=on&&d?d.id:((gwSettings||{}).preferredScaleId||prefs.brewSwitchLastId||(d&&d.id));
+  if(!id||(deviceById(id)||{}).connectionRole==='auxiliary'){openConnModal();return Promise.resolve(false);}
+  var previous=(gwSettings||{}).preferredScaleId;_connBusy=id;syncWeightBlock();
+  if(on){prefs.brewSwitchLastId=id;savePrefs();}
+  var work=on?api('POST','/api/v1/settings',{preferredScaleId:null}).then(function(){
+    gwSettings.preferredScaleId=null;return api('PUT','/api/v1/devices/disconnect',{deviceId:id},20000);
+  }).catch(function(error){gwSettings.preferredScaleId=previous;return api('POST','/api/v1/settings',{preferredScaleId:previous||null}).catch(function(){}).then(function(){throw error;});})
+  :connectDevice(id,{deviceId:id,connectionRole:'primary'},40000).then(function(){return api('POST','/api/v1/settings',{preferredScaleId:id});}).then(function(){gwSettings.preferredScaleId=id;prefs.brewSwitchLastId=id;savePrefs();});
+  return work.then(function(){toast(t(on?'connDropped':'connJoined'),'ok');return true;},function(error){toast(apiErrorText(error),'err');return false;})
+    .then(function(result){_connBusy='';syncWeightBlock();return Promise.resolve(refreshConnDevices()).then(function(){return result;},function(){return result;});});
+}
 function updateScaleUI(){ if(_asleep) return; var el=document.getElementById('weightNum'); var uEl=document.querySelector('.weight-unit'); if(uEl) uEl.textContent=weightUnitLabel();
   var mode=syncWeightBlock(); syncWeightWobble();
+  if(typeof ESP_TIMING!=='undefined') ESP_TIMING.refresh();
   if(!state.scaleConnected||state.scaleWeight===null){ el.textContent=(mode==='off')?'\u2014':convWeight(0).toFixed(1); el.className='weight-num zero';
     syncDoseTake(); return; }
   var txt=convWeight(state.scaleWeight).toFixed(1);
@@ -8847,7 +8865,7 @@ function cglyph(id,cls,title){
   e.className='cglyph'+(cls?(' '+cls):'');
   e.title=title||''; e.setAttribute('aria-label',e.title); }
 function brewDevicePhoto(){
-  var active=connBrewScale(), id=active?active.id:((gwSettings||{}).preferredScaleId||'');
+  var active=connBrewScale(), id=active?active.id:((gwSettings||{}).preferredScaleId||prefs.brewSwitchLastId||'');
   var d=active||deviceById(id), name=d?(d.name||''):(id?'':state.scaleName||'');
   return /timemore-esp\.reaplugin:esp:|bm[- ]?esp|timemore|tes015/i.test(id+' '+name)?'timemore-esp':'bookoo-mini'; }
 function syncBrewDevicePhotos(){
@@ -9028,8 +9046,8 @@ function syncConnDosing(){
     t('dosingScale')+((d&&d.name)?(' \u2014 '+d.name):'')); }
 
 // ── Timer & chart ───────────────────────────────────────────────────
-function startTimer(){ state.shotStart=Date.now(); state.shotPourEnd=null; noteShotBefore(); _auxStopSent=false; _milkStopSent=false; if(state.shotTick) clearInterval(state.shotTick); state.shotTick=setInterval(tick,100); document.getElementById('timerBig').className='timer-big run'; }
-function stopTimer(){ if(state.shotTick){ clearInterval(state.shotTick); state.shotTick=null; } document.getElementById('timerBig').className='timer-big'; }
+function startTimer(){ state.shotStart=Date.now(); state.shotPourEnd=null; noteShotBefore(); _auxStopSent=false; _milkStopSent=false; if(state.shotTick) clearInterval(state.shotTick); state.shotTick=setInterval(tick,100); document.getElementById('timerBig').className='timer-big run'; if(typeof ESP_TIMING!=='undefined')ESP_TIMING.begin(); }
+function stopTimer(){ if(state.shotTick){ clearInterval(state.shotTick); state.shotTick=null; } document.getElementById('timerBig').className='timer-big'; if(typeof ESP_TIMING!=='undefined')ESP_TIMING.end(); }
 function mmss(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 // Hot water ends on its volume or the scale, never on a clock the skin keeps.
 var AUX_DUR_KEY={steam:'steamDur',flush:'flushDur'};
@@ -9055,7 +9073,7 @@ function tick(){ if(!state.shotStart) return;
   var ll=document.getElementById('liveLeft');
   if(ll) ll.textContent=counting?mmss(left):'';
   // the group head owns stopping on a machine that has one
-  if(counting&&left<=0&&!state.ghc) auxTimeUp(); }
+  if(counting&&left<=0&&!state.ghc) auxTimeUp(); if(typeof ESP_TIMING!=='undefined')ESP_TIMING.refresh(); }
 var _chartRAF=null;
 // The monitor is a full-screen page, but it is the one page that exists to show
 // the graph, so it does not suppress drawing the way the others do.
@@ -9991,7 +10009,7 @@ function pauseSvgAnimations(on){
 // minute -- on the minute -- rather than once a second, and each tick also nudges
 // the lock to a new offset, which is the whole burn-in guard.
 var _sleepSettleT=null;
-function beginSleepUI(){ _asleep=true; document.body.classList.add('asleep'); document.getElementById('lockScreen').classList.add('show'); syncWakeLock();
+function beginSleepUI(){ _asleep=true; if(typeof ESP_TIMING!=='undefined')ESP_TIMING.pause(); document.body.classList.add('asleep'); document.getElementById('lockScreen').classList.add('show'); syncWakeLock();
   camPause(); ltStart();
   // The wave and the rest keep going for the length of the fade, so nothing
   // visibly stops while it is still on screen.

@@ -199,3 +199,30 @@ html body #phoneShell .ph-nav{background:var(--hifi-face);border-color:var(--fin
 html body #phoneShell .ph-tab.on{background:var(--hifi-top);box-shadow:var(--hifi-raise);color:var(--accent)}
 html body #phoneShell :is(.m-btn,.ph-btn.out,.ph-btn.ton){background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));color:var(--ink-soft);box-shadow:var(--hifi-raise);border-color:var(--finish-edge)}
 html body .lockscreen{background:radial-gradient(ellipse at 50% 35%,#303137,#191a1e)}
+/* Confirmed-state controls: scale slider and a raised, flat power key. */
+html body .app #btnSleep{width:50px;min-width:50px;height:50px;min-height:50px;border-radius:50%;border:1px solid var(--hifi-lit);color:#bd6350;background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));box-shadow:4px 4px 9px var(--hifi-shade),-3px -3px 7px var(--hifi-lit)}
+html body .app #btnSleep.machine-awake{color:#27996a}
+html body .app #btnSleep::before,html body .app #btnSleep.machine-awake::before{content:none}
+html body .app #btnSleep::after,html body .app #btnSleep.machine-awake::after{content:'';top:auto;bottom:8px;left:calc(50% - 6px);width:12px;height:3px;border:0;border-radius:3px;background:currentColor;transform:none;box-shadow:none}
+html body .app #btnSleep .flat-power{display:block;margin:auto;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body .app .weight-row .ws-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body .app #wsConnect{position:relative;display:block;flex:none;width:58px;min-width:58px;height:32px;border:0;border-radius:20px;padding:0;background:var(--hifi-face);box-shadow:var(--hifi-inset);overflow:visible}
+html body .app #wsConnect>span{position:absolute;left:3px;top:3px;width:26px;height:26px;border:1px solid var(--hifi-lit);box-sizing:border-box;border-radius:50%;background:linear-gradient(145deg,var(--hifi-top),var(--hifi-face));box-shadow:var(--hifi-raise);transition:transform .2s}
+html body .app #wsConnect.scale-on{background:linear-gradient(180deg,#368d68,#54b17d)}
+html body .app #wsConnect.scale-on>span{transform:translateX(26px)}
+html body .app #wsConnect:disabled{cursor:default;opacity:.65}
+html body .app .weight-row,html body .app .weight-row.ws-none{grid-template-columns:58px minmax(0,1fr);grid-template-rows:auto;align-items:center;column-gap:8px;padding-left:0;padding-right:0}
+html body .app #wsConnect{grid-column:1;grid-row:1}
+html body .app .weight-row .lt-val{grid-column:2;grid-row:1;min-width:0;gap:4px}
+html body .app .weight-row .weight-num{font-size:29px;letter-spacing:0}
+html body .app .weight-row .weight-num.xlong{font-size:24px}
+html body .app .weight-row .weight-num.xxlong{font-size:21px}
+html body .app .timer-row.esp-dual{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;padding-left:0;padding-right:0}
+html body .app .timer-row.esp-dual>.lt-ico{display:none}
+html body .app .timer-row.esp-dual .esp-pen-box,html body .app .timer-row.esp-dual .esp-total-box{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+html body .app .timer-row .esp-time-label{font:600 11px var(--font);color:var(--ink-mute);line-height:1.2}
+html body .app .timer-row.esp-dual .timer-big{font-size:26px;line-height:29px;letter-spacing:0;white-space:nowrap}
+html body .app #espPenTime.held{color:var(--accent)}
+#espPenTime.dot-number,#monPenTime.dot-number{font-family:'Liquid Dot Numbers Heavy',var(--dot-base-font,var(--font))!important}
+html body .app #espPenBox[hidden],html body .app #espTotalLabel[hidden],#monEspPen[hidden]{display:none!important}
+#monEspPen{font-size:12px;color:var(--ink-soft);margin-top:6px}#monPenTime{font-size:22px;margin-left:5px}

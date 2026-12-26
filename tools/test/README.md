@@ -154,3 +154,8 @@ the final main screens and selected supporting pages. `zh-chart-browser.cjs`
 additionally checks the 15px numeric-font threshold, profile history fallback
 and live 10/12 axes. These browser checks do not validate Android lifecycle or
 physical BLE/flow calibration.
+`esp-timing.cjs` validates native cycle isolation and `scale-switch.cjs` validates
+manual primary-scale connection/preference rollback. `esp-timing-browser.cjs`
+checks the ESP-only dual clock, ordinary-scale fallback, parallel start/frozen
+penetration/machine total, monitor, 100g fit and connection slider in both themes
+and tablet orientations. It captures previews in `output/playwright/esp-timing`.

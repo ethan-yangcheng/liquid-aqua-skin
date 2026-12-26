@@ -128,11 +128,12 @@ test('settings uses a flat gear in a round tactile key and still opens settings'
  T.eq(T.css(b,'width'),'50px','touch target');T.eq(T.css(b,'borderRadius'),'50%','round key');
  b.click();T.ok(T.el('#settingsPage').classList.contains('show'),'settings opens normally');closeSettingsPage();
 });
-test('sleep switch follows confirmed machine state and disconnect; device label is hidden',function(T){
+test('round power key follows confirmed machine state and disconnect; device label is hidden',function(T){
  var old={connected:state.connected,machine:state.machine};var b=T.el('#btnSleep');
  try{state.connected=true;state.machine={state:'idle'};updateShotBtn();
  T.ok(b.classList.contains('machine-awake'),'awake green');T.eq(b.getAttribute('aria-pressed'),'true','accessible state');
- T.eq(getComputedStyle(b,'::after').width,'32px','physical switch thumb');
+ T.eq(T.css(b,'width'),'50px','round power key');T.eq(T.css(b,'borderRadius'),'50%','round power shape');
+ T.ok(b.querySelector('svg.flat-power'),'flat power glyph');T.eq(getComputedStyle(b,'::after').height,'3px','power indicator');
  state.machine={state:'sleeping'};updateShotBtn();T.ok(!b.classList.contains('machine-awake'),'sleep off');
  T.eq(b.getAttribute('aria-pressed'),'false','sleep accessible');
  state.connected=false;state.machine={state:'idle'};updateShotBtn();T.ok(!b.classList.contains('machine-awake'),'disconnected off');T.ok(b.disabled,'disconnected disabled');
